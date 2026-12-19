@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Computational Models — Noontide</title><meta name="description" content="Interactive breakdown of Noontide’s Two-Process circadian model, Bateman caffeine pharmacokinetics, 14-day sleep debt decay, and 28-day robust physiological baseline."><link rel="icon" type="image/png" href="/noontide-web/images/app-icon.png"><link rel="stylesheet" href="/noontide-web/_astro/privacy.mXV5ncqt.css"></head> <body>  <header class="legal-nav models-nav"> <div class="container legal-nav-inner"> <a class="brand-link" href="/noontide-web/"> <img class="brand-icon" src="/noontide-web/images/app-icon.png" alt="Noontide"> <span class="brand-name">NOONTIDE</span> </a> <nav class="models-toc-nav" aria-label="Models navigation"> <a href="#two-process"> <span class="toc-num tabular">01</span> <span>Two-Process</span> </a><a href="#caffeine-pk"> <span class="toc-num tabular">02</span> <span>Caffeine PK</span> </a><a href="#sleep-debt"> <span class="toc-num tabular">03</span> <span>Sleep Debt</span> </a><a href="#physiological-baseline"> <span class="toc-num tabular">04</span> <span>Baseline</span> </a> </nav> <div class="legal-nav-right"> <a class="legal-back" href="/noontide-web/">← Home</a> <a class="nav-lang" href="/noontide-web/zh/models/">简体中文</a> </div> </div> </header> <main class="models-main"> <!-- HEADER --> <section class="models-hero"> <div class="container models-container"> <p class="eyebrow" style="color: var(--ink-dark-muted);">NOONTIDE · METHODOLOGY</p> <h1 class="models-title">Computational Models &amp; References</h1> <p class="models-intro">Every curve and estimate in Noontide is computed locally on iPhone from deterministic equations grounded in published sleep, chronobiology, and pharmacokinetic research.</p> <div class="models-meta-row"> <span class="models-meta-pill">NoontideCore (Swift 6)</span><span class="models-meta-pill">100% On-Device</span><span class="models-meta-pill">8 Peer-Reviewed Citations</span> </div> </div> </section> <!-- 01 · TWO-PROCESS MODEL --> <section class="model-chapter" id="two-process"> <div class="container models-container"> <div class="chapter-head"> <span class="chapter-num tabular">01</span> <div> <h2>Two-Process Model of Sleep Regulation</h2> <p class="chapter-summary">Daily alertness is modeled as the interaction between homeostatic sleep pressure (Process S), which rises monotonically during wakefulness, and an endogenous circadian oscillator (Process C) with multi-day phase inertia. Caffeine masking and daytime nap recovery are layered transparently without erasing underlying sleep debt.</p> </div> </div> <div class="lab-figure"> <div class="lab-chart-box"> <svg id="m-two-process-svg" viewBox="0 0 760 280" role="img" aria-label="Two-Process Model of Sleep Regulation"></svg> <div class="lab-legend"> <span><i class="leg-line" style="background: var(--prussian);"></i>Physiological baseline</span> <span><i class="leg-line" style="background: var(--venetian);"></i>Perceived energy</span> <span><i class="leg-line dashed" style="border-color: var(--venetian);"></i>Process S (sleep pressure)</span> <span><i class="leg-line dotted" style="border-color: var(--slate);"></i>Process C (circadian drive)</span> </div> </div> <div class="lab-controls-panel"> <div class="lab-readouts tabular"> <div><span>Morning Peak</span><strong id="tp-peak">84%</strong></div> <div><span>Afternoon Dip</span><strong id="tp-dip">57%</strong></div> <div><span>Suggested Bedtime</span><strong id="tp-bed">21:55 – 22:40</strong></div> <div><span>Process C Anchor</span><strong id="tp-anchor">06:45</strong></div> </div> <div class="lab-slider-row"> <div class="lab-slider-head tabular"> <span>Rolling sleep debt</span> <strong id="tp-debt-val">1.5 h</strong> </div> <input class="dark-range" id="tp-debt-slider" type="range" min="0" max="5" step="0.25" value="1.5"> </div> <div class="lab-slider-row"> <div class="lab-slider-head tabular"> <span>Early wake shift vs 7-day habit</span> <strong id="tp-shift-val">0.0 h</strong> </div> <input class="dark-range" id="tp-shift-slider" type="range" min="-2" max="1.5" step="0.25" value="0"> </div> <div class="lab-toggles"> <label class="lab-check"> <input id="tp-caff-toggle" type="checkbox" checked> <span>Show 95 mg latte at 09:00</span> </label> <label class="lab-check"> <input id="tp-nap-toggle" type="checkbox"> <span>Show 20 min nap at 13:30</span> </label> </div> </div> </div> <div class="spec-columns"> <div> <h3 class="spec-subheading">Core Equations</h3> <div class="eq-list"> <div class="eq-item"> <div class="eq-label">Process S (Homeostatic Pressure)</div> <code class="eq-expr">S(τ_S) = s_0 + (1 − s_0)(1 − e^{−(τ_S + 0.5)/18.5}) · σ(1.4 τ_S)</code> <p class="eq-note">Anchored to today’s actual wake time τ_S. Initial pressure s_0 = 0.08 + 0.22·(debt/8) + strainPenalty.</p> </div><div class="eq-item"> <div class="eq-label">Process C (Circadian Drive &amp; Phase Inertia)</div> <code class="eq-expr">τ_C anchored at 0.75 · median(wake_{7d}) + 0.25 · wake_{today}</code> <p class="eq-note">Models the endogenous SCN pacemaker using a 24 h primary wave, post-lunch dip dipole (~7.8 h), evening wake-maintenance lift (~11.4 h), and nocturnal decline (~15.8 h).</p> </div><div class="eq-item"> <div class="eq-label">Soft-Clamped Energy &amp; Caffeine Masking</div> <code class="eq-expr">E_base = 0.52 + 0.41 · tanh((raw − 0.52) / 0.44),   ΔE_caff = 0.16 · [C]/([C] + 85) · P(τ_S, debt)</code> <p class="eq-note">Smooth tanh compression keeps estimates within [0.11, 0.95] without flat clipping. Caffeine follows saturating Michaelis-Menten kinetics.</p> </div> </div> </div> <div> <h3 class="spec-subheading">Parameters in NoontideCore</h3> <table class="spec-table"> <tbody> <tr> <td class="mono-col">τ_S / τ_C</td> <td class="val-col tabular">hours since wake</td> <td>Separated homeostatic wake time vs 7-day habitual circadian anchor</td> </tr><tr> <td class="mono-col">75% / 25%</td> <td class="val-col tabular">phase inertia</td> <td>Prevents a single early flight or weekend sleep-in from instantly shifting your clock</td> </tr><tr> <td class="mono-col">K_m</td> <td class="val-col tabular">85 mg</td> <td>Half-saturation constant for adenosine receptor masking by active caffeine</td> </tr><tr> <td class="mono-col">ΔE_nap</td> <td class="val-col tabular">≤ +0.10</td> <td>Post-nap alertness lift peaking ~30 min after waking, decaying over ~4 h</td> </tr> </tbody> </table> <h3 class="spec-subheading" style="margin-top: 28px;">Primary Literature</h3> <ul class="ref-list"> <li> <span class="ref-text"> Borbély, A. A. (1982). <em>A two process model of sleep regulation.</em> Human Neurobiology, 1(3), 195–204.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/7185792/" target="_blank" rel="noopener noreferrer"> <span>PMID 7185792</span> <span aria-hidden="true">↗</span> </a> </li><li> <span class="ref-text"> Borbély, A. A., Daan, S., Wirz-Justice, A., &amp; Deboer, T. (2016). <em>The two-process model of sleep regulation: a reappraisal.</em> Journal of Sleep Research, 25(2), 131–143.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/26762182/" target="_blank" rel="noopener noreferrer"> <span>PMID 26762182</span> <span aria-hidden="true">↗</span> </a> </li> </ul> </div> </div> </div> </section> <!-- 02 · BATEMAN CAFFEINE PK --> <section class="model-chapter" id="caffeine-pk"> <div class="container models-container"> <div class="chapter-head"> <span class="chapter-num tabular">02</span> <div> <h2>One-Compartment Caffeine Pharmacokinetics</h2> <p class="chapter-summary">Instead of treating a cup of coffee as an instant spike, Noontide models oral absorption and first-order hepatic elimination via the unnormalized Bateman equation, then linearly superposes every intake over the past 36 hours.</p> </div> </div> <div class="lab-figure"> <div class="lab-chart-box"> <svg id="m-bateman-svg" viewBox="0 0 760 280" role="img" aria-label="One-Compartment Caffeine Pharmacokinetics"></svg> <div class="lab-legend"> <span><i class="leg-line" style="background: var(--venetian);"></i>Selected t½</span> <span><i class="leg-line dotted" style="border-color: var(--slate);"></i>Fast (4.0 h)</span> <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>Slow (7.0 h)</span> <span><i class="leg-line dashed" style="border-color: rgba(28,34,42,0.35);"></i>50 mg reference</span> </div> </div> <div class="lab-controls-panel"> <div class="lab-readouts tabular"> <div><span>Time to peak (t_peak)</span><strong id="bm-tpeak">55 min</strong></div> <div><span>Peak active load</span><strong id="bm-peakmg">88 mg</strong></div> <div><span>Remaining at +6 h</span><strong id="bm-6h">48 mg</strong></div> <div><span>Remaining at +10 h</span><strong id="bm-10h">29 mg</strong></div> </div> <div class="lab-slider-row"> <div class="lab-slider-head tabular"> <span>Personal half-life (t½)</span> <strong id="bm-hl-val">5.4 h</strong> </div> <input class="dark-range" id="bm-hl-slider" type="range" min="3.5" max="8.0" step="0.1" value="5.4"> </div> <div class="lab-slider-row"> <div class="lab-slider-head tabular"> <span>Single intake dose</span> <strong id="bm-dose-val">100 mg</strong> </div> <input class="dark-range" id="bm-dose-slider" type="range" min="40" max="200" step="5" value="100"> </div> <div class="lab-toggles"> <label class="lab-check"> <input id="bm-compare-toggle" type="checkbox" checked> <span>Overlay fast (4.0 h) &amp; slow (7.0 h) reference curves</span> </label> </div> </div> </div> <div class="spec-columns"> <div> <h3 class="spec-subheading">Core Equations</h3> <div class="eq-list"> <div class="eq-item"> <div class="eq-label">Unnormalized Bateman Equation (F = 1.0)</div> <code class="eq-expr">C_i(Δt) = D_i · (k_a / (k_a − k_e)) · (e^{−k_e Δt} − e^{−k_a Δt})</code> <p class="eq-note">Exact one-compartment oral model. Simultaneous elimination during the ~45–60 min absorption phase means a 100 mg dose realistically peaks near ~87–90 mg rather than 100 mg.</p> </div><div class="eq-item"> <div class="eq-label">Closed-Form Time to Peak</div> <code class="eq-expr">t_peak = ln(k_a / k_e) / (k_a − k_e),   k_e = ln(2) / t½</code> <p class="eq-note">With k_a = 3.8 h⁻¹, peak concentration shifts naturally from ~49 min (t½ = 4.0 h) to ~61 min (t½ = 7.0 h).</p> </div><div class="eq-item"> <div class="eq-label">Multi-Cup Superposition &amp; 95 mg Cutoff Solver</div> <code class="eq-expr">C_total(t) = Σ C_i(t − t_i)  for 0 &lt; t − t_i &lt; 36 h</code> <p class="eq-note">Estimated cutoff time is solved by 18-iteration binary search for the latest hour an additional 95 mg drink stays below your bedtime reference level.</p> </div> </div> </div> <div> <h3 class="spec-subheading">Parameters in NoontideCore</h3> <table class="spec-table"> <tbody> <tr> <td class="mono-col">k_a</td> <td class="val-col tabular">3.8 h⁻¹</td> <td>First-order oral gastrointestinal absorption rate constant</td> </tr><tr> <td class="mono-col">t½</td> <td class="val-col tabular">3.5 – 8.0 h</td> <td>User-configurable elimination half-life (default 5.4 h)</td> </tr><tr> <td class="mono-col">F</td> <td class="val-col tabular">1.0</td> <td>Complete oral bioavailability (~100% in humans, negligible first-pass loss)</td> </tr><tr> <td class="mono-col">Reference</td> <td class="val-col tabular">30 / 50 / 75 mg</td> <td>Configurable bedtime residual reference level (default 50 mg)</td> </tr> </tbody> </table> <h3 class="spec-subheading" style="margin-top: 28px;">Primary Literature</h3> <ul class="ref-list"> <li> <span class="ref-text"> Drake, C., Roehrs, T., Shambroom, J., &amp; Roth, T. (2013). <em>Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.</em> Journal of Clinical Sleep Medicine, 9(11), 1195–1200.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/24235903/" target="_blank" rel="noopener noreferrer"> <span>PMID 24235903</span> <span aria-hidden="true">↗</span> </a> </li><li> <span class="ref-text"> Blanchard, J., &amp; Sawers, S. J. (1983). <em>The absolute bioavailability of caffeine in man.</em> European Journal of Clinical Pharmacology, 24(1), 93–98.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/6832208/" target="_blank" rel="noopener noreferrer"> <span>PMID 6832208</span> <span aria-hidden="true">↗</span> </a> </li> </ul> </div> </div> </div> </section> <!-- 03 · 14-DAY SLEEP DEBT --> <section class="model-chapter" id="sleep-debt"> <div class="container models-container"> <div class="chapter-head"> <span class="chapter-num tabular">03</span> <div> <h2>Cumulative Sleep Debt Decay &amp; Nap Credit</h2> <p class="chapter-summary">Chronic partial sleep restriction accumulates dose-dependent deficits that a single weekend sleep-in cannot erase. Noontide runs a chronological 14-day forward recursion clamped non-negative each day, preventing past oversleep from being banked against future sleep loss.</p> </div> </div> <div class="lab-figure"> <div class="lab-chart-box"> <svg id="m-debt-svg" viewBox="0 0 760 280" role="img" aria-label="Cumulative Sleep Debt Decay &#38; Nap Credit"></svg> <div class="lab-legend"> <span><i class="leg-swatch" style="background: rgba(22,39,59,0.22);"></i>Nightly sleep</span> <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>Sleep goal (7.8 h)</span> <span><i class="leg-line" style="background: var(--venetian);"></i>Running debt</span> </div> </div> <div class="lab-controls-panel"> <div class="lab-readouts tabular"> <div><span>Day 14 Rolling Debt</span><strong id="sd-debt-val">3h 28m</strong></div> <div><span>Suggested Earlier Bedtime</span><strong id="sd-early-val">60 min</strong></div> <div><span>Last Night Weight</span><strong>100%</strong></div> <div><span>Day −13 Weight</span><strong>12.1%</strong></div> </div> <div class="scenario-pills" id="sd-scenarios"> <button type="button" class="scenario-pill active" data-sd-scenario="weekday"> 1 h short on weekdays </button><button type="button" class="scenario-pill" data-sd-scenario="catchup"> One +2 h catch-up night </button><button type="button" class="scenario-pill" data-sd-scenario="nap"> With 25 min afternoon naps </button> </div> <p class="scenario-desc" id="sd-scenario-desc">Sleeping 6.8 h vs a 7.8 h goal across workdays builds debt steadily even with normal weekends.</p> </div> </div> <div class="spec-columns"> <div> <h3 class="spec-subheading">Core Equations</h3> <div class="eq-list"> <div class="eq-item"> <div class="eq-label">14-Day Chronological Forward Recursion</div> <code class="eq-expr">D_t = clamp(0, 12 h,  0.85 · D_{t−1} + Δ_t − N_t)</code> <p class="eq-note">Daily non-negative clamping ensures prior oversleep cannot carry negative credit into a future all-nighter.</p> </div><div class="eq-item"> <div class="eq-label">Asymmetric Sleep Delta &amp; Nap Credit</div> <code class="eq-expr">Δ_t = (G − H_t) if H_t ≤ G, else 0.75 · (G − H_t);   N_t = min(0.75 h, 0.65 · nap_t)</code> <p class="eq-note">Short nights add 100% of deficit; recovery nights offset at 75%; daytime naps credit 65% up to 45 min/day.</p> </div><div class="eq-item"> <div class="eq-label">Source Priority &amp; Free-Sleep Goal Estimation</div> <code class="eq-expr">HealthKit Sleep Stages (3) &gt; Manual Log (2) &gt; HealthKit In-Bed × 0.92 (1)</code> <p class="eq-note">Suggested sleep goal blends 60% P75 + 40% median with weekend free-sleep mornings (capped at +1.25 h lift, clamped to 6.5–9.25 h).</p> </div> </div> </div> <div> <h3 class="spec-subheading">Parameters in NoontideCore</h3> <table class="spec-table"> <tbody> <tr> <td class="mono-col">λ</td> <td class="val-col tabular">0.85 / day</td> <td>Daily exponential decay factor (~12% residual weight at day −13)</td> </tr><tr> <td class="mono-col">0.75</td> <td class="val-col tabular">oversleep factor</td> <td>Diminishing marginal recovery from single-night catch-up sleep</td> </tr><tr> <td class="mono-col">0.65</td> <td class="val-col tabular">nap credit (≤ 45 m)</td> <td>Proportion of daytime nap duration credited toward rolling debt</td> </tr><tr> <td class="mono-col">15–60 min</td> <td class="val-col tabular">bedtime shift</td> <td>Practical nightly bedtime shift recommendation when debt ≥ 30 min</td> </tr> </tbody> </table> <h3 class="spec-subheading" style="margin-top: 28px;">Primary Literature</h3> <ul class="ref-list"> <li> <span class="ref-text"> Van Dongen, H. P. A., Maislin, G., Mullington, J. M., &amp; Dinges, D. F. (2003). <em>The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology.</em> Sleep, 26(2), 117–126.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/12683469/" target="_blank" rel="noopener noreferrer"> <span>PMID 12683469</span> <span aria-hidden="true">↗</span> </a> </li><li> <span class="ref-text"> Brooks, A., &amp; Lack, L. (2006). <em>A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative?.</em> Sleep, 29(6), 831–840.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/16796222/" target="_blank" rel="noopener noreferrer"> <span>PMID 16796222</span> <span aria-hidden="true">↗</span> </a> </li> </ul> </div> </div> </div> </section> <!-- 04 · 28-DAY PHYSIOLOGICAL BASELINE --> <section class="model-chapter" id="physiological-baseline"> <div class="container models-container"> <div class="chapter-head"> <span class="chapter-num tabular">04</span> <div> <h2>Individualized Physiological Baseline &amp; Adaptive Fusion</h2> <p class="chapter-summary">Eight hours of sleep does not guarantee high readiness when autonomic recovery is depressed. Noontide compares each available Apple Health metric against your own 28-day robust Median/MAD baseline and renormalizes weights gracefully across Apple Watch, Garmin, Oura, or iPhone alone.</p> </div> </div> <div class="lab-figure"> <div class="lab-chart-box"> <svg id="m-baseline-svg" viewBox="0 0 760 280" role="img" aria-label="Individualized Physiological Baseline &#38; Adaptive Fusion"></svg> <div class="lab-legend"> <span><i class="leg-line" style="background: var(--prussian);"></i>28-day ln(HRV)</span> <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>Personal median</span> <span><i class="leg-swatch" style="background: rgba(22,39,59,0.10);"></i>±1.4826 × MAD</span> <span><i class="leg-dot" style="background: var(--venetian);"></i>Today</span> </div> </div> <div class="lab-controls-panel"> <div class="lab-readouts tabular"> <div><span>Effective Z-Score</span><strong id="bl-z-val">+0.12 σ</strong></div> <div><span>Readiness Modifier</span><strong id="bl-mod-val">0.0%</strong></div> <div><span>Exertion Drain</span><strong id="bl-drain-val">0.0%</strong></div> <div><span>Fused Signals</span><strong id="bl-count-val">5 / 5</strong></div> </div> <div class="scenario-pills" id="bl-scenarios"> <button type="button" class="scenario-pill active" data-bl-scenario="normal"> Within baseline </button><button type="button" class="scenario-pill" data-bl-scenario="deviation"> Multi-signal dip </button><button type="button" class="scenario-pill" data-bl-scenario="exertion"> High activity load (1.7×) </button> </div> <p class="scenario-desc" id="bl-scenario-desc">Today’s readings sit inside your 28-day robust dispersion band; energy follows pure sleep-debt and circadian math.</p> </div> </div> <div class="spec-columns"> <div> <h3 class="spec-subheading">Core Equations</h3> <div class="eq-list"> <div class="eq-item"> <div class="eq-label">Log-Transformed Robust Z-Score (Median / MAD)</div> <code class="eq-expr">z_k = (x_k − median(X_{28d})) / max(σ_min, 1.4826 · MAD(X_{28d}))</code> <p class="eq-note">HRV uses ln(SDNN) to normalize right-skewed distributions; Median/MAD prevents multi-day outlier spells from corrupting your baseline.</p> </div><div class="eq-item"> <div class="eq-label">Adaptive Renormalization &amp; Single-Signal Guardrail</div> <code class="eq-expr">z_eff = min(Σ w_k z_k / Σ w_k,  0.85 · min(z_k))  when min(z_k) ≤ −1.6</code> <p class="eq-note">Missing sensors are dropped and remaining weights renormalized. A severe spike in one signal cannot be diluted away by normal metrics.</p> </div><div class="eq-item"> <div class="eq-label">Readiness Modifier &amp; Progressive Activity Drain</div> <code class="eq-expr">mod ∈ [−0.28, +0.07];   drain(τ_S) = min(0.13, 0.11·(ratio − 1.15)) · clamp(0, 1, (τ_S − 2)/11)</code> <p class="eq-note">Wrist temperature acts strictly as a negative-only guardrail (&gt; +0.25 °C above ≥3-night baseline) so normal nights never dilute recovery.</p> </div> </div> </div> <div> <h3 class="spec-subheading">Primary Literature</h3> <ul class="ref-list"> <li> <span class="ref-text"> Plews, D. J., Laursen, P. B., Stanley, J., Kilding, A. E., &amp; Buchheit, M. (2013). <em>Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring.</em> Sports Medicine, 43(9), 773–781.
+</span> <a class="model-link" href="https://pubmed.ncbi.nlm.nih.gov/23852425/" target="_blank" rel="noopener noreferrer"> <span>PMID 23852425</span> <span aria-hidden="true">↗</span> </a> </li><li> <span class="ref-text"> Leys, C., Ley, C., Klein, O., Bernard, P., &amp; Licata, L. (2013). <em>Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median.</em> Journal of Experimental Social Psychology, 49(4), 764–766.
+</span> <a class="model-link" href="https://doi.org/10.1016/j.jesp.2013.03.013" target="_blank" rel="noopener noreferrer"> <span>DOI 10.1016/j.jesp.2013.03.013</span> <span aria-hidden="true">↗</span> </a> </li> </ul> </div> </div> <div class="signal-table-wrap"> <table class="signal-table"> <thead> <tr> <th>Signal</th><th>Weight</th><th>Min σ</th><th>Direction</th><th>Typical Sources</th> </tr> </thead> <tbody> <tr> <td><strong>ln(HRV SDNN)</strong></td> <td class="tabular">0.40</td> <td class="tabular">0.12</td> <td>Higher = better</td> <td>Apple Watch, Oura</td> </tr><tr> <td><strong>Resting Heart Rate</strong></td> <td class="tabular">0.30</td> <td class="tabular">2.5 bpm</td> <td>Lower = better</td> <td>Apple Watch, Garmin, Oura</td> </tr><tr> <td><strong>Overnight Respiratory Rate</strong></td> <td class="tabular">0.25</td> <td class="tabular">0.7 br/min</td> <td>Lower = better</td> <td>Apple Watch, Garmin, Oura</td> </tr><tr> <td><strong>Sleeping Wrist Temp</strong></td> <td class="tabular">0.25*</td> <td class="tabular">0.30 °C</td> <td>Negative-only (&gt; +0.25 °C)</td> <td>Apple Watch S8+ / Ultra</td> </tr><tr> <td><strong>14-Day Active Energy</strong></td> <td class="tabular">Drain</td> <td class="tabular">1.15× ratio</td> <td>Higher = faster drain</td> <td>Apple Watch, Garmin, iPhone</td> </tr> </tbody> </table> <p class="degradation-note">Graceful degradation: when a device does not sync HRV to Apple Health (such as Garmin), remaining signals automatically renormalize to 100% weight. With zero wearable metrics, the modifier stays strictly 0.0.</p> </div> </div> </section> <!-- 05 · MODEL BOUNDARIES --> <section class="model-chapter model-scope"> <div class="container models-container"> <div class="chapter-head"> <span class="chapter-num tabular">05</span> <div> <h2>Model Boundaries &amp; Non-Medical Scope</h2> </div> </div> <div class="scope-grid"> <div class="scope-item"> <h3>Estimation, not laboratory assay</h3> <p>Suggested bedtime windows are inferred from wake anchors and rolling sleep debt—Noontide does not measure blood or salivary melatonin. Similarly, caffeine curves assume standard oral absorption and a user-set half-life; genetic CYP1A2 differences, pregnancy, or medications can shift true clearance.</p> </div><div class="scope-item"> <h3>Not a medical device</h3> <p>Biometric baseline deviations reflect statistical differences from your recent Apple Health history. They are intended strictly for daily energy awareness and scheduling, and must not be used to diagnose, treat, or screen for medical conditions.</p> </div><div class="scope-item"> <h3>On-device computation</h3> <p>All four engines run locally inside the Swift package NoontideCore with zero server uploads, zero external telemetry, and deterministic unit-test coverage.</p> </div> </div> <footer class="legal-footer"> <span>© 2026 Noontide</span> <div class="footer-links"> <a href="/noontide-web/privacy/">Privacy</a> <span>·</span> <a href="/noontide-web/terms/">Terms</a> <span>·</span> <a href="/noontide-web/support/">Support</a> </div> </footer> </div> </section> </main>  </body></html> <script>(function(){const copy = {"lang":"en","pageTitle":"Computational Models — Noontide","pageDescription":"Interactive breakdown of Noontide’s Two-Process circadian model, Bateman caffeine pharmacokinetics, 14-day sleep debt decay, and 28-day robust physiological baseline.","brand":"NOONTIDE","backHome":"← Home","langSwitch":"简体中文","toc":[{"id":"two-process","num":"01","label":"Two-Process"},{"id":"caffeine-pk","num":"02","label":"Caffeine PK"},{"id":"sleep-debt","num":"03","label":"Sleep Debt"},{"id":"physiological-baseline","num":"04","label":"Baseline"}],"hero":{"eyebrow":"NOONTIDE · METHODOLOGY","title":"Computational Models & References","intro":"Every curve and estimate in Noontide is computed locally on iPhone from deterministic equations grounded in published sleep, chronobiology, and pharmacokinetic research.","meta":["NoontideCore (Swift 6)","100% On-Device","8 Peer-Reviewed Citations"]},"twoProcess":{"num":"01","title":"Two-Process Model of Sleep Regulation","summary":"Daily alertness is modeled as the interaction between homeostatic sleep pressure (Process S), which rises monotonically during wakefulness, and an endogenous circadian oscillator (Process C) with multi-day phase inertia. Caffeine masking and daytime nap recovery are layered transparently without erasing underlying sleep debt.","controls":{"debtLabel":"Rolling sleep debt","shiftLabel":"Early wake shift vs 7-day habit","caffeineToggle":"Show 95 mg latte at 09:00","napToggle":"Show 20 min nap at 13:30"},"legend":{"energy":"Perceived energy","baseline":"Physiological baseline","processS":"Process S (sleep pressure)","processC":"Process C (circadian drive)"},"readouts":{"morningPeak":"Morning Peak","afternoonDip":"Afternoon Dip","bedtimeWindow":"Suggested Bedtime","phaseAnchor":"Process C Anchor"},"equationsTitle":"Core Equations","equations":[{"label":"Process S (Homeostatic Pressure)","expr":"S(τ_S) = s_0 + (1 − s_0)(1 − e^{−(τ_S + 0.5)/18.5}) · σ(1.4 τ_S)","note":"Anchored to today’s actual wake time τ_S. Initial pressure s_0 = 0.08 + 0.22·(debt/8) + strainPenalty."},{"label":"Process C (Circadian Drive & Phase Inertia)","expr":"τ_C anchored at 0.75 · median(wake_{7d}) + 0.25 · wake_{today}","note":"Models the endogenous SCN pacemaker using a 24 h primary wave, post-lunch dip dipole (~7.8 h), evening wake-maintenance lift (~11.4 h), and nocturnal decline (~15.8 h)."},{"label":"Soft-Clamped Energy & Caffeine Masking","expr":"E_base = 0.52 + 0.41 · tanh((raw − 0.52) / 0.44),   ΔE_caff = 0.16 · [C]/([C] + 85) · P(τ_S, debt)","note":"Smooth tanh compression keeps estimates within [0.11, 0.95] without flat clipping. Caffeine follows saturating Michaelis-Menten kinetics."}],"params":[{"symbol":"τ_S / τ_C","value":"hours since wake","meaning":"Separated homeostatic wake time vs 7-day habitual circadian anchor"},{"symbol":"75% / 25%","value":"phase inertia","meaning":"Prevents a single early flight or weekend sleep-in from instantly shifting your clock"},{"symbol":"K_m","value":"85 mg","meaning":"Half-saturation constant for adenosine receptor masking by active caffeine"},{"symbol":"ΔE_nap","value":"≤ +0.10","meaning":"Post-nap alertness lift peaking ~30 min after waking, decaying over ~4 h"}],"refs":[{"authors":"Borbély, A. A.","year":"1982","title":"A two process model of sleep regulation","journal":"Human Neurobiology, 1(3), 195–204","idLabel":"PMID 7185792","url":"https://pubmed.ncbi.nlm.nih.gov/7185792/"},{"authors":"Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T.","year":"2016","title":"The two-process model of sleep regulation: a reappraisal","journal":"Journal of Sleep Research, 25(2), 131–143","idLabel":"PMID 26762182","url":"https://pubmed.ncbi.nlm.nih.gov/26762182/"}]},"bateman":{"num":"02","title":"One-Compartment Caffeine Pharmacokinetics","summary":"Instead of treating a cup of coffee as an instant spike, Noontide models oral absorption and first-order hepatic elimination via the unnormalized Bateman equation, then linearly superposes every intake over the past 36 hours.","controls":{"halfLifeLabel":"Personal half-life (t½)","doseLabel":"Single intake dose","compareLabel":"Overlay fast (4.0 h) & slow (7.0 h) reference curves"},"readouts":{"peakTime":"Time to peak (t_peak)","peakMg":"Peak active load","atSixHours":"Remaining at +6 h","atTenHours":"Remaining at +10 h"},"legend":{"personal":"Selected t½","fast":"Fast (4.0 h)","slow":"Slow (7.0 h)","reference":"50 mg reference"},"equationsTitle":"Core Equations","equations":[{"label":"Unnormalized Bateman Equation (F = 1.0)","expr":"C_i(Δt) = D_i · (k_a / (k_a − k_e)) · (e^{−k_e Δt} − e^{−k_a Δt})","note":"Exact one-compartment oral model. Simultaneous elimination during the ~45–60 min absorption phase means a 100 mg dose realistically peaks near ~87–90 mg rather than 100 mg."},{"label":"Closed-Form Time to Peak","expr":"t_peak = ln(k_a / k_e) / (k_a − k_e),   k_e = ln(2) / t½","note":"With k_a = 3.8 h⁻¹, peak concentration shifts naturally from ~49 min (t½ = 4.0 h) to ~61 min (t½ = 7.0 h)."},{"label":"Multi-Cup Superposition & 95 mg Cutoff Solver","expr":"C_total(t) = Σ C_i(t − t_i)  for 0 < t − t_i < 36 h","note":"Estimated cutoff time is solved by 18-iteration binary search for the latest hour an additional 95 mg drink stays below your bedtime reference level."}],"params":[{"symbol":"k_a","value":"3.8 h⁻¹","meaning":"First-order oral gastrointestinal absorption rate constant"},{"symbol":"t½","value":"3.5 – 8.0 h","meaning":"User-configurable elimination half-life (default 5.4 h)"},{"symbol":"F","value":"1.0","meaning":"Complete oral bioavailability (~100% in humans, negligible first-pass loss)"},{"symbol":"Reference","value":"30 / 50 / 75 mg","meaning":"Configurable bedtime residual reference level (default 50 mg)"}],"refs":[{"authors":"Drake, C., Roehrs, T., Shambroom, J., & Roth, T.","year":"2013","title":"Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed","journal":"Journal of Clinical Sleep Medicine, 9(11), 1195–1200","idLabel":"PMID 24235903","url":"https://pubmed.ncbi.nlm.nih.gov/24235903/"},{"authors":"Blanchard, J., & Sawers, S. J.","year":"1983","title":"The absolute bioavailability of caffeine in man","journal":"European Journal of Clinical Pharmacology, 24(1), 93–98","idLabel":"PMID 6832208","url":"https://pubmed.ncbi.nlm.nih.gov/6832208/"}]},"sleepDebt":{"num":"03","title":"Cumulative Sleep Debt Decay & Nap Credit","summary":"Chronic partial sleep restriction accumulates dose-dependent deficits that a single weekend sleep-in cannot erase. Noontide runs a chronological 14-day forward recursion clamped non-negative each day, preventing past oversleep from being banked against future sleep loss.","scenarios":[{"id":"weekday","label":"1 h short on weekdays","desc":"Sleeping 6.8 h vs a 7.8 h goal across workdays builds debt steadily even with normal weekends."},{"id":"catchup","label":"One +2 h catch-up night","desc":"Oversleep carries a 0.75 recovery factor—one long Sunday night eases recent debt but does not clear two weeks."},{"id":"nap","label":"With 25 min afternoon naps","desc":"Daytime naps (10–90 min) offset debt at 65% efficiency, capped at 45 min of debt credit per day."}],"readouts":{"debtLabel":"Day 14 Rolling Debt","earlyLabel":"Suggested Earlier Bedtime","weightToday":"Last Night Weight","weightDay14":"Day −13 Weight"},"legend":{"sleep":"Nightly sleep","goal":"Sleep goal (7.8 h)","debt":"Running debt"},"equationsTitle":"Core Equations","equations":[{"label":"14-Day Chronological Forward Recursion","expr":"D_t = clamp(0, 12 h,  0.85 · D_{t−1} + Δ_t − N_t)","note":"Daily non-negative clamping ensures prior oversleep cannot carry negative credit into a future all-nighter."},{"label":"Asymmetric Sleep Delta & Nap Credit","expr":"Δ_t = (G − H_t) if H_t ≤ G, else 0.75 · (G − H_t);   N_t = min(0.75 h, 0.65 · nap_t)","note":"Short nights add 100% of deficit; recovery nights offset at 75%; daytime naps credit 65% up to 45 min/day."},{"label":"Source Priority & Free-Sleep Goal Estimation","expr":"HealthKit Sleep Stages (3) > Manual Log (2) > HealthKit In-Bed × 0.92 (1)","note":"Suggested sleep goal blends 60% P75 + 40% median with weekend free-sleep mornings (capped at +1.25 h lift, clamped to 6.5–9.25 h)."}],"params":[{"symbol":"λ","value":"0.85 / day","meaning":"Daily exponential decay factor (~12% residual weight at day −13)"},{"symbol":"0.75","value":"oversleep factor","meaning":"Diminishing marginal recovery from single-night catch-up sleep"},{"symbol":"0.65","value":"nap credit (≤ 45 m)","meaning":"Proportion of daytime nap duration credited toward rolling debt"},{"symbol":"15–60 min","value":"bedtime shift","meaning":"Practical nightly bedtime shift recommendation when debt ≥ 30 min"}],"refs":[{"authors":"Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F.","year":"2003","title":"The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology","journal":"Sleep, 26(2), 117–126","idLabel":"PMID 12683469","url":"https://pubmed.ncbi.nlm.nih.gov/12683469/"},{"authors":"Brooks, A., & Lack, L.","year":"2006","title":"A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative?","journal":"Sleep, 29(6), 831–840","idLabel":"PMID 16796222","url":"https://pubmed.ncbi.nlm.nih.gov/16796222/"}]},"baseline":{"num":"04","title":"Individualized Physiological Baseline & Adaptive Fusion","summary":"Eight hours of sleep does not guarantee high readiness when autonomic recovery is depressed. Noontide compares each available Apple Health metric against your own 28-day robust Median/MAD baseline and renormalizes weights gracefully across Apple Watch, Garmin, Oura, or iPhone alone.","scenarios":[{"id":"normal","label":"Within baseline","desc":"Today’s readings sit inside your 28-day robust dispersion band; energy follows pure sleep-debt and circadian math."},{"id":"deviation","label":"Multi-signal dip","desc":"Depressed ln(HRV) paired with elevated resting HR or respiratory rate activates the single-signal guardrail and lowers today’s energy ceiling."},{"id":"exertion","label":"High activity load (1.7×)","desc":"Active energy well above your 14-day average adds progressive daytime drain rather than penalizing morning wakefulness."}],"readouts":{"zScore":"Effective Z-Score","modifier":"Readiness Modifier","exertion":"Exertion Drain","activeCount":"Fused Signals"},"legend":{"history":"28-day ln(HRV)","median":"Personal median","band":"±1.4826 × MAD","today":"Today"},"equationsTitle":"Core Equations","equations":[{"label":"Log-Transformed Robust Z-Score (Median / MAD)","expr":"z_k = (x_k − median(X_{28d})) / max(σ_min, 1.4826 · MAD(X_{28d}))","note":"HRV uses ln(SDNN) to normalize right-skewed distributions; Median/MAD prevents multi-day outlier spells from corrupting your baseline."},{"label":"Adaptive Renormalization & Single-Signal Guardrail","expr":"z_eff = min(Σ w_k z_k / Σ w_k,  0.85 · min(z_k))  when min(z_k) ≤ −1.6","note":"Missing sensors are dropped and remaining weights renormalized. A severe spike in one signal cannot be diluted away by normal metrics."},{"label":"Readiness Modifier & Progressive Activity Drain","expr":"mod ∈ [−0.28, +0.07];   drain(τ_S) = min(0.13, 0.11·(ratio − 1.15)) · clamp(0, 1, (τ_S − 2)/11)","note":"Wrist temperature acts strictly as a negative-only guardrail (> +0.25 °C above ≥3-night baseline) so normal nights never dilute recovery."}],"signalTableHeaders":["Signal","Weight","Min σ","Direction","Typical Sources"],"signals":[{"signal":"ln(HRV SDNN)","weight":"0.40","minSd":"0.12","direction":"Higher = better","devices":"Apple Watch, Oura"},{"signal":"Resting Heart Rate","weight":"0.30","minSd":"2.5 bpm","direction":"Lower = better","devices":"Apple Watch, Garmin, Oura"},{"signal":"Overnight Respiratory Rate","weight":"0.25","minSd":"0.7 br/min","direction":"Lower = better","devices":"Apple Watch, Garmin, Oura"},{"signal":"Sleeping Wrist Temp","weight":"0.25*","minSd":"0.30 °C","direction":"Negative-only (> +0.25 °C)","devices":"Apple Watch S8+ / Ultra"},{"signal":"14-Day Active Energy","weight":"Drain","minSd":"1.15× ratio","direction":"Higher = faster drain","devices":"Apple Watch, Garmin, iPhone"}],"degradationNote":"Graceful degradation: when a device does not sync HRV to Apple Health (such as Garmin), remaining signals automatically renormalize to 100% weight. With zero wearable metrics, the modifier stays strictly 0.0.","refs":[{"authors":"Plews, D. J., Laursen, P. B., Stanley, J., Kilding, A. E., & Buchheit, M.","year":"2013","title":"Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring","journal":"Sports Medicine, 43(9), 773–781","idLabel":"PMID 23852425","url":"https://pubmed.ncbi.nlm.nih.gov/23852425/"},{"authors":"Leys, C., Ley, C., Klein, O., Bernard, P., & Licata, L.","year":"2013","title":"Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median","journal":"Journal of Experimental Social Psychology, 49(4), 764–766","idLabel":"DOI 10.1016/j.jesp.2013.03.013","url":"https://doi.org/10.1016/j.jesp.2013.03.013"}]},"scope":{"num":"05","title":"Model Boundaries & Non-Medical Scope","items":[{"heading":"Estimation, not laboratory assay","body":"Suggested bedtime windows are inferred from wake anchors and rolling sleep debt—Noontide does not measure blood or salivary melatonin. Similarly, caffeine curves assume standard oral absorption and a user-set half-life; genetic CYP1A2 differences, pregnancy, or medications can shift true clearance."},{"heading":"Not a medical device","body":"Biometric baseline deviations reflect statistical differences from your recent Apple Health history. They are intended strictly for daily energy awareness and scheduling, and must not be used to diagnose, treat, or screen for medical conditions."},{"heading":"On-device computation","body":"All four engines run locally inside the Swift package NoontideCore with zero server uploads, zero external telemetry, and deterministic unit-test coverage."}]},"refsHeading":"Primary Literature","paramsHeading":"Parameters in NoontideCore","footerLeft":"© 2026 Noontide"};
+const locale = "en";
+
+  const isZh = locale === 'zh';
+
+  function fmtHour(h) {
+    const norm = ((h % 24) + 24) % 24;
+    const hh = Math.floor(norm);
+    const mm = Math.round((norm - hh) * 60);
+    const carry = mm === 60 ? 1 : 0;
+    return `${String((hh + carry) % 24).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
+  }
+
+  function fmtDur(hours) {
+    const mins = Math.max(0, Math.round(hours * 60));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h === 0) return `${m}m`;
+    if (m === 0) return `${h}h`;
+    return `${h}h ${m}m`;
+  }
+
+  function batemanSingle(doseMg, deltaHours, halfLife) {
+    if (doseMg <= 0 || deltaHours <= 0) return 0;
+    const ka = 3.8;
+    const ke = Math.LN2 / Math.max(1.0, halfLife);
+    if (Math.abs(ka - ke) < 1e-4) {
+      return Math.max(0, doseMg * ke * deltaHours * Math.exp(-ke * deltaHours));
+    }
+    return Math.max(0, doseMg * (ka / (ka - ke)) * (Math.exp(-ke * deltaHours) - Math.exp(-ka * deltaHours)));
+  }
+
+  function peakTimeHours(halfLife) {
+    const ka = 3.8;
+    const ke = Math.LN2 / Math.max(1.0, halfLife);
+    if (Math.abs(ka - ke) < 1e-4) return 1.0 / ke;
+    return Math.log(ka / ke) / (ka - ke);
+  }
+
+  // =========================================================================
+  // 01 · TWO-PROCESS MODEL INTERACTIVE SVG
+  // =========================================================================
+  function evalTwoProcess(hour, wakeActual, wakeHabit, debtHours, withCaff, withNap) {
+    const anchorC = 0.75 * wakeHabit + 0.25 * wakeActual;
+    const tauS = Math.max(-3, Math.min(22, hour - wakeActual));
+    const tauC = Math.max(-3, Math.min(22, hour - anchorC));
+    const debtNorm = Math.min(1, Math.max(0, debtHours / 8));
+
+    const s0 = Math.min(0.55, 0.08 + 0.22 * debtNorm);
+    const awakeRamp = 1 / (1 + Math.exp(-tauS * 1.4));
+    const processS = s0 + (1 - s0) * (1 - Math.exp(-Math.max(0, tauS + 0.5) / 18.5)) * awakeRamp;
+
+    const primary = 0.30 * Math.sin((2 * Math.PI * (tauC - 0.6)) / 24);
+    const dip = -0.11 * Math.exp(-Math.pow((tauC - 7.8) / 2.1, 2));
+    const eve = 0.09 * Math.exp(-Math.pow((tauC - 11.4) / 2.3, 2));
+    const preWake = -0.18 * (1 - awakeRamp);
+    const mela = -0.22 / (1 + Math.exp(-(tauC - 15.8) * 0.72));
+    const processC = 0.58 + primary + dip + eve + preWake + mela;
+
+    const raw = processC - 0.38 * processS + 0.24 - 0.10 * debtNorm;
+    let baseE = Math.min(0.95, Math.max(0.11, 0.52 + 0.41 * Math.tanh((raw - 0.52) / 0.44)));
+
+    if (withNap) {
+      const hSinceWake = hour - (13.5 + 20 / 60);
+      if (hSinceWake > 0 && hSinceWake < 4.5) {
+        const ramp = Math.min(1, hSinceWake / 0.25);
+        const decay = Math.exp(-hSinceWake / 2.6);
+        baseE = Math.min(0.95, baseE + 0.085 * (20 / 25) * ramp * decay);
+      }
+    }
+
+    let caffLift = 0;
+    if (withCaff) {
+      const cMg = batemanSingle(95, hour - 9.0, 5.4);
+      if (cMg > 4) {
+        const pressure = 0.35 + 0.45 * (1 - Math.exp(-Math.max(0, tauS) / 16)) + 0.20 * debtNorm;
+        const sat = cMg / (cMg + 85);
+        caffLift = Math.min(0.15, Math.max(0, 0.16 * sat * pressure));
+      }
+    }
+
+    const totalE = Math.min(0.96, baseE + caffLift);
+    return { processS, processC: Math.min(1, Math.max(0, processC)), baseE, totalE, anchorC };
+  }
+
+  function renderTwoProcess() {
+    const svg = document.getElementById('m-two-process-svg');
+    if (!svg) return;
+    const debt = parseFloat(document.getElementById('tp-debt-slider').value);
+    const shift = parseFloat(document.getElementById('tp-shift-slider').value);
+    const withCaff = document.getElementById('tp-caff-toggle').checked;
+    const withNap = document.getElementById('tp-nap-toggle').checked;
+
+    const habitWake = 6.75;
+    const actualWake = habitWake + shift;
+    const anchorC = 0.75 * habitWake + 0.25 * actualWake;
+
+    document.getElementById('tp-debt-val').textContent = `${debt.toFixed(2).replace(/\.00$/, '.0')} h`;
+    document.getElementById('tp-shift-val').textContent = `${shift >= 0 ? '+' : ''}${shift.toFixed(2).replace(/\.00$/, '.0')} h`;
+
+    const W = 760, H = 280, padL = 44, padR = 20, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xOf = (h) => padL + ((h - 6) / 20) * plotW;
+    const yOf = (v) => padT + (1 - Math.min(1, Math.max(0, v))) * plotH;
+
+    const ptsBase = [], ptsTotal = [], ptsS = [], ptsC = [];
+    for (let i = 0; i <= 120; i++) {
+      const h = 6 + (20 * i) / 120;
+      const r = evalTwoProcess(h, actualWake, habitWake, debt, withCaff, withNap);
+      ptsBase.push(`${xOf(h).toFixed(1)},${yOf(r.baseE).toFixed(1)}`);
+      ptsTotal.push(`${xOf(h).toFixed(1)},${yOf(r.totalE).toFixed(1)}`);
+      ptsS.push(`${xOf(h).toFixed(1)},${yOf(r.processS).toFixed(1)}`);
+      ptsC.push(`${xOf(h).toFixed(1)},${yOf(r.processC).toFixed(1)}`);
+    }
+
+    const peakSample = evalTwoProcess(anchorC + 3.6, actualWake, habitWake, debt, withCaff, withNap);
+    const dipSample = evalTwoProcess(anchorC + 7.9, actualWake, habitWake, debt, withCaff, withNap);
+    const earlyMins = debt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((debt * 60 * 0.45) / 5) * 5));
+    const bedStart = anchorC + 15.5 - (earlyMins / 60) * 0.6;
+
+    document.getElementById('tp-peak').textContent = `${Math.round(peakSample.totalE * 100)}%`;
+    document.getElementById('tp-dip').textContent = `${Math.round(dipSample.totalE * 100)}%`;
+    document.getElementById('tp-bed').textContent = `${fmtHour(bedStart)} – ${fmtHour(bedStart + 0.75)}`;
+    document.getElementById('tp-anchor').textContent = fmtHour(anchorC);
+
+    const gridHours = [6, 10, 14, 18, 22, 26];
+    let grid = '';
+    [0.25, 0.5, 0.75].forEach((v) => {
+      const y = yOf(v);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(28,34,42,0.08)" stroke-width="1"/>`;
+      grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">${Math.round(v * 100)}%</text>`;
+    });
+    gridHours.forEach((h) => {
+      const x = xOf(h);
+      grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(28,34,42,0.06)" stroke-width="1"/>`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">${String(h % 24).padStart(2, '0')}:00</text>`;
+    });
+
+    const bedX1 = xOf(Math.min(26, Math.max(6, bedStart)));
+    const bedX2 = xOf(Math.min(26, Math.max(6, bedStart + 0.75)));
+    const bedBand = `<rect x="${bedX1}" y="${padT}" width="${Math.max(4, bedX2 - bedX1)}" height="${plotH}" fill="rgba(22,39,59,0.08)"/>`;
+
+    svg.innerHTML = `
+      ${grid}
+      ${bedBand}
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      <polyline points="${ptsC.join(' ')}" fill="none" stroke="#4c6478" stroke-width="1.25" stroke-dasharray="2.5 3.5" opacity="0.65"/>
+      <polyline points="${ptsS.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="1.35" stroke-dasharray="5 4" opacity="0.72"/>
+      ${withCaff ? `<polyline points="${ptsTotal.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="2" stroke-linecap="round"/>` : ''}
+      <polyline points="${ptsBase.join(' ')}" fill="none" stroke="#16273b" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${xOf(anchorC + 3.6)}" cy="${yOf(peakSample.totalE)}" r="3.6" fill="#16273b"/>
+      <circle cx="${xOf(anchorC + 7.9)}" cy="${yOf(dipSample.totalE)}" r="3.6" fill="#be6b3e"/>
+    `;
+  }
+
+  // =========================================================================
+  // 02 · BATEMAN CAFFEINE PK INTERACTIVE SVG
+  // =========================================================================
+  function renderBateman() {
+    const svg = document.getElementById('m-bateman-svg');
+    if (!svg) return;
+    const hl = parseFloat(document.getElementById('bm-hl-slider').value);
+    const dose = parseFloat(document.getElementById('bm-dose-slider').value);
+    const showCompare = document.getElementById('bm-compare-toggle').checked;
+
+    document.getElementById('bm-hl-val').textContent = `${hl.toFixed(1)} h`;
+    document.getElementById('bm-dose-val').textContent = `${Math.round(dose)} mg`;
+
+    const tPeak = peakTimeHours(hl);
+    const peakMg = batemanSingle(dose, tPeak, hl);
+    const mg6 = batemanSingle(dose, 6, hl);
+    const mg10 = batemanSingle(dose, 10, hl);
+
+    document.getElementById('bm-tpeak').textContent = `${Math.round(tPeak * 60)} ${isZh ? '分钟' : 'min'}`;
+    document.getElementById('bm-peakmg').textContent = `${Math.round(peakMg)} mg`;
+    document.getElementById('bm-6h').textContent = `${Math.round(mg6)} mg`;
+    document.getElementById('bm-10h').textContent = `${Math.round(mg10)} mg`;
+
+    const W = 760, H = 280, padL = 48, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxY = Math.max(120, dose * 1.05);
+    const xOf = (h) => padL + (h / 16) * plotW;
+    const yOf = (mg) => padT + (1 - Math.min(1, Math.max(0, mg / maxY))) * plotH;
+
+    const buildPts = (halfLife) => {
+      const arr = [];
+      for (let i = 0; i <= 128; i++) {
+        const h = (16 * i) / 128;
+        arr.push(`${xOf(h).toFixed(1)},${yOf(batemanSingle(dose, h, halfLife)).toFixed(1)}`);
+      }
+      return arr.join(' ');
+    };
+
+    let grid = '';
+    [0, 50, 100, 150, 200].filter((v) => v <= maxY).forEach((v) => {
+      const y = yOf(v);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 50 ? 'rgba(28,34,42,0.34)' : 'rgba(28,34,42,0.08)'}" stroke-width="1" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/>`;
+      grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="${v === 50 ? '#16273b' : '#5c6670'}">${v}</text>`;
+    });
+    [0, 2, 4, 6, 8, 10, 12, 14, 16].forEach((h) => {
+      const x = xOf(h);
+      grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(28,34,42,0.06)" stroke-width="1"/>`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">+${h}h</text>`;
+    });
+
+    // Crossing of 50 mg after peak
+    let crossDot = '';
+    if (peakMg > 50) {
+      let lo = tPeak, hi = 16;
+      if (batemanSingle(dose, hi, hl) <= 50) {
+        for (let k = 0; k < 16; k++) {
+          const mid = 0.5 * (lo + hi);
+          if (batemanSingle(dose, mid, hl) > 50) lo = mid; else hi = mid;
+        }
+        const cx = xOf(hi), cy = yOf(50);
+        crossDot = `<circle cx="${cx}" cy="${cy}" r="3.8" fill="#eee6d8" stroke="#16273b" stroke-width="1.6"/>
+          <text x="${Math.min(W - 44, cx + 6)}" y="${cy - 8}" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">+${hi.toFixed(1)}h</text>`;
+      }
+    }
+
+    const px = xOf(tPeak), py = yOf(peakMg);
+    svg.innerHTML = `
+      ${grid}
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      ${showCompare ? `<polyline points="${buildPts(4.0)}" fill="none" stroke="#4c6478" stroke-width="1.25" stroke-dasharray="2.5 3.5" opacity="0.72"/>` : ''}
+      ${showCompare ? `<polyline points="${buildPts(7.0)}" fill="none" stroke="#16273b" stroke-width="1.25" stroke-dasharray="5 4" opacity="0.58"/>` : ''}
+      <polyline points="${buildPts(hl)}" fill="none" stroke="#be6b3e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${px}" cy="${py}" r="4" fill="#be6b3e"/>
+      <text x="${px + 8}" y="${Math.max(16, py - 4)}" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${Math.round(tPeak * 60)}m · ${Math.round(peakMg)} mg</text>
+      ${crossDot}
+    `;
+  }
+
+  // =========================================================================
+  // 03 · 14-DAY SLEEP DEBT FORWARD RECURSION SVG
+  // =========================================================================
+  const debtScenarios = {
+    weekday: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8],
+      naps:   [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0]
+    },
+    catchup: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 9.8],
+      naps:   [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0]
+    },
+    nap: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8],
+      naps:   [25,  0,   25,  0,   25,  0,   0,   25,  0,   25,  0,   25,  0,   0]
+    }
+  };
+  let activeDebtScenario = 'weekday';
+
+  function renderSleepDebtChart() {
+    const svg = document.getElementById('m-debt-svg');
+    if (!svg) return;
+    const sc = debtScenarios[activeDebtScenario];
+    const goal = 7.8;
+
+    let running = 0;
+    const debtSeries = [];
+    for (let i = 0; i < 14; i++) {
+      running *= 0.85;
+      const delta = goal - sc.nights[i];
+      running += delta >= 0 ? delta : delta * 0.75;
+      if (sc.naps[i] > 0) {
+        running -= Math.min(0.75, (sc.naps[i] / 60) * 0.65);
+      }
+      running = Math.min(12, Math.max(0, running));
+      debtSeries.push(running);
+    }
+
+    const finalDebt = debtSeries[13];
+    const earlyMins = finalDebt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((finalDebt * 60 * 0.45) / 5) * 5));
+    document.getElementById('sd-debt-val').textContent = fmtDur(finalDebt);
+    document.getElementById('sd-early-val').textContent = earlyMins > 0 ? `${earlyMins} ${isZh ? '分钟' : 'min'}` : '0';
+
+    const W = 760, H = 280, padL = 44, padR = 44, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const stepX = plotW / 14;
+    const ySleep = (h) => padT + (1 - Math.min(1, h / 11)) * plotH;
+    const yDebt = (d) => padT + (1 - Math.min(1, d / 6)) * plotH;
+
+    let bars = '';
+    const debtPts = [];
+    for (let i = 0; i < 14; i++) {
+      const cx = padL + (i + 0.5) * stepX;
+      const barW = stepX * 0.48;
+      const top = ySleep(sc.nights[i]);
+      const base = H - padB;
+      const isShort = sc.nights[i] < goal;
+      bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${barW.toFixed(1)}" height="${(base - top).toFixed(1)}" rx="3" fill="${isShort ? 'rgba(22,39,59,0.22)' : 'rgba(22,39,59,0.36)'}"/>`;
+      if (sc.naps[i] > 0) {
+        bars += `<circle cx="${cx.toFixed(1)}" cy="${(top - 7).toFixed(1)}" r="2.8" fill="#be6b3e"/>`;
+      }
+      const dayLabel = i === 13 ? (isZh ? '今' : '0') : `-${13 - i}`;
+      bars += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" font-family="ui-monospace,monospace" fill="#5c6670">${dayLabel}</text>`;
+      debtPts.push(`${cx.toFixed(1)},${yDebt(debtSeries[i]).toFixed(1)}`);
+    }
+
+    const goalY = ySleep(goal);
+    svg.innerHTML = `
+      <line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#16273b" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${goalY + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">7.8h</text>
+      <text x="${W - padR + 8}" y="${yDebt(finalDebt) + 3}" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${fmtDur(finalDebt)}</text>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      ${bars}
+      <polyline points="${debtPts.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${(padL + 13.5 * stepX).toFixed(1)}" cy="${yDebt(finalDebt).toFixed(1)}" r="4.2" fill="#be6b3e"/>
+    `;
+  }
+
+  // =========================================================================
+  // 04 · 28-DAY ROBUST BASELINE SVG
+  // =========================================================================
+  const baselineHistory = [
+    4.02, 4.08, 3.96, 4.11, 4.04, 3.58, 3.62,
+    4.00, 4.07, 4.12, 3.99, 4.05, 4.09, 3.97,
+    4.03, 4.10, 4.01, 3.95, 4.06, 4.11, 4.02,
+    3.98, 4.08, 4.04, 4.00, 4.07, 4.05
+  ]; // 27 prior days (includes 2 outlier low days around day 6-7 showing MAD resistance)
+
+  const baselineScenarios = {
+    normal:    { todayVal: 4.06, z: '+0.12 σ', mod: '0.0%',   drain: '0.0%',   count: '5 / 5', alert: false },
+    deviation: { todayVal: 3.64, z: '−2.18 σ', mod: '−23.3%', drain: '0.0%',   count: '5 / 5', alert: true },
+    exertion:  { todayVal: 4.01, z: '−0.20 σ', mod: '0.0%',   drain: '−6.1%',  count: '5 / 5', alert: false }
+  };
+  let activeBaselineScenario = 'normal';
+
+  function renderBaselineChart() {
+    const svg = document.getElementById('m-baseline-svg');
+    if (!svg) return;
+    const sc = baselineScenarios[activeBaselineScenario];
+    document.getElementById('bl-z-val').textContent = sc.z;
+    document.getElementById('bl-mod-val').textContent = sc.mod;
+    document.getElementById('bl-drain-val').textContent = sc.drain;
+    document.getElementById('bl-count-val').textContent = sc.count;
+
+    const sorted = [...baselineHistory].sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    const absDevs = sorted.map((v) => Math.abs(v - med)).sort((a, b) => a - b);
+    const mad = absDevs[Math.floor(absDevs.length / 2)];
+    const rsd = Math.max(0.12, 1.4826 * mad);
+
+    const W = 760, H = 280, padL = 48, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = 3.45, maxY = 4.30;
+    const xOf = (i) => padL + (i / 27) * plotW;
+    const yOf = (v) => padT + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+    const bandTop = yOf(med + rsd);
+    const bandBot = yOf(med - rsd);
+    const medY = yOf(med);
+
+    const series = [...baselineHistory, sc.todayVal];
+    const polyPts = series.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+
+    let dots = '';
+    series.forEach((v, i) => {
+      const isToday = i === 27;
+      dots += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${isToday ? 5 : 2.3}" fill="${isToday ? '#be6b3e' : '#16273b'}" opacity="${isToday ? 1 : 0.72}"/>`;
+    });
+
+    svg.innerHTML = `
+      <rect x="${padL}" y="${bandTop}" width="${plotW}" height="${bandBot - bandTop}" fill="rgba(22,39,59,0.09)" rx="3"/>
+      <line x1="${padL}" y1="${medY}" x2="${W - padR}" y2="${medY}" stroke="#16273b" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${medY + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">${med.toFixed(2)}</text>
+      <text x="${padL - 8}" y="${yOf(3.60) + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">3.60</text>
+      <text x="${padL - 8}" y="${yOf(4.20) + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">4.20</text>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      <text x="${xOf(0)}" y="${H - 12}" text-anchor="start" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">-28d</text>
+      <text x="${xOf(13)}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">-14d</text>
+      <text x="${xOf(27)}" y="${H - 12}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${isZh ? '今日' : 'Today'}</text>
+      <polyline points="${polyPts}" fill="none" stroke="#16273b" stroke-width="1.5" stroke-linejoin="round"/>
+      ${dots}
+    `;
+  }
+
+  // Bind controls
+  ['tp-debt-slider', 'tp-shift-slider', 'tp-caff-toggle', 'tp-nap-toggle'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', renderTwoProcess);
+    document.getElementById(id)?.addEventListener('change', renderTwoProcess);
+  });
+
+  ['bm-hl-slider', 'bm-dose-slider', 'bm-compare-toggle'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', renderBateman);
+    document.getElementById(id)?.addEventListener('change', renderBateman);
+  });
+
+  document.querySelectorAll('[data-sd-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDebtScenario = btn.getAttribute('data-sd-scenario');
+      document.querySelectorAll('[data-sd-scenario]').forEach((b) => b.classList.toggle('active', b === btn));
+      const found = copy.sleepDebt.scenarios.find((s) => s.id === activeDebtScenario);
+      if (found) document.getElementById('sd-scenario-desc').textContent = found.desc;
+      renderSleepDebtChart();
+    });
+  });
+
+  document.querySelectorAll('[data-bl-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBaselineScenario = btn.getAttribute('data-bl-scenario');
+      document.querySelectorAll('[data-bl-scenario]').forEach((b) => b.classList.toggle('active', b === btn));
+      const found = copy.baseline.scenarios.find((s) => s.id === activeBaselineScenario);
+      if (found) document.getElementById('bl-scenario-desc').textContent = found.desc;
+      renderBaselineChart();
+    });
+  });
+
+  renderTwoProcess();
+  renderBateman();
+  renderSleepDebtChart();
+  renderBaselineChart();
+})();</script>
