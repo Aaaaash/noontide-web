@@ -206,8 +206,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ]
     },
     pricing: {
-      eyebrow: '04 · PRIVACY & PRICING',
-      title: 'No account. Straightforward pricing.',
+      eyebrow: '04 · PLANS',
+      title: 'Privacy & Pricing',
       privacyItems: [
         { title: 'No account.', body: 'Open and go.' },
         { title: 'No cloud.', body: 'Health data stays on iPhone.' },
@@ -338,8 +338,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ]
     },
     pricing: {
-      eyebrow: '04 · 隐私与定价',
-      title: '免注册，清晰定价。',
+      eyebrow: '04 · 订阅',
+      title: '隐私与定价',
       privacyItems: [
         { title: '无账号。', body: '打开即用。' },
         { title: '无云端。', body: '健康数据仅留本机。' },
