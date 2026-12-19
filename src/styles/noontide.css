@@ -163,6 +163,108 @@ body {
   font-size: 12.5px !important;
 }
 
+/* Museum Oil Palette Switcher (Navbar Dots + Canvas Named Pills) */
+.palette-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-dark);
+  transition: border-color 0.35s ease;
+}
+
+.site-nav.nav-on-dark:not(.scrolled) .palette-dots {
+  border-color: rgba(242, 239, 231, 0.28);
+}
+
+.pal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pal-dot[data-palette="0"] {
+  background: linear-gradient(180deg, #be6b3e 45%, #16273b 58%);
+}
+
+.pal-dot[data-palette="1"] {
+  background: linear-gradient(180deg, #ad825a 45%, #1d3438 58%);
+}
+
+.pal-dot[data-palette="2"] {
+  background: linear-gradient(180deg, #9c403c 45%, #181d32 58%);
+}
+
+.pal-dot:hover {
+  transform: scale(1.15);
+}
+
+.pal-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 1.5px rgba(28, 34, 42, 0.72);
+}
+
+.site-nav.nav-on-dark:not(.scrolled) .pal-dot.active {
+  box-shadow: 0 0 0 1.5px rgba(242, 239, 231, 0.88);
+}
+
+.palette-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 239, 231, 0.24);
+  background: transparent;
+  color: var(--ink-ivory-muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.pal-pill:hover {
+  border-color: rgba(242, 239, 231, 0.56);
+  color: var(--ink-ivory);
+}
+
+.pal-pill.active {
+  border-color: rgba(242, 239, 231, 0.85);
+  background: rgba(242, 239, 231, 0.12);
+  color: var(--ink-ivory);
+}
+
+.pal-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.pal-swatch-0 {
+  background: linear-gradient(180deg, #be6b3e 45%, #16273b 58%);
+}
+
+.pal-swatch-1 {
+  background: linear-gradient(180deg, #ad825a 45%, #1d3438 58%);
+}
+
+.pal-swatch-2 {
+  background: linear-gradient(180deg, #9c403c 45%, #181d32 58%);
+}
+
 /* Full-Bleed Painterly Band Base */
 .band {
   position: relative;

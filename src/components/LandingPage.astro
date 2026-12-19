@@ -26,6 +26,11 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       <a href="#sleep-lab">{copy.nav.sleepLab}</a>
       <a href="#living-canvas">{copy.nav.canvas}</a>
       <a href="#pricing">{copy.nav.pricing}</a>
+      <div class="palette-dots" role="group" aria-label="Color Palette">
+        <button type="button" class="pal-dot active" data-palette="0" title={copy.pigment.palettes[0]} aria-label={copy.pigment.palettes[0]}></button>
+        <button type="button" class="pal-dot" data-palette="1" title={copy.pigment.palettes[1]} aria-label={copy.pigment.palettes[1]}></button>
+        <button type="button" class="pal-dot" data-palette="2" title={copy.pigment.palettes[2]} aria-label={copy.pigment.palettes[2]}></button>
+      </div>
       <a class="nav-lang" href={langHref}>{copy.nav.langSwitch}</a>
     </nav>
   </div>
@@ -275,6 +280,15 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
         </div>
 
         <div class="pigment-controls">
+          <div class="palette-pill-row">
+            {copy.pigment.palettes.map((name, idx) => (
+              <button type="button" class={`pal-pill${idx === 0 ? ' active' : ''}`} data-palette={idx}>
+                <span class={`pal-swatch pal-swatch-${idx}`}></span>
+                <span>{name}</span>
+              </button>
+            ))}
+          </div>
+
           <div class="control-group">
             <div class="control-label-row tabular">
               <span>{copy.pigment.timeLabel}</span>
@@ -936,4 +950,37 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     pgTime.value = String(snapped);
   }
   setTimeout(updatePlayground, 150);
+
+  // 5. GLOBAL MUSEUM PALETTE SWITCHER (Venetian / Monet Celadon / Rothko Burgundy)
+  const paletteAccents = [
+    { deep: '#16273b', warm: '#be6b3e' },
+    { deep: '#1d3438', warm: '#ad825a' },
+    { deep: '#181d32', warm: '#9c403c' }
+  ];
+
+  function applyPalette(idx, immediate = false) {
+    const clamped = [0, 1, 2].includes(idx) ? idx : 0;
+    document.querySelectorAll('[data-palette]').forEach((el) => {
+      el.classList.toggle('active', Number(el.getAttribute('data-palette')) === clamped);
+    });
+    const acc = paletteAccents[clamped];
+    document.documentElement.style.setProperty('--prussian', acc.deep);
+    document.documentElement.style.setProperty('--venetian', acc.warm);
+    document.getElementById('hero-node')?.setAttribute('fill', acc.warm);
+    if (window.__setNoontidePalette) {
+      window.__setNoontidePalette(clamped, immediate);
+    }
+    try { localStorage.setItem('noontide.palette', String(clamped)); } catch {}
+  }
+
+  document.querySelectorAll('[data-palette]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyPalette(Number(btn.getAttribute('data-palette') || '0'), false);
+    });
+  });
+
+  const savedPal = (() => {
+    try { return Number(localStorage.getItem('noontide.palette') || '0'); } catch { return 0; }
+  })();
+  setTimeout(() => applyPalette(savedPal, true), 60);
 </script>

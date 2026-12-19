@@ -66,6 +66,7 @@ export interface SiteCopy {
   pigment: {
     eyebrow: string;
     title: string;
+    palettes: [string, string, string];
     timeLabel: string;
     timeHint: string;
     caffeineLabel: string;
@@ -171,6 +172,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     pigment: {
       eyebrow: '03 · LIVING CANVAS',
       title: 'A canvas that reacts to your body.',
+      palettes: ['Venetian', 'Celadon', 'Burgundy'],
       timeLabel: 'Time of day',
       timeHint: 'Warm daylight to dark nocturne after dusk',
       caffeineLabel: 'Caffeine',
@@ -278,6 +280,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     pigment: {
       eyebrow: '03 · 动态画布',
       title: '不用看数字，一眼看懂状态。',
+      palettes: ['威尼斯赭', '莫奈灰青', '罗斯科酒红'],
       timeLabel: '时间',
       timeHint: '白天暖油画，入夜切暗夜',
       caffeineLabel: '咖啡因',
