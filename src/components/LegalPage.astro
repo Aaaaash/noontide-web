@@ -14,11 +14,25 @@ interface Props {
   headline: string;
   updated: string;
   sections: Section[];
+  contactEmail?: string;
+  contactLabel?: string;
   switchHref: string;
   switchLabel: string;
 }
 
-const { lang, title, description, eyebrow, headline, updated, sections, switchHref, switchLabel } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  eyebrow,
+  headline,
+  updated,
+  sections,
+  contactEmail = 'support@timefare.life',
+  contactLabel,
+  switchHref,
+  switchLabel
+} = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -54,6 +68,14 @@ const backLabel = lang === 'zh-Hans' ? '← 返回首页' : '← Back';
           </section>
         ))}
       </div>
+
+      {contactEmail && (
+        <div style="margin-top: 36px;">
+          <a class="btn-primary" href={`mailto:${contactEmail}?subject=Noontide%20Support`}>
+            {contactLabel ?? (lang === 'zh-Hans' ? `邮件联系：${contactEmail}` : `Email ${contactEmail}`)}
+          </a>
+        </div>
+      )}
     </div>
   </main>
 </BaseLayout>
