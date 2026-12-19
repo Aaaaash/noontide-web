@@ -113,13 +113,13 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     palettes: ['Venetian', 'Celadon', 'Burgundy'],
     hero: {
       eyebrow: 'iOS · APPLE HEALTH',
-      headlineLine1: 'See your energy tide.',
-      headlineLine2: 'Sleep clear tonight.',
-      subhead: 'Daily energy curve, 14-day sleep debt, and caffeine clearance. Works with Apple Watch, Garmin, or iPhone alone.',
-      primaryCta: 'Try Live',
+      headlineLine1: '24 hours.',
+      headlineLine2: 'One energy curve.',
+      subhead: '24-hour energy curve, 14-day sleep debt, and caffeine pharmacokinetics. Works with Apple Watch, Garmin, or iPhone alone.',
+      primaryCta: 'Try the Demo',
       secondaryCta: 'iOS Preview',
       testFlightCta: 'Join TestFlight',
-      scrubHint: 'Drag curve to inspect any hour',
+      scrubHint: 'Drag curve to inspect each hour',
       phases: {
         rise: 'Morning Rise',
         morningPeak: 'Morning Peak',
@@ -137,15 +137,15 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · CAFFEINE HALF-LIFE',
-      title: 'Calculate bedtime residual from your full-day caffeine intake.',
+      title: 'Caffeine at bedtime, from the first cup to the last.',
       activeNow: 'Active at 14:30',
       bedtimeAt: 'at',
-      safe: 'Sleep safe',
-      over: 'Above limit',
+      safe: 'Within reference range',
+      over: 'Above reference range',
       halfLife: 'Half-life',
       bedtime: 'Bedtime',
-      threshold: '50 mg limit',
-      quickAdd: 'Add a cup',
+      threshold: '50 mg reference',
+      quickAdd: 'Add a drink',
       reset: 'Reset',
       drinks: [
         { id: 'espresso', label: '+ Espresso (75 mg)', mg: 75 },
@@ -160,20 +160,20 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     sleep: {
       eyebrow: '02 · 14-DAY SLEEP DEBT',
-      title: 'Sleep debt shapes every peak and dip.',
-      debtLabel: 'Rolling Sleep Debt',
+      title: 'How sleep debt builds, night by night.',
+      debtLabel: '7-Day Rolling Debt',
       needLabel: 'Sleep Need',
       melatoninLabel: 'Melatonin Window',
-      recoveryEarly: 'Sleep {m}m earlier tonight to clear half.',
-      recoveryRested: 'Rested. Keep your current rhythm.',
-      dragHint: 'Drag bars to adjust nightly sleep',
+      recoveryEarly: 'Aim to sleep {m}m earlier tonight.',
+      recoveryRested: 'Current sleep debt is under 30 minutes.',
+      dragHint: 'Drag bars to adjust the past 7 nights · 14 days in iOS',
       weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
       peakEnergyLabel: 'Morning Peak',
       dipWindowLabel: 'Afternoon Dip'
     },
     science: {
       eyebrow: '03 · SCIENCE',
-      title: 'Computational models.',
+      title: 'Computational models',
       models: [
         {
           id: 'two-process',
@@ -209,9 +209,9 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: '04 · PLANS',
       title: 'Privacy & Pricing',
       privacyItems: [
-        { title: 'No account.', body: 'Open and go.' },
-        { title: 'No cloud.', body: 'Health data stays on iPhone.' },
-        { title: 'No tracking.', body: 'Zero ads or analytics.' }
+        { title: 'No account required', body: '' },
+        { title: 'Health data stays on iPhone', body: '' },
+        { title: 'No ads or behavioral tracking', body: '' }
       ],
       annualTitle: 'Annual',
       annualPrice: '$24.99 / yr',
@@ -222,7 +222,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     gallery: {
       eyebrow: 'iOS',
-      title: 'Day and night.',
+      title: 'Day and night',
       captions: ['Today', 'Caffeine', 'Sleep Debt', 'Nocturne'],
       imgPrefix: 'en'
     },
@@ -245,13 +245,13 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     palettes: ['威尼斯赭', '莫奈灰青', '罗斯科酒红'],
     hero: {
       eyebrow: 'iOS · APPLE 健康',
-      headlineLine1: '看清全天精力，',
-      headlineLine2: '睡好每一晚。',
-      subhead: '每日精力曲线、14 天睡眠债与咖啡因代谢。佩戴手表或仅用 iPhone 均可使用。',
+      headlineLine1: '二十四小时',
+      headlineLine2: '一条精力曲线',
+      subhead: '24 小时精力曲线、14 天睡眠债与咖啡因代谢。支持 Apple Watch 和佳明，也可单独使用 iPhone。',
       primaryCta: '在线试算',
       secondaryCta: 'iOS 预览',
       testFlightCta: '加入 TestFlight',
-      scrubHint: '左右拖动曲线查看任意时刻',
+      scrubHint: '拖动查看各时刻的精力',
       phases: {
         rise: '刚清醒',
         morningPeak: '上午高峰',
@@ -269,15 +269,15 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · 咖啡因半衰期',
-      title: '根据全天累计咖啡因，计算睡前余量。',
+      title: '睡前的咖啡因余量，从第一杯算起。',
       activeNow: '14:30 体内剩余',
       bedtimeAt: '预计剩',
-      safe: '安全入睡',
-      over: '超过安全线',
+      safe: '低于参考值',
+      over: '高于参考值',
       halfLife: '个人半衰期',
       bedtime: '目标入睡',
-      threshold: '50 mg 安全线',
-      quickAdd: '加一杯试试',
+      threshold: '50 mg 参考线',
+      quickAdd: '添加饮品',
       reset: '重置',
       drinks: [
         { id: 'espresso', label: '+ 浓缩 (75 mg)', mg: 75 },
@@ -292,13 +292,13 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     sleep: {
       eyebrow: '02 · 14 天睡眠债',
-      title: '睡眠债决定白天的波峰与低谷。',
-      debtLabel: '当前睡眠债',
+      title: '睡眠债是怎样一晚晚累积的',
+      debtLabel: '近 7 日累积睡眠债',
       needLabel: '每晚睡眠目标',
       melatoninLabel: '今晚最佳入睡窗',
-      recoveryEarly: '今晚早睡 {m} 分钟，可补回一半。',
-      recoveryRested: '睡眠充足，保持当前节律即可。',
-      dragHint: '上下拖动调整每日睡眠时长',
+      recoveryEarly: '今晚建议提前 {m} 分钟入睡。',
+      recoveryRested: '当前睡眠债不足 30 分钟。',
+      dragHint: '上下拖动调整近 7 日睡眠（App 内追踪完整 14 天）',
       weekdays: ['一', '二', '三', '四', '五', '六', '日'],
       peakEnergyLabel: '上午高峰',
       dipWindowLabel: '午后低谷'
@@ -316,8 +316,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         },
         {
           id: 'bateman',
-          name: '咖啡因一室口服药代动力学',
-          caption: '以 Bateman 方程刻画口服吸收与一级指数消除，评估睡前残留浓度对睡眠潜伏期与深睡的干扰。',
+          name: '咖啡因一室药代动力学模型',
+          caption: '采用 Bateman 方程描述咖啡因的口服吸收与一级消除过程，估算睡前体内残余量。',
           citation: 'Drake et al. · JCSM 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/'
         },
@@ -330,8 +330,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         },
         {
           id: 'baseline',
-          name: '个体化生理基线偏移',
-          caption: '基于 28 日自然对数心率变异性（ln HRV）及夜间生理指标的稳健中位数基线，识别自主神经恢复偏移。',
+          name: '个体生理基线',
+          caption: '以过去 28 天的对数转换心率变异性（ln HRV）及夜间生理指标的中位数为基线，计算当日偏差。',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -341,9 +341,9 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: '04 · 订阅',
       title: '隐私与定价',
       privacyItems: [
-        { title: '无账号。', body: '打开即用。' },
-        { title: '无云端。', body: '健康数据仅留本机。' },
-        { title: '无追踪。', body: '零广告、零埋点。' }
+        { title: '无需注册', body: '' },
+        { title: '健康数据仅存储在 iPhone 上', body: '' },
+        { title: '无广告，无行为追踪', body: '' }
       ],
       annualTitle: '按年订阅',
       annualPrice: '¥88 / 年',
@@ -354,7 +354,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     gallery: {
       eyebrow: 'iOS',
-      title: '白天与深夜。',
+      title: '日间与夜间',
       captions: ['白天精力', '咖啡因半衰期', '14 天睡眠债', '暗夜模式'],
       imgPrefix: 'zh'
     },

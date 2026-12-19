@@ -338,7 +338,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
         {copy.pricing.privacyItems.map((item) => (
           <div class="privacy-item">
             <h3>{item.title}</h3>
-            <p>{item.body}</p>
+            {item.body && <p>{item.body}</p>}
           </div>
         ))}
       </div>

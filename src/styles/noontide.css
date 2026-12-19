@@ -873,6 +873,10 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   font-weight: 500;
 }
 
+.privacy-item h3:last-child {
+  margin-bottom: 0;
+}
+
 .privacy-item p {
   margin: 0;
   font-size: 14.5px;
