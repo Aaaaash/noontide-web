@@ -115,7 +115,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: 'iOS · APPLE HEALTH',
       headlineLine1: 'See your energy tide.',
       headlineLine2: 'Sleep clear tonight.',
-      subhead: '14-day sleep debt, 24h circadian rhythm, and live caffeine half-life. Works with Apple Watch, Garmin, Oura, or iPhone alone.',
+      subhead: 'Your daily energy curve, sleep debt, and when to stop drinking coffee. Works with or without a watch.',
       primaryCta: 'Try Live',
       secondaryCta: 'iOS Preview',
       testFlightCta: 'Join TestFlight',
@@ -173,33 +173,33 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     science: {
       eyebrow: '03 · SCIENCE',
-      title: 'Built on published physiology.',
+      title: 'Every curve is backed by a paper.',
       models: [
         {
           id: 'two-process',
           name: 'Two-Process Rhythm',
-          caption: 'Wake fatigue (S) meets 7-day clock inertia (C).',
+          caption: 'Hours awake build fatigue; your body clock follows your 7-day habit.',
           citation: 'Borbély · Hum. Neurobiol. 1982',
           url: 'https://pubmed.ncbi.nlm.nih.gov/7185792/'
         },
         {
           id: 'bateman',
           name: 'Bateman Caffeine Curve',
-          caption: '~40m absorption peak, personal half-life decay.',
+          caption: 'Peaks ~40 min after you sip, then clears at your own half-life.',
           citation: 'Drake et al. · JCSM 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/'
         },
         {
           id: 'sleep-debt',
           name: '14-Day Sleep Debt',
-          caption: 'Recent nights weigh more; one catch-up won’t erase it.',
+          caption: 'Recent nights count most—one lie-in won’t wipe two weeks of debt.',
           citation: 'Van Dongen et al. · Sleep 2003',
           url: 'https://pubmed.ncbi.nlm.nih.gov/12683469/'
         },
         {
           id: 'baseline',
-          name: '28-Day Robust Baseline',
-          caption: 'ln(HRV), RHR & respiration catch hidden strain even after 8h sleep.',
+          name: '28-Day Personal Baseline',
+          caption: 'Compared against your own 28-day history—catches off days even after 8 hours.',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -207,7 +207,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     pricing: {
       eyebrow: '04 · PRIVACY & PRICING',
-      title: 'No accounts. Fair pricing.',
+      title: 'No account. Simple pricing.',
       privacyItems: [
         { title: 'No account.', body: 'Open and go.' },
         { title: 'No cloud.', body: 'Health data stays on iPhone.' },
@@ -215,7 +215,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ],
       annualTitle: 'Annual',
       annualPrice: '$24.99 / yr',
-      annualNote: '7-day free trial',
+      annualNote: '7-day free trial · vs $69/yr elsewhere',
       lifetimeTitle: 'Lifetime',
       lifetimePrice: '$59.99',
       lifetimeNote: 'Pay once, own forever'
@@ -247,10 +247,10 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: 'iOS · APPLE 健康',
       headlineLine1: '看清全天精力，',
       headlineLine2: '睡好每一晚。',
-      subhead: '14 天睡眠债、24 小时昼夜节律与真实咖啡因半衰期。支持 Apple Watch、佳明、Oura，无手表也可使用。',
+      subhead: '算清今天的精力起伏、睡眠债，和下午还能不能再喝一杯。戴不戴手表都能用。',
       primaryCta: '在线试算',
       secondaryCta: 'iOS 预览',
-      testFlightCta: '申请 TestFlight 内测',
+      testFlightCta: '加入内测',
       scrubHint: '左右拖动曲线查看任意时刻',
       phases: {
         rise: '刚清醒',
@@ -297,41 +297,41 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       needLabel: '每晚睡眠目标',
       melatoninLabel: '今晚最佳入睡窗',
       recoveryEarly: '今晚早睡 {m} 分钟，可补回一半。',
-      recoveryRested: '状态充足，保持当前作息。',
+      recoveryRested: '不欠觉，按平时作息就好。',
       dragHint: '上下拖动调整每日睡眠时长',
       weekdays: ['一', '二', '三', '四', '五', '六', '日'],
       peakEnergyLabel: '上午高峰',
       dipWindowLabel: '午后低谷'
     },
     science: {
-      eyebrow: '03 · 科学依据',
-      title: '有据可查的生理模型。',
+      eyebrow: '03 · 原理',
+      title: '每一条曲线都有论文依据。',
       models: [
         {
           id: 'two-process',
           name: '双过程昼夜节律',
-          caption: '清醒疲劳（S）与 7 天生物钟相位（C）分离计算。',
+          caption: '清醒越久越累，生物钟按近 7 天作息走。',
           citation: 'Borbély · Hum. Neurobiol. 1982',
           url: 'https://pubmed.ncbi.nlm.nih.gov/7185792/'
         },
         {
           id: 'bateman',
           name: '咖啡因吸收与半衰期',
-          caption: '约 40 分钟达峰，按个人半衰期算清睡前残留。',
+          caption: '喝下约 40 分钟起效，按个人代谢算睡前剩多少。',
           citation: 'Drake et al. · JCSM 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/'
         },
         {
           id: 'sleep-debt',
-          name: '14 天指数睡眠债',
-          caption: '近期缺觉权重更高，一觉补觉无法清零。',
+          name: '14 天睡眠债',
+          caption: '最近几晚影响最大，周末睡懒觉补不完两周欠债。',
           citation: 'Van Dongen et al. · Sleep 2003',
           url: 'https://pubmed.ncbi.nlm.nih.gov/12683469/'
         },
         {
           id: 'baseline',
-          name: '28 天个人生理基线',
-          caption: '对比个人中位数基线，睡满 8h 也能识别隐性疲劳与恢复承压。',
+          name: '28 天个人基线',
+          caption: '只和过去 28 天的自己比，睡够 8 小时但人发虚也看得出来。',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -339,7 +339,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     pricing: {
       eyebrow: '04 · 隐私与定价',
-      title: '零账号，透明定价。',
+      title: '不用注册，价格也简单。',
       privacyItems: [
         { title: '无账号。', body: '打开即用。' },
         { title: '无云端。', body: '健康数据仅留本机。' },
@@ -347,7 +347,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ],
       annualTitle: '按年订阅',
       annualPrice: '¥88 / 年',
-      annualNote: '含 7 天免费试用 · 不到海外同类（¥480+/年）的 1/3',
+      annualNote: '7 天免费试用 · 同类海外 App 约 ¥480/年',
       lifetimeTitle: '终身买断',
       lifetimePrice: '¥198',
       lifetimeNote: '一次付费，永久使用'
