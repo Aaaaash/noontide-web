@@ -70,6 +70,45 @@ body {
   border-bottom: 1px solid var(--hairline-dark);
 }
 
+.site-nav.nav-on-dark:not(.scrolled) .brand-link,
+.site-nav.nav-on-dark:not(.scrolled) .nav-links a {
+  color: var(--ink-ivory-muted);
+}
+
+.site-nav.nav-on-dark:not(.scrolled) .brand-link,
+.site-nav.nav-on-dark:not(.scrolled) .nav-links a:hover,
+.site-nav.nav-on-dark:not(.scrolled) .nav-lang {
+  color: var(--ink-ivory) !important;
+  border-color: rgba(242, 239, 231, 0.28);
+}
+
+.hero-band .eyebrow,
+.hero-band .hero-title,
+.hero-band .hero-sub,
+.hero-band .btn-primary,
+.hero-band .btn-hairline {
+  transition: color 0.45s ease, background 0.45s ease, border-color 0.45s ease, transform 0.2s ease;
+}
+
+.hero-band.hero-night .eyebrow,
+.hero-band.hero-night .hero-sub {
+  color: var(--ink-ivory-muted) !important;
+}
+
+.hero-band.hero-night .hero-title {
+  color: var(--ink-ivory);
+}
+
+.hero-band.hero-night .btn-primary {
+  background: var(--ink-ivory);
+  color: var(--prussian);
+}
+
+.hero-band.hero-night .btn-hairline {
+  color: var(--ink-ivory);
+  border-color: rgba(242, 239, 231, 0.36);
+}
+
 .nav-inner {
   display: flex;
   align-items: center;

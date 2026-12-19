@@ -33,7 +33,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
 <main>
   <!-- BAND 1: HERO (Full-Bleed Rothko Oil-on-Linen + Live Scrubbable 24h Circadian Tide) -->
-  <section class="band hero-band">
+  <section class="band hero-band" id="hero-band">
     <LivingOilCanvas id="hero-oil" mode={0} caffeine={0.58} debt={0.28} />
 
     <div class="container">
@@ -431,13 +431,22 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     return `${h}h ${m}m`;
   }
 
-  // 1. HERO SCRUBBABLE 24H CIRCADIAN TIDE (60fps damped glide + live oil response)
+  // Visitor's live local timezone hour mapped onto the 06:00 -> 02:00 (+1d) circadian ruler
+  function getVisitorLocalHour() {
+    const d = new Date();
+    let h = d.getHours() + d.getMinutes() / 60;
+    if (h < 5) h = Math.min(26, 24 + h);
+    return Math.min(26, Math.max(6, h));
+  }
+
+  // 1. HERO SCRUBBABLE 24H CIRCADIAN TIDE (live visitor clock + 60fps damped glide + oil response)
   const heroDefaultEntries = [
     { mg: 75, hour: 8, minute: 15 },
     { mg: 95, hour: 13, minute: 20 }
   ];
-  let heroTargetHour = 10.58;
-  let heroDisplayHour = 10.58;
+  let heroTargetHour = getVisitorLocalHour();
+  let heroDisplayHour = heroTargetHour;
+  let heroUserScrubbed = false;
   let heroAnimRaf = 0;
 
   function drawHeroCurves() {
@@ -492,13 +501,17 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     if (cVal) cVal.textContent = `${Math.round(cNow)} mg`;
 
     const heroOil = document.getElementById('hero-oil');
+    const night = h >= 20.0 ? Math.min(0.95, (h - 20.0) / 2.2) : 0;
     if (heroOil && (heroOil).__updateOilUniforms) {
-      const night = h >= 20.5 ? Math.min(0.65, (h - 20.5) / 4.5) : 0;
       (heroOil).__updateOilUniforms({
         caff: Math.min(1, 0.18 + (cNow / 145) * 0.82),
         night
       });
     }
+
+    const isHeroNight = night > 0.38;
+    document.getElementById('hero-band')?.classList.toggle('hero-night', isHeroNight);
+    document.getElementById('site-nav')?.classList.toggle('nav-on-dark', isHeroNight);
   }
 
   function stepHeroAnim() {
@@ -525,7 +538,8 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   }
   scrubArea?.addEventListener('pointerdown', (e) => {
     draggingHero = true;
-    scrubArea.setPointerCapture?.(e.pointerId);
+    heroUserScrubbed = true;
+    try { scrubArea.setPointerCapture?.(e.pointerId); } catch {}
     updateHeroFromClientX(e.clientX);
   });
   scrubArea?.addEventListener('pointermove', (e) => {
@@ -534,6 +548,13 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   window.addEventListener('pointerup', () => { draggingHero = false; });
   drawHeroCurves();
   paintHeroIndicator(heroDisplayHour);
+  setTimeout(() => paintHeroIndicator(heroDisplayHour), 120);
+  setInterval(() => {
+    if (!heroUserScrubbed) {
+      heroTargetHour = getVisitorLocalHour();
+      if (!heroAnimRaf) heroAnimRaf = requestAnimationFrame(stepHeroAnim);
+    }
+  }, 30000);
 
   // 2. INTERACTIVE CAFFEINE HALF-LIFE LAB (60fps morphing Bateman curve + gliding bedtime marker)
   let caffEntries = copy.caffeine.defaultLog.map((d) => ({ ...d }));
@@ -663,7 +684,10 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       caffClearText = '';
     }
 
-    const evalHour = caffEntries.length ? Math.max(14.5, latestPeak) : 14.5;
+    const liveCaffHour = Math.min(25.5, Math.max(8.5, getVisitorLocalHour()));
+    const evalHour = caffEntries.length > copy.caffeine.defaultLog.length
+      ? Math.max(liveCaffHour, latestPeak)
+      : liveCaffHour;
     const activeVal = totalCaffAt(evalHour, caffEntries, halfLife);
     const bedMg = totalCaffAt(bedtimeHour, caffEntries, halfLife);
     caffBedSafe = bedMg <= thresholdMg;
@@ -849,7 +873,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     col.addEventListener('pointerdown', (e) => {
       active = true;
       col.classList.add('dragging');
-      col.setPointerCapture?.(e.pointerId);
+      try { col.setPointerCapture?.(e.pointerId); } catch {}
       updateFromY(e.clientY);
     });
     col.addEventListener('pointermove', (e) => { if (active) updateFromY(e.clientY); });
@@ -906,5 +930,10 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   }
 
   [pgTime, pgCaff, pgDebt].forEach((el) => el?.addEventListener('input', updatePlayground));
+  if (pgTime) {
+    const dNow = new Date();
+    const snapped = Math.min(23.5, Math.max(6.0, Math.round((dNow.getHours() + dNow.getMinutes() / 60) * 2) / 2));
+    pgTime.value = String(snapped);
+  }
   setTimeout(updatePlayground, 150);
 </script>
