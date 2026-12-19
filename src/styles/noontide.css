@@ -237,12 +237,17 @@ body {
   border: 1px solid rgba(242, 239, 231, 0.38);
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
 }
 
 .btn-ivory-outline:hover {
-  background: rgba(242, 239, 231, 0.12);
-  border-color: rgba(242, 239, 231, 0.72);
+  background: rgba(242, 239, 231, 0.14);
+  border-color: rgba(242, 239, 231, 0.78);
+}
+
+.btn-ivory-outline:active {
+  transform: scale(0.95);
+  background: rgba(242, 239, 231, 0.24);
 }
 
 /* Interactive Hero Etched 24h Scrubber */
@@ -354,6 +359,7 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(242, 239, 231, 0.3);
   background: rgba(15, 27, 43, 0.32);
+  transition: border-color 0.35s ease, background 0.35s ease;
 }
 
 .status-dot {
@@ -361,6 +367,7 @@ body {
   height: 7px;
   border-radius: 999px;
   display: inline-block;
+  transition: background 0.35s ease;
 }
 
 .plot-surface {
@@ -489,7 +496,7 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   right: 0;
   border-top: 1px dashed rgba(242, 239, 231, 0.45);
   pointer-events: none;
-  transition: bottom 0.18s ease;
+  transition: bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .need-dashed-tag {
@@ -509,6 +516,7 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   justify-content: flex-end;
   align-items: center;
   cursor: ns-resize;
+  touch-action: none;
   user-select: none;
 }
 
@@ -525,9 +533,19 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   border-radius: 6px;
   background: linear-gradient(180deg, rgba(242, 239, 231, 0.96), rgba(242, 239, 231, 0.72));
   box-shadow: 0 0 0 3px rgba(242, 239, 231, 0.16);
-  transition: height 0.14s ease;
+  transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, transform 0.2s ease;
   position: relative;
   z-index: 2;
+}
+
+.chalk-col:hover .chalk-stroke,
+.chalk-col.dragging .chalk-stroke {
+  box-shadow: 0 0 0 5px rgba(242, 239, 231, 0.28);
+  transform: scaleX(1.12);
+}
+
+.chalk-col.dragging .chalk-stroke {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .chalk-hrs {

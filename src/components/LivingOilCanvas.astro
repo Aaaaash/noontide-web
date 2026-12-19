@@ -134,9 +134,9 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
         // Caffeine Lab: Bone upper -> Horizontal Burnt Sienna (left) to Prussian Indigo (right)
         vec3 bone = vec3(0.941, 0.918, 0.875);
         float caff = clamp(u_caff, 0.0, 1.0);
-        float splitX = 0.25 + caff * 0.48;
-        float hSplit = scumble(splitX, uv.x, 0.24, brush * 0.22);
-        vec3 sienna = mix(midWarm, midDeep, clamp(0.45 + fine * 0.65, 0.0, 1.0));
+        float splitX = 0.14 + caff * 0.66;
+        float hSplit = scumble(splitX, uv.x, 0.22, brush * 0.22);
+        vec3 sienna = mix(midWarm, midDeep, clamp(0.42 + fine * 0.65, 0.0, 1.0));
         vec3 indigo = mix(botMid, botBlue, clamp(0.35 + fine * 0.45, 0.0, 1.0));
         vec3 band = mix(sienna, indigo, hSplit);
         vec3 base = mix(botBlue * 1.04, botBlue * 0.80, smoothstep(0.68, 1.0, uv.y));
@@ -147,10 +147,10 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
         vec3 mist = vec3(0.925, 0.922, 0.902);
         vec3 peri = vec3(0.365, 0.470, 0.580);
         vec3 deep = vec3(0.078, 0.133, 0.212);
-        float dl = clamp(u_debt, 0.0, 1.0) * 0.07;
-        vec3 midT = mix(peri * 1.06, peri * 0.86, clamp(0.5 + fine * 0.65, 0.0, 1.0));
-        rgb = mix(mist, midT, scumble(0.30 - dl * 0.5, uv.y, 0.075, brush * 0.09));
-        rgb = mix(rgb, deep, scumble(0.75 - dl * 0.6, uv.y, 0.12, brush * 0.10));
+        float dl = clamp(u_debt, 0.0, 1.0) * 0.18;
+        vec3 midT = mix(peri * 1.08, peri * 0.78, clamp(0.45 + dl * 1.4 + fine * 0.65, 0.0, 1.0));
+        rgb = mix(mist, midT, scumble(0.30 - dl * 0.35, uv.y, 0.075, brush * 0.09));
+        rgb = mix(rgb, deep, scumble(0.77 - dl * 1.15, uv.y, 0.12, brush * 0.10));
       } else {
         // Rothko Chapel Nocturne
         vec3 obs = vec3(0.047, 0.063, 0.090);
@@ -199,12 +199,14 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
     const uDebt = gl.getUniformLocation(prog, 'u_debt');
     const uNight = gl.getUniformLocation(prog, 'u_nightBlend');
 
-    const state = {
+    const initial = {
       mode: parseFloat(canvas.dataset.mode || '0'),
       caff: parseFloat(canvas.dataset.caffeine || '0.55'),
       debt: parseFloat(canvas.dataset.debt || '0.25'),
       night: parseFloat(canvas.dataset.night || '0')
     };
+    const current = { ...initial };
+    const target = { ...initial };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -223,27 +225,47 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
       gl.useProgram(prog);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, t * 0.001);
-      gl.uniform1f(uMode, state.mode);
-      gl.uniform1f(uCaff, state.caff);
-      gl.uniform1f(uDebt, state.debt);
-      gl.uniform1f(uNight, state.night);
+      gl.uniform1f(uMode, current.mode);
+      gl.uniform1f(uCaff, current.caff);
+      gl.uniform1f(uDebt, current.debt);
+      gl.uniform1f(uNight, current.night);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
-    (canvas as any).__updateOilUniforms = (patch: Partial<typeof state>) => {
-      Object.assign(state, patch);
-      draw(performance.now());
+    let raf = 0;
+    let lastT = performance.now();
+    let visible = true;
+
+    const loop = (t: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (t - lastT) * 0.001));
+      lastT = t;
+      const k = 1 - Math.exp(-dt * 5.5);
+      current.caff += (target.caff - current.caff) * k;
+      current.debt += (target.debt - current.debt) * k;
+      current.night += (target.night - current.night) * k;
+      current.mode = target.mode;
+      draw(t);
+      if (visible) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
     };
 
-    let raf = 0;
-    const loop = (t: number) => {
-      draw(t);
-      raf = requestAnimationFrame(loop);
+    (canvas as any).__updateOilUniforms = (patch: Partial<typeof target>) => {
+      Object.assign(target, patch);
+      if (!raf) {
+        lastT = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
     };
+
     const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        if (!raf) raf = requestAnimationFrame(loop);
-      } else if (raf) {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf) {
+        lastT = performance.now();
+        raf = requestAnimationFrame(loop);
+      } else if (!visible && raf) {
         cancelAnimationFrame(raf);
         raf = 0;
       }

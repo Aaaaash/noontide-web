@@ -121,11 +121,21 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
           <div class="plot-surface">
             <svg class="plot-svg" id="caff-svg" viewBox="0 0 640 230" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="caffVeil" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f2efe7" stop-opacity="0.20" />
+                  <stop offset="100%" stop-color="#f2efe7" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="caff-veil-path" fill="url(#caffVeil)" />
               <line id="caff-thresh-line" x1="0" x2="640" stroke="rgba(242,239,231,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-              <path id="caff-curve-path" fill="none" stroke="rgba(242,239,231,0.96)" stroke-width="1.6" stroke-linecap="round" />
-              <circle id="caff-clear-dot" r="5" fill="#16273b" stroke="#f2efe7" stroke-width="1.6" />
-              <text id="caff-clear-label" fill="#f2efe7" font-size="12" font-family="ui-monospace, monospace"></text>
-              <text id="caff-thresh-label" fill="rgba(242,239,231,0.72)" font-size="11.5" text-anchor="end">{copy.caffeine.threshold}</text>
+              <line id="caff-bed-line" y1="18" y2="210" stroke="rgba(242,239,231,0.34)" stroke-width="1" stroke-dasharray="2 3" />
+              <path id="caff-curve-path" fill="none" stroke="rgba(242,239,231,0.96)" stroke-width="1.8" stroke-linecap="round" />
+              <circle id="caff-clear-dot" r="4.5" fill="#16273b" stroke="#f2efe7" stroke-width="1.6" />
+              <text id="caff-clear-label" fill="rgba(242,239,231,0.9)" font-size="11.5" font-family="ui-monospace, monospace"></text>
+              <circle id="caff-bed-dot" r="5.5" fill="#6b9082" stroke="#f2efe7" stroke-width="1.8" />
+              <text id="caff-bed-label" fill="#f2efe7" font-size="11.5" font-family="ui-monospace, monospace" text-anchor="middle"></text>
+              <text id="caff-thresh-label" fill="rgba(242,239,231,0.68)" font-size="11" text-anchor="end">{copy.caffeine.threshold}</text>
             </svg>
             <div class="axis-row tabular">
               <span>08</span><span>12</span><span>16</span><span>20</span><span>00</span><span>02</span>
@@ -421,14 +431,16 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     return `${h}h ${m}m`;
   }
 
-  // 1. HERO SCRUBBABLE 24H CIRCADIAN TIDE
+  // 1. HERO SCRUBBABLE 24H CIRCADIAN TIDE (60fps damped glide + live oil response)
   const heroDefaultEntries = [
     { mg: 75, hour: 8, minute: 15 },
     { mg: 95, hour: 13, minute: 20 }
   ];
-  let heroScrubHour = 10.58;
+  let heroTargetHour = 10.58;
+  let heroDisplayHour = 10.58;
+  let heroAnimRaf = 0;
 
-  function renderHero() {
+  function drawHeroCurves() {
     const ptsE = [];
     const ptsC = [];
     for (let i = 0; i <= 120; i++) {
@@ -446,12 +458,14 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     document.getElementById('hero-energy-path')?.setAttribute('d', dE);
     document.getElementById('hero-veil-path')?.setAttribute('d', `${dE} L1000,175 L0,175 Z`);
     document.getElementById('hero-caff-path')?.setAttribute('d', dC);
+  }
 
-    const frac = Math.min(1, Math.max(0, (heroScrubHour - 6) / 20));
+  function paintHeroIndicator(h) {
+    const frac = Math.min(1, Math.max(0, (h - 6) / 20));
     const ax = frac * 1000;
-    const eNow = borbelyEnergy(heroScrubHour, 6.75, 1.25);
+    const eNow = borbelyEnergy(h, 6.75, 1.25);
     const ay = 24 + 132 * (1 - (eNow - 0.1) / 0.86);
-    const cNow = totalCaffAt(heroScrubHour, heroDefaultEntries, 5.4);
+    const cNow = totalCaffAt(h, heroDefaultEntries, 5.4);
 
     const node = document.getElementById('hero-node');
     const vline = document.getElementById('hero-v-line');
@@ -463,19 +477,41 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     vline?.setAttribute('y2', '175');
 
     let phaseName = copy.hero.phases.morningPeak;
-    if (heroScrubHour < 8.5) phaseName = copy.hero.phases.rise;
-    else if (heroScrubHour < 13.5) phaseName = copy.hero.phases.morningPeak;
-    else if (heroScrubHour < 16.0) phaseName = copy.hero.phases.dip;
-    else if (heroScrubHour < 19.5) phaseName = copy.hero.phases.eveningPeak;
-    else if (heroScrubHour < 22.0) phaseName = copy.hero.phases.windDown;
+    if (h < 8.5) phaseName = copy.hero.phases.rise;
+    else if (h < 13.5) phaseName = copy.hero.phases.morningPeak;
+    else if (h < 16.0) phaseName = copy.hero.phases.dip;
+    else if (h < 19.5) phaseName = copy.hero.phases.eveningPeak;
+    else if (h < 22.0) phaseName = copy.hero.phases.windDown;
     else phaseName = copy.hero.phases.melatonin;
 
     const pLbl = document.getElementById('hero-phase-label');
     const eVal = document.getElementById('hero-energy-val');
     const cVal = document.getElementById('hero-caff-val');
-    if (pLbl) pLbl.textContent = `${phaseName} · ${fmtHour(heroScrubHour)}`;
+    if (pLbl) pLbl.textContent = `${phaseName} · ${fmtHour(h)}`;
     if (eVal) eVal.textContent = `${Math.round(eNow * 100)}%`;
     if (cVal) cVal.textContent = `${Math.round(cNow)} mg`;
+
+    const heroOil = document.getElementById('hero-oil');
+    if (heroOil && (heroOil).__updateOilUniforms) {
+      const night = h >= 20.5 ? Math.min(0.65, (h - 20.5) / 4.5) : 0;
+      (heroOil).__updateOilUniforms({
+        caff: Math.min(1, 0.18 + (cNow / 145) * 0.82),
+        night
+      });
+    }
+  }
+
+  function stepHeroAnim() {
+    const diff = heroTargetHour - heroDisplayHour;
+    if (Math.abs(diff) < 0.004) {
+      heroDisplayHour = heroTargetHour;
+      paintHeroIndicator(heroDisplayHour);
+      heroAnimRaf = 0;
+      return;
+    }
+    heroDisplayHour += diff * 0.22;
+    paintHeroIndicator(heroDisplayHour);
+    heroAnimRaf = requestAnimationFrame(stepHeroAnim);
   }
 
   const scrubArea = document.getElementById('hero-scrub-area');
@@ -484,98 +520,186 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     if (!scrubArea) return;
     const r = scrubArea.getBoundingClientRect();
     const frac = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)));
-    heroScrubHour = 6 + frac * 20;
-    renderHero();
+    heroTargetHour = 6 + frac * 20;
+    if (!heroAnimRaf) heroAnimRaf = requestAnimationFrame(stepHeroAnim);
   }
-  scrubArea?.addEventListener('pointerdown', (e) => { draggingHero = true; updateHeroFromClientX(e.clientX); });
-  window.addEventListener('pointermove', (e) => { if (draggingHero) updateHeroFromClientX(e.clientX); });
+  scrubArea?.addEventListener('pointerdown', (e) => {
+    draggingHero = true;
+    scrubArea.setPointerCapture?.(e.pointerId);
+    updateHeroFromClientX(e.clientX);
+  });
+  scrubArea?.addEventListener('pointermove', (e) => {
+    if (draggingHero) updateHeroFromClientX(e.clientX);
+  });
   window.addEventListener('pointerup', () => { draggingHero = false; });
-  renderHero();
+  drawHeroCurves();
+  paintHeroIndicator(heroDisplayHour);
 
-  // 2. INTERACTIVE CAFFEINE HALF-LIFE LAB
+  // 2. INTERACTIVE CAFFEINE HALF-LIFE LAB (60fps morphing Bateman curve + gliding bedtime marker)
   let caffEntries = copy.caffeine.defaultLog.map((d) => ({ ...d }));
   let halfLife = 5.4;
   let bedtimeHour = 23.0;
   const thresholdMg = 50;
+  const caffSteps = 108;
+  const caffStartH = 8;
+  const caffEndH = 26;
+  const caffXs = Array.from({ length: caffSteps + 1 }, (_, i) => (i / caffSteps) * 640);
+
+  let caffCurY = new Array(caffSteps + 1).fill(210);
+  let caffTarY = new Array(caffSteps + 1).fill(210);
+  let caffCur = { ty: 150, cx: 500, cOp: 0, bx: 530, by: 160, act: 133, bed: 45 };
+  let caffTar = { ty: 150, cx: 500, cOp: 0, bx: 530, by: 160, act: 133, bed: 45 };
+  let caffClearText = '';
+  let caffBedSafe = true;
+  let caffInitialized = false;
+  let caffAnimRaf = 0;
+  let caffLastT = performance.now();
+
+  function paintCaffFrame() {
+    const d = caffXs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${caffCurY[i].toFixed(1)}`).join(' ');
+    document.getElementById('caff-curve-path')?.setAttribute('d', d);
+    document.getElementById('caff-veil-path')?.setAttribute('d', `${d} L640,210 L0,210 Z`);
+
+    const tLine = document.getElementById('caff-thresh-line');
+    const tLbl = document.getElementById('caff-thresh-label');
+    tLine?.setAttribute('y1', caffCur.ty.toFixed(1));
+    tLine?.setAttribute('y2', caffCur.ty.toFixed(1));
+    tLbl?.setAttribute('x', '636');
+    tLbl?.setAttribute('y', (caffCur.ty - 8).toFixed(1));
+
+    const cDot = document.getElementById('caff-clear-dot');
+    const cLbl = document.getElementById('caff-clear-label');
+    cDot?.setAttribute('cx', caffCur.cx.toFixed(1));
+    cDot?.setAttribute('cy', caffCur.ty.toFixed(1));
+    cDot?.setAttribute('opacity', caffCur.cOp.toFixed(2));
+    cLbl?.setAttribute('x', Math.min(585, Math.max(10, caffCur.cx - 18)).toFixed(1));
+    cLbl?.setAttribute('y', (caffCur.ty + 16).toFixed(1));
+    cLbl?.setAttribute('opacity', caffCur.cOp.toFixed(2));
+    if (cLbl) cLbl.textContent = caffClearText;
+
+    const bLine = document.getElementById('caff-bed-line');
+    const bDot = document.getElementById('caff-bed-dot');
+    const bLbl = document.getElementById('caff-bed-label');
+    bLine?.setAttribute('x1', caffCur.bx.toFixed(1));
+    bLine?.setAttribute('x2', caffCur.bx.toFixed(1));
+    bDot?.setAttribute('cx', caffCur.bx.toFixed(1));
+    bDot?.setAttribute('cy', caffCur.by.toFixed(1));
+    bDot?.setAttribute('fill', caffBedSafe ? '#6b9082' : '#d07844');
+    bLbl?.setAttribute('x', Math.min(612, Math.max(28, caffCur.bx)).toFixed(1));
+    bLbl?.setAttribute('y', Math.max(16, caffCur.by - 12).toFixed(1));
+    if (bLbl) bLbl.textContent = `${Math.round(caffCur.bed)} mg`;
+
+    const actEl = document.getElementById('caff-active-num');
+    const verEl = document.getElementById('caff-verdict-text');
+    if (actEl) actEl.textContent = `${Math.round(caffCur.act)} mg`;
+    if (verEl) {
+      const status = caffBedSafe ? copy.caffeine.safe : copy.caffeine.over;
+      verEl.textContent = copy.lang === 'zh-Hans'
+        ? `${fmtHour(bedtimeHour)} ${copy.caffeine.bedtimeAt} ${Math.round(caffCur.bed)} mg · ${status}`
+        : `${Math.round(caffCur.bed)} mg ${copy.caffeine.bedtimeAt} ${fmtHour(bedtimeHour)} · ${status}`;
+    }
+  }
+
+  function stepCaffAnim(t) {
+    const dt = Math.min(0.05, Math.max(0.001, (t - caffLastT) * 0.001));
+    caffLastT = t;
+    const k = 1 - Math.exp(-dt * 11);
+    let maxDiff = 0;
+
+    for (let i = 0; i <= caffSteps; i++) {
+      const d = caffTarY[i] - caffCurY[i];
+      caffCurY[i] += d * k;
+      if (Math.abs(d) > maxDiff) maxDiff = Math.abs(d);
+    }
+
+    for (const key of ['ty', 'cx', 'cOp', 'bx', 'by', 'act', 'bed']) {
+      const d = caffTar[key] - caffCur[key];
+      caffCur[key] += d * k;
+      if (Math.abs(d) > maxDiff) maxDiff = Math.abs(d);
+    }
+
+    paintCaffFrame();
+    if (maxDiff > 0.12) {
+      caffAnimRaf = requestAnimationFrame(stepCaffAnim);
+    } else {
+      caffCurY = [...caffTarY];
+      caffCur = { ...caffTar };
+      paintCaffFrame();
+      caffAnimRaf = 0;
+    }
+  }
 
   function renderCaffeineLab() {
-    const startH = 8;
-    const endH = 26;
     const samples = [];
-    let maxMg = 160;
-    for (let i = 0; i <= 108; i++) {
-      const h = startH + ((endH - startH) * i) / 108;
+    let maxMg = 220;
+    for (let i = 0; i <= caffSteps; i++) {
+      const h = caffStartH + ((caffEndH - caffStartH) * i) / caffSteps;
       const mg = totalCaffAt(h, caffEntries, halfLife);
-      if (mg * 1.18 > maxMg) maxMg = mg * 1.18;
+      if (mg * 1.15 > maxMg) maxMg = mg * 1.15;
       samples.push({ h, mg });
     }
 
-    const xFor = (h) => ((h - startH) / (endH - startH)) * 640;
+    const xFor = (h) => ((h - caffStartH) / (caffEndH - caffStartH)) * 640;
     const yFor = (mg) => 24 + 186 * (1 - Math.min(1, mg / maxMg));
 
-    const d = samples.map((s, i) => `${i === 0 ? 'M' : 'L'}${xFor(s.h).toFixed(1)},${yFor(s.mg).toFixed(1)}`).join(' ');
-    document.getElementById('caff-curve-path')?.setAttribute('d', d);
+    caffTarY = samples.map((s) => yFor(s.mg));
+    caffTar.ty = yFor(thresholdMg);
 
-    const ty = yFor(thresholdMg);
-    const tLine = document.getElementById('caff-thresh-line');
-    const tLbl = document.getElementById('caff-thresh-label');
-    tLine?.setAttribute('y1', ty.toFixed(1));
-    tLine?.setAttribute('y2', ty.toFixed(1));
-    tLbl?.setAttribute('x', '636');
-    tLbl?.setAttribute('y', (ty - 8).toFixed(1));
-
-    // Find final clearance time after latest cup peak
-    const latestPeak = caffEntries.reduce((mx, e) => Math.max(mx, e.hour + e.minute / 60 + 0.75), startH);
+    const latestPeak = caffEntries.reduce((mx, e) => Math.max(mx, e.hour + e.minute / 60 + 0.75), caffStartH);
     let clearH = null;
-    for (let h = latestPeak; h <= endH; h += 1 / 12) {
+    for (let h = latestPeak; h <= caffEndH; h += 1 / 12) {
       if (totalCaffAt(h, caffEntries, halfLife) <= thresholdMg) {
         clearH = h;
         break;
       }
     }
 
-    const cDot = document.getElementById('caff-clear-dot');
-    const cLbl = document.getElementById('caff-clear-label');
     if (clearH !== null && totalCaffAt(latestPeak, caffEntries, halfLife) > thresholdMg) {
-      const cx = xFor(clearH);
-      cDot?.setAttribute('cx', cx.toFixed(1));
-      cDot?.setAttribute('cy', ty.toFixed(1));
-      cDot?.setAttribute('opacity', '1');
-      cLbl?.setAttribute('x', Math.min(590, Math.max(10, cx - 18)).toFixed(1));
-      cLbl?.setAttribute('y', (ty - 12).toFixed(1));
-      if (cLbl) cLbl.textContent = fmtHour(clearH);
+      caffTar.cx = xFor(clearH);
+      caffTar.cOp = 1;
+      caffClearText = fmtHour(clearH);
     } else {
-      cDot?.setAttribute('opacity', '0');
-      if (cLbl) cLbl.textContent = '';
+      caffTar.cOp = 0;
+      caffClearText = '';
     }
 
     const evalHour = caffEntries.length ? Math.max(14.5, latestPeak) : 14.5;
     const activeVal = totalCaffAt(evalHour, caffEntries, halfLife);
     const bedMg = totalCaffAt(bedtimeHour, caffEntries, halfLife);
-    const isSafe = bedMg <= thresholdMg;
+    caffBedSafe = bedMg <= thresholdMg;
+
+    caffTar.bx = xFor(bedtimeHour);
+    caffTar.by = yFor(bedMg);
+    caffTar.act = activeVal;
+    caffTar.bed = bedMg;
 
     const actLblEl = document.getElementById('caff-active-label');
-    const actEl = document.getElementById('caff-active-num');
     const dotEl = document.getElementById('caff-status-dot');
-    const verEl = document.getElementById('caff-verdict-text');
+    const pillEl = document.getElementById('caff-verdict-pill');
     if (actLblEl) {
       actLblEl.textContent = copy.lang === 'zh-Hans'
         ? `${fmtHour(evalHour)} 体内剩余`
         : `Active at ${fmtHour(evalHour)}`;
     }
-    if (actEl) actEl.textContent = `${Math.round(activeVal)} mg`;
-    if (dotEl) dotEl.style.background = isSafe ? 'var(--safe-dot)' : 'var(--warn-dot)';
-    if (verEl) {
-      const status = isSafe ? copy.caffeine.safe : copy.caffeine.over;
-      verEl.textContent = copy.lang === 'zh-Hans'
-        ? `${fmtHour(bedtimeHour)} ${copy.caffeine.bedtimeAt} ${Math.round(bedMg)} mg · ${status}`
-        : `${Math.round(bedMg)} mg ${copy.caffeine.bedtimeAt} ${fmtHour(bedtimeHour)} · ${status}`;
+    if (dotEl) dotEl.style.background = caffBedSafe ? 'var(--safe-dot)' : 'var(--warn-dot)';
+    if (pillEl) {
+      pillEl.style.borderColor = caffBedSafe ? 'rgba(242, 239, 231, 0.30)' : 'rgba(208, 120, 68, 0.72)';
     }
 
-    // Drive WebGL oil canvas warmth live!
+    if (!caffInitialized) {
+      caffCurY = [...caffTarY];
+      caffCur = { ...caffTar };
+      caffInitialized = true;
+      paintCaffFrame();
+    } else if (!caffAnimRaf) {
+      caffLastT = performance.now();
+      caffAnimRaf = requestAnimationFrame(stepCaffAnim);
+    }
+
+    // Drive WebGL oil canvas warmth live (smoothly damped inside LivingOilCanvas)
     const oil = document.getElementById('caff-oil');
     if (oil && (oil).__updateOilUniforms) {
-      (oil).__updateOilUniforms({ caff: Math.min(1, bedMg / 90) });
+      (oil).__updateOilUniforms({ caff: Math.min(1, Math.max(0.05, bedMg / 85)) });
     }
 
     // Render ledger
@@ -631,15 +755,49 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
   renderCaffeineLab();
 
-  // 3. INTERACTIVE 14-DAY SLEEP DEBT CHALK LAB
+  // 3. INTERACTIVE 14-DAY SLEEP DEBT CHALK LAB (spring chalk bars + smooth rolling numbers)
   const weekSleep = [7.4, 7.8, 8.1, 7.2, 6.8, 7.5, 6.9];
   let sleepNeed = 7.833;
+  let sleepCur = { debt: 2.42, mela: 21.65, peak: 80 };
+  let sleepTar = { debt: 2.42, mela: 21.65, peak: 80 };
+  let sleepInit = false;
+  let sleepRaf = 0;
+  let sleepLastT = performance.now();
+
+  function paintSleepNumbers() {
+    const dEl = document.getElementById('sleep-debt-val');
+    const mEl = document.getElementById('sleep-melatonin-val');
+    const pEl = document.getElementById('sleep-peak-val');
+    if (dEl) dEl.textContent = fmtDur(sleepCur.debt);
+    if (mEl) mEl.textContent = `${fmtHour(sleepCur.mela)} — ${fmtHour(sleepCur.mela + 0.75)}`;
+    if (pEl) pEl.textContent = `${Math.round(sleepCur.peak)}%`;
+  }
+
+  function stepSleepAnim(t) {
+    const dt = Math.min(0.05, Math.max(0.001, (t - sleepLastT) * 0.001));
+    sleepLastT = t;
+    const k = 1 - Math.exp(-dt * 12);
+    let maxD = 0;
+    for (const key of ['debt', 'mela', 'peak']) {
+      const d = sleepTar[key] - sleepCur[key];
+      sleepCur[key] += d * k;
+      if (Math.abs(d) > maxD) maxD = Math.abs(d);
+    }
+    paintSleepNumbers();
+    if (maxD > 0.015) {
+      sleepRaf = requestAnimationFrame(stepSleepAnim);
+    } else {
+      sleepCur = { ...sleepTar };
+      paintSleepNumbers();
+      sleepRaf = 0;
+    }
+  }
 
   function renderSleepLab() {
     const needPct = Math.min(95, (sleepNeed / 10) * 100);
     const needLine = document.getElementById('sleep-need-line');
     const needTag = document.getElementById('sleep-need-tag');
-    if (needLine) needLine.style.bottom = `${28 + (needPct / 100) * 178}px`;
+    if (needLine) needLine.style.bottom = `${28 + (needPct / 100) * 180}px`;
     if (needTag) needTag.textContent = fmtDur(sleepNeed);
 
     let debt = 0;
@@ -658,17 +816,20 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
     const earlyMins = debt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((debt * 60 * 0.45) / 5) * 5));
     const melaStart = 6.75 + 15.5 - (earlyMins / 60) * 0.6;
-    const melaEnd = melaStart + 0.75;
-    const peak = Math.round(borbelyEnergy(10.5, 6.75, debt) * 100);
+    const peak = borbelyEnergy(10.5, 6.75, debt) * 100;
 
-    const dEl = document.getElementById('sleep-debt-val');
-    const mEl = document.getElementById('sleep-melatonin-val');
+    sleepTar = { debt, mela: melaStart, peak };
     const tEl = document.getElementById('sleep-recovery-tip');
-    const pEl = document.getElementById('sleep-peak-val');
-    if (dEl) dEl.textContent = fmtDur(debt);
-    if (mEl) mEl.textContent = `${fmtHour(melaStart)} — ${fmtHour(melaEnd)}`;
     if (tEl) tEl.textContent = earlyMins > 0 ? copy.sleep.recoveryEarly.replace('{m}', String(earlyMins)) : copy.sleep.recoveryRested;
-    if (pEl) pEl.textContent = `${peak}%`;
+
+    if (!sleepInit) {
+      sleepCur = { ...sleepTar };
+      sleepInit = true;
+      paintSleepNumbers();
+    } else if (!sleepRaf) {
+      sleepLastT = performance.now();
+      sleepRaf = requestAnimationFrame(stepSleepAnim);
+    }
 
     const sOil = document.getElementById('sleep-oil');
     if (sOil && (sOil).__updateOilUniforms) {
@@ -685,9 +846,16 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       weekSleep[idx] = Math.round((3.5 + frac * 6.5) * 4) / 4;
       renderSleepLab();
     };
-    col.addEventListener('pointerdown', (e) => { active = true; updateFromY(e.clientY); });
-    window.addEventListener('pointermove', (e) => { if (active) updateFromY(e.clientY); });
-    window.addEventListener('pointerup', () => { active = false; });
+    col.addEventListener('pointerdown', (e) => {
+      active = true;
+      col.classList.add('dragging');
+      col.setPointerCapture?.(e.pointerId);
+      updateFromY(e.clientY);
+    });
+    col.addEventListener('pointermove', (e) => { if (active) updateFromY(e.clientY); });
+    const endDrag = () => { active = false; col.classList.remove('dragging'); };
+    col.addEventListener('pointerup', endDrag);
+    col.addEventListener('pointercancel', endDrag);
   });
 
   document.getElementById('sleep-need-slider')?.addEventListener('input', (e) => {
