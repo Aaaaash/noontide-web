@@ -124,11 +124,11 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
         rgb = mix(mix(upper, midColor, tMid), lower, tBlue);
 
         if (u_nightBlend > 0.01) {
-          vec3 obs = vec3(0.047, 0.063, 0.090);
-          vec3 plum = vec3(0.114, 0.149, 0.224);
-          vec3 ember = vec3(0.300, 0.165, 0.120);
+          vec3 obs   = vec3(0.047, 0.063, 0.090) * w.x + vec3(0.042, 0.072, 0.080) * w.y + vec3(0.056, 0.046, 0.074) * w.z;
+          vec3 plum  = vec3(0.110, 0.152, 0.228) * w.x + vec3(0.096, 0.178, 0.192) * w.y + vec3(0.138, 0.105, 0.165) * w.z;
+          vec3 ember = vec3(0.245, 0.158, 0.124) * w.x + vec3(0.168, 0.258, 0.252) * w.y + vec3(0.245, 0.115, 0.128) * w.z;
           float eBand = exp(-pow((uv.y - 0.66 + brush * 0.06) / 0.15, 2.0));
-          vec3 nightMid = mix(plum, ember, eBand * (0.20 + caff * 0.52));
+          vec3 nightMid = mix(plum, ember, eBand * (0.20 + caff * 0.44));
           vec3 nightRgb = mix(obs, nightMid, scumble(0.34, uv.y, 0.14, brush * 0.13));
           nightRgb = mix(nightRgb, obs * 0.92, scumble(0.84, uv.y, 0.12, brush * 0.10));
           rgb = mix(rgb, nightRgb, clamp(u_nightBlend, 0.0, 1.0));
