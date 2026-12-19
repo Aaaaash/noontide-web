@@ -26,7 +26,6 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       <a href="#sleep-lab">{copy.nav.sleepLab}</a>
       <a href="#living-canvas">{copy.nav.canvas}</a>
       <a href="#pricing">{copy.nav.pricing}</a>
-      <a href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.nav.github}</a>
       <a class="nav-lang" href={langHref}>{copy.nav.langSwitch}</a>
     </nav>
   </div>
@@ -47,7 +46,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
         <p class="hero-sub">{copy.hero.subhead}</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#caffeine-lab">{copy.hero.primaryCta}</a>
-          <a class="btn-hairline" href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.hero.secondaryCta}</a>
+          <a class="btn-hairline" href="#gallery">{copy.hero.secondaryCta}</a>
         </div>
       </div>
 
@@ -101,12 +100,9 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <LivingOilCanvas id="caff-oil" mode={1} caffeine={0.58} debt={0.2} />
 
     <div class="container">
-      <div class="section-grid-head">
-        <div>
-          <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.caffeine.eyebrow}</p>
-          <h2 class="section-title">{copy.caffeine.title}</h2>
-        </div>
-        <p class="section-desc" style="color: var(--ink-dark-muted);">{copy.caffeine.desc}</p>
+      <div class="section-head-clean">
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.caffeine.eyebrow}</p>
+        <h2 class="section-title">{copy.caffeine.title}</h2>
       </div>
 
       <div class="lab-stage">
@@ -179,12 +175,9 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <LivingOilCanvas id="sleep-oil" mode={2} caffeine={0.2} debt={0.32} />
 
     <div class="container">
-      <div class="section-grid-head">
-        <div>
-          <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.sleep.eyebrow}</p>
-          <h2 class="section-title" style="color: var(--ink-dark);">{copy.sleep.title}</h2>
-        </div>
-        <p class="section-desc" style="color: var(--ink-dark-muted);">{copy.sleep.desc}</p>
+      <div class="section-head-clean">
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.sleep.eyebrow}</p>
+        <h2 class="section-title" style="color: var(--ink-dark);">{copy.sleep.title}</h2>
       </div>
 
       <div class="sleep-stage">
@@ -232,7 +225,6 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
                 <strong>14:00 – 15:45</strong>
               </div>
             </div>
-            <p style="font-size:12.5px; color: rgba(242,239,231,0.52); margin: 18px 0 0;">{copy.sleep.watchlessNote}</p>
           </div>
         </div>
       </div>
@@ -244,12 +236,9 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <LivingOilCanvas id="chapel-oil" mode={3} caffeine={0.35} debt={0.3} />
 
     <div class="container">
-      <div class="section-grid-head">
-        <div>
-          <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.pigment.eyebrow}</p>
-          <h2 class="section-title" style="color: var(--ink-ivory);">{copy.pigment.title}</h2>
-        </div>
-        <p class="section-desc" style="color: var(--ink-ivory-muted);">{copy.pigment.desc}</p>
+      <div class="section-head-clean">
+        <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.pigment.eyebrow}</p>
+        <h2 class="section-title" style="color: var(--ink-ivory);">{copy.pigment.title}</h2>
       </div>
 
       <div class="pigment-grid">
@@ -275,13 +264,14 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
           </div>
         </div>
 
-        <div>
+        <div class="pigment-controls">
           <div class="control-group">
             <div class="control-label-row tabular">
               <span>{copy.pigment.timeLabel}</span>
               <strong id="pg-time-val">10:30</strong>
             </div>
             <input class="hairline-range" id="pg-time-slider" type="range" min="6" max="23.5" step="0.5" value="10.5" />
+            <div class="slider-hint">{copy.pigment.timeHint}</div>
           </div>
 
           <div class="control-group">
@@ -290,6 +280,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
               <strong id="pg-caff-val">115 mg</strong>
             </div>
             <input class="hairline-range" id="pg-caff-slider" type="range" min="0" max="220" step="5" value="115" />
+            <div class="slider-hint">{copy.pigment.caffeineHint}</div>
           </div>
 
           <div class="control-group">
@@ -298,15 +289,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
               <strong id="pg-debt-val">1h 15m</strong>
             </div>
             <input class="hairline-range" id="pg-debt-slider" type="range" min="0" max="5" step="0.25" value="1.25" />
-          </div>
-
-          <div class="uniform-table">
-            {copy.pigment.uniforms.map((u) => (
-              <div class="uniform-row">
-                <div class="uniform-code">{u.name}</div>
-                <div class="uniform-text">{u.effect}</div>
-              </div>
-            ))}
+            <div class="slider-hint">{copy.pigment.debtHint}</div>
           </div>
         </div>
       </div>
@@ -345,13 +328,11 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
           <p class="plan-note">{copy.pricing.lifetimeNote}</p>
         </div>
       </div>
-
-      <p style="margin-top: 20px; font-size: 13.5px; color: var(--ink-dark-muted);">{copy.pricing.compareNote}</p>
     </div>
   </section>
 
-  <!-- BAND 6: QUIET BOTTOM APP GALLERY (Minimal screenshots tucked cleanly at the bottom) -->
-  <section class="gallery-band">
+  <!-- BAND 6: QUIET BOTTOM APP GALLERY -->
+  <section class="gallery-band" id="gallery">
     <div class="container">
       <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.gallery.eyebrow}</p>
       <h2 class="section-title" style="color: var(--ink-ivory);">{copy.gallery.title}</h2>
@@ -376,11 +357,8 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       </div>
 
       <footer class="site-footer">
-        <span>{copy.footer.tagline}</span>
-        <div>
-          <a href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.footer.github}</a>
-          <a href="https://github.com/Aaaaash/Noontide/blob/main/docs/PRODUCT_AND_TECH_SPEC.md" target="_blank" rel="noreferrer">{copy.footer.spec}</a>
-        </div>
+        <span>{copy.footer.left}</span>
+        <span>{copy.footer.right}</span>
       </footer>
     </div>
   </section>

@@ -140,7 +140,7 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
         vec3 indigo = mix(botMid, botBlue, clamp(0.35 + fine * 0.45, 0.0, 1.0));
         vec3 band = mix(sienna, indigo, hSplit);
         vec3 base = mix(botBlue * 1.04, botBlue * 0.80, smoothstep(0.68, 1.0, uv.y));
-        rgb = mix(bone, band, scumble(0.35, uv.y, 0.065, brush * 0.08));
+        rgb = mix(bone, band, scumble(0.30, uv.y, 0.065, brush * 0.08));
         rgb = mix(rgb, base, scumble(0.79, uv.y, 0.11, brush * 0.10));
       } else if (m == 2) {
         // Sleep Debt: Cool mist-linen -> Periwinkle slate -> Midnight Prussian
@@ -149,7 +149,7 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
         vec3 deep = vec3(0.078, 0.133, 0.212);
         float dl = clamp(u_debt, 0.0, 1.0) * 0.07;
         vec3 midT = mix(peri * 1.06, peri * 0.86, clamp(0.5 + fine * 0.65, 0.0, 1.0));
-        rgb = mix(mist, midT, scumble(0.34 - dl * 0.5, uv.y, 0.075, brush * 0.09));
+        rgb = mix(mist, midT, scumble(0.30 - dl * 0.5, uv.y, 0.075, brush * 0.09));
         rgb = mix(rgb, deep, scumble(0.75 - dl * 0.6, uv.y, 0.12, brush * 0.10));
       } else {
         // Rothko Chapel Nocturne
