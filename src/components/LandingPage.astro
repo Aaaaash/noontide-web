@@ -1,0 +1,764 @@
+---
+import type { SiteCopy } from '../lib/i18n';
+import LivingOilCanvas from './LivingOilCanvas.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const prefix = copy.gallery.imgPrefix;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const homeHref = copy.lang === 'zh-Hans' ? `${base}zh/` : base;
+const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
+---
+
+<header class="site-nav" id="site-nav">
+  <div class="container nav-inner">
+    <a class="brand-link" href={homeHref}>
+      <img class="brand-icon" src={`${base}images/app-icon.png`} alt="Noontide" />
+      <span class="brand-name">{copy.nav.brand}</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#caffeine-lab">{copy.nav.caffeineLab}</a>
+      <a href="#sleep-lab">{copy.nav.sleepLab}</a>
+      <a href="#living-canvas">{copy.nav.canvas}</a>
+      <a href="#pricing">{copy.nav.pricing}</a>
+      <a href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.nav.github}</a>
+      <a class="nav-lang" href={langHref}>{copy.nav.langSwitch}</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- BAND 1: HERO (Full-Bleed Rothko Oil-on-Linen + Live Scrubbable 24h Circadian Tide) -->
+  <section class="band hero-band">
+    <LivingOilCanvas id="hero-oil" mode={0} caffeine={0.58} debt={0.28} />
+
+    <div class="container">
+      <div class="hero-top">
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.hero.eyebrow}</p>
+        <h1 class="hero-title">
+          {copy.hero.headlineLine1}<br />
+          {copy.hero.headlineLine2}
+        </h1>
+        <p class="hero-sub">{copy.hero.subhead}</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#caffeine-lab">{copy.hero.primaryCta}</a>
+          <a class="btn-hairline" href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.hero.secondaryCta}</a>
+        </div>
+      </div>
+
+      <!-- Live Interactive 24h Circadian Horizon Instrument -->
+      <div class="hero-instrument">
+        <div class="hero-metrics tabular">
+          <div class="metric-cell">
+            <div class="m-label" id="hero-phase-label">{copy.hero.phases.morningPeak} · 10:35</div>
+            <div class="m-value" id="hero-energy-val">81%</div>
+          </div>
+          <div class="metric-cell">
+            <div class="m-label">{copy.hero.metrics.caffeine}</div>
+            <div class="m-value" id="hero-caff-val">65 mg</div>
+          </div>
+          <div class="metric-cell">
+            <div class="m-label">{copy.hero.metrics.sleepDebt}</div>
+            <div class="m-value">1h 15m</div>
+          </div>
+          <div class="metric-cell">
+            <div class="m-label">{copy.hero.metrics.melatonin}</div>
+            <div class="m-value">22:15 – 22:55</div>
+          </div>
+        </div>
+
+        <div class="hero-curve-wrap" id="hero-scrub-area">
+          <svg class="hero-curve-svg" id="hero-svg" viewBox="0 0 1000 175" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="heroVeil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2efe7" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#f2efe7" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <path id="hero-veil-path" fill="url(#heroVeil)" />
+            <path id="hero-caff-path" fill="none" stroke="rgba(242,239,231,0.52)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <path id="hero-energy-path" fill="none" stroke="rgba(242,239,231,0.95)" stroke-width="1.6" stroke-linecap="round" />
+            <line id="hero-v-line" stroke="rgba(242,239,231,0.55)" stroke-width="0.9" stroke-dasharray="2 3" />
+            <circle id="hero-node" r="5" fill="#be6b3e" stroke="#f2efe7" stroke-width="1.8" />
+          </svg>
+        </div>
+
+        <div class="axis-row tabular">
+          <span>06</span><span>10</span><span>14</span><span>18</span><span>22</span><span>02</span>
+        </div>
+        <div class="scrub-hint">{copy.hero.scrubHint}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 2: INTERACTIVE CAFFEINE HALF-LIFE LAB (Real Bateman PK Engine) -->
+  <section class="band caffeine-band" id="caffeine-lab">
+    <LivingOilCanvas id="caff-oil" mode={1} caffeine={0.58} debt={0.2} />
+
+    <div class="container">
+      <div class="section-grid-head">
+        <div>
+          <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.caffeine.eyebrow}</p>
+          <h2 class="section-title">{copy.caffeine.title}</h2>
+        </div>
+        <p class="section-desc" style="color: var(--ink-dark-muted);">{copy.caffeine.desc}</p>
+      </div>
+
+      <div class="lab-stage">
+        <div>
+          <div class="lab-readout-row">
+            <div>
+              <div id="caff-active-label" style="font-size:12.5px; color: var(--ink-ivory-muted); margin-bottom:4px;">{copy.caffeine.activeNow}</div>
+              <div class="big-num tabular" id="caff-active-num" style="color: var(--ink-ivory);">118 mg</div>
+            </div>
+
+            <div class="verdict-pill tabular" id="caff-verdict-pill">
+              <span class="status-dot" id="caff-status-dot" style="background: var(--safe-dot);"></span>
+              <span id="caff-verdict-text">23:00 · 45 mg · {copy.caffeine.safe}</span>
+            </div>
+          </div>
+
+          <div class="plot-surface">
+            <svg class="plot-svg" id="caff-svg" viewBox="0 0 640 230" preserveAspectRatio="none">
+              <line id="caff-thresh-line" x1="0" x2="640" stroke="rgba(242,239,231,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+              <path id="caff-curve-path" fill="none" stroke="rgba(242,239,231,0.96)" stroke-width="1.6" stroke-linecap="round" />
+              <circle id="caff-clear-dot" r="5" fill="#16273b" stroke="#f2efe7" stroke-width="1.6" />
+              <text id="caff-clear-label" fill="#f2efe7" font-size="12" font-family="ui-monospace, monospace"></text>
+              <text id="caff-thresh-label" fill="rgba(242,239,231,0.72)" font-size="11.5" text-anchor="end">{copy.caffeine.threshold}</text>
+            </svg>
+            <div class="axis-row tabular">
+              <span>08</span><span>12</span><span>16</span><span>20</span><span>00</span><span>02</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-col">
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>{copy.caffeine.quickAdd}</span>
+              <button type="button" id="caff-reset-btn" style="background:none;border:none;color:var(--ink-ivory-muted);cursor:pointer;font-size:12px;">{copy.caffeine.reset}</button>
+            </div>
+            <div class="drink-pills">
+              {copy.caffeine.drinks.map((d) => (
+                <button type="button" class="btn-ivory-outline" data-add-drink={d.label} data-add-mg={d.mg}>
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row tabular">
+              <span>{copy.caffeine.halfLife}</span>
+              <strong id="caff-hl-readout">5.4h</strong>
+            </div>
+            <input class="hairline-range" id="caff-hl-slider" type="range" min="3.5" max="8.0" step="0.1" value="5.4" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row tabular">
+              <span>{copy.caffeine.bedtime}</span>
+              <strong id="caff-bed-readout">23:00</strong>
+            </div>
+            <input class="hairline-range" id="caff-bed-slider" type="range" min="21" max="25" step="0.5" value="23" />
+          </div>
+
+          <div class="ledger-list tabular" id="caff-ledger"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: INTERACTIVE 14-DAY SLEEP DEBT & CIRCADIAN ENGINE -->
+  <section class="band sleep-band" id="sleep-lab">
+    <LivingOilCanvas id="sleep-oil" mode={2} caffeine={0.2} debt={0.32} />
+
+    <div class="container">
+      <div class="section-grid-head">
+        <div>
+          <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.sleep.eyebrow}</p>
+          <h2 class="section-title" style="color: var(--ink-dark);">{copy.sleep.title}</h2>
+        </div>
+        <p class="section-desc" style="color: var(--ink-dark-muted);">{copy.sleep.desc}</p>
+      </div>
+
+      <div class="sleep-stage">
+        <div class="chalk-chart-wrap">
+          <div class="chalk-bars" id="chalk-bars">
+            <div class="need-dashed-line" id="sleep-need-line">
+              <span class="need-dashed-tag tabular" id="sleep-need-tag">7h 50m</span>
+            </div>
+            {copy.sleep.weekdays.map((wd, idx) => (
+              <div class="chalk-col" data-day-index={idx}>
+                <div class="chalk-stem"></div>
+                <span class="chalk-hrs tabular" data-day-hrs={idx}>7.0h</span>
+                <div class="chalk-stroke" data-day-bar={idx} style="height: 68%;"></div>
+                <span class="chalk-day">{wd}</span>
+              </div>
+            ))}
+          </div>
+          <div class="scrub-hint" style="margin-top: 38px;">{copy.sleep.dragHint}</div>
+        </div>
+
+        <div class="sleep-summary-col">
+          <div style="font-size:13px; color: var(--ink-ivory-muted); margin-bottom:6px;">{copy.sleep.debtLabel}</div>
+          <div class="big-num tabular" id="sleep-debt-val">1h 45m</div>
+
+          <div class="control-group" style="margin-top: 24px;">
+            <div class="control-label-row tabular">
+              <span>{copy.sleep.needLabel}</span>
+              <strong id="sleep-need-readout">7h 50m</strong>
+            </div>
+            <input class="hairline-range" id="sleep-need-slider" type="range" min="6.5" max="9.5" step="0.25" value="7.83" />
+          </div>
+
+          <div class="sleep-melatonin-block">
+            <div style="font-size:13px; color: var(--ink-ivory-muted);">{copy.sleep.melatoninLabel}</div>
+            <div class="melatonin-range tabular" id="sleep-melatonin-val">21:55 — 22:40</div>
+            <div style="font-size:14px; color: var(--ink-ivory-muted);" id="sleep-recovery-tip"></div>
+
+            <div class="sleep-mini-row tabular">
+              <div>
+                {copy.sleep.peakEnergyLabel}
+                <strong id="sleep-peak-val">82%</strong>
+              </div>
+              <div>
+                {copy.sleep.dipWindowLabel}
+                <strong>14:00 – 15:45</strong>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color: rgba(242,239,231,0.52); margin: 18px 0 0;">{copy.sleep.watchlessNote}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: LIVING 3-VARIABLE OIL CANVAS PLAYGROUND (Rothko Chapel Nocturne) -->
+  <section class="band pigment-band" id="living-canvas">
+    <LivingOilCanvas id="chapel-oil" mode={3} caffeine={0.35} debt={0.3} />
+
+    <div class="container">
+      <div class="section-grid-head">
+        <div>
+          <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.pigment.eyebrow}</p>
+          <h2 class="section-title" style="color: var(--ink-ivory);">{copy.pigment.title}</h2>
+        </div>
+        <p class="section-desc" style="color: var(--ink-ivory-muted);">{copy.pigment.desc}</p>
+      </div>
+
+      <div class="pigment-grid">
+        <div class="pigment-preview-frame">
+          <canvas
+            id="playground-oil"
+            class="pigment-preview-canvas"
+            data-oil-canvas
+            data-mode="0"
+            data-caffeine="0.58"
+            data-debt="0.25"
+            data-night="0"
+          ></canvas>
+          <div class="pigment-overlay-readout tabular" id="playground-overlay">
+            <div id="pg-top-bar" style="display:flex; justify-content:space-between; font-size:12px; letter-spacing:0.14em; font-weight:600; color: var(--ink-dark);">
+              <span>NOONTIDE</span>
+              <span id="pg-time-badge">10:35</span>
+            </div>
+            <div id="pg-bottom-readout" style="color: var(--ink-ivory);">
+              <div id="pg-big-num" style="font-size:52px; font-weight:300; line-height:1;">81%</div>
+              <div id="pg-meta" style="font-size:13px; margin-top:8px; opacity:0.82;">1h 15m · 115 mg</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-group">
+            <div class="control-label-row tabular">
+              <span>{copy.pigment.timeLabel}</span>
+              <strong id="pg-time-val">10:30</strong>
+            </div>
+            <input class="hairline-range" id="pg-time-slider" type="range" min="6" max="23.5" step="0.5" value="10.5" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row tabular">
+              <span>{copy.pigment.caffeineLabel}</span>
+              <strong id="pg-caff-val">115 mg</strong>
+            </div>
+            <input class="hairline-range" id="pg-caff-slider" type="range" min="0" max="220" step="5" value="115" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row tabular">
+              <span>{copy.pigment.debtLabel}</span>
+              <strong id="pg-debt-val">1h 15m</strong>
+            </div>
+            <input class="hairline-range" id="pg-debt-slider" type="range" min="0" max="5" step="0.25" value="1.25" />
+          </div>
+
+          <div class="uniform-table">
+            {copy.pigment.uniforms.map((u) => (
+              <div class="uniform-row">
+                <div class="uniform-code">{u.name}</div>
+                <div class="uniform-text">{u.effect}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5: PRIVACY & FAIR PRICING -->
+  <section class="pricing-band" id="pricing">
+    <div class="container">
+      <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.pricing.eyebrow}</p>
+      <h2 class="section-title" style="margin-bottom: 40px;">{copy.pricing.title}</h2>
+
+      <div class="privacy-grid">
+        {copy.pricing.privacyItems.map((item) => (
+          <div class="privacy-item">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-box featured">
+          <div class="plan-head">
+            <span class="plan-name">{copy.pricing.annualTitle}</span>
+            <span class="plan-price tabular">{copy.pricing.annualPrice}</span>
+          </div>
+          <p class="plan-note">{copy.pricing.annualNote}</p>
+        </div>
+
+        <div class="plan-box">
+          <div class="plan-head">
+            <span class="plan-name">{copy.pricing.lifetimeTitle}</span>
+            <span class="plan-price tabular">{copy.pricing.lifetimePrice}</span>
+          </div>
+          <p class="plan-note">{copy.pricing.lifetimeNote}</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 13.5px; color: var(--ink-dark-muted);">{copy.pricing.compareNote}</p>
+    </div>
+  </section>
+
+  <!-- BAND 6: QUIET BOTTOM APP GALLERY (Minimal screenshots tucked cleanly at the bottom) -->
+  <section class="gallery-band">
+    <div class="container">
+      <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.gallery.eyebrow}</p>
+      <h2 class="section-title" style="color: var(--ink-ivory);">{copy.gallery.title}</h2>
+
+      <div class="gallery-strip">
+        <figure class="gallery-card">
+          <img src={`${base}images/${prefix}-today.png`} alt={copy.gallery.captions[0]} loading="lazy" />
+          <figcaption>{copy.gallery.captions[0]}</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src={`${base}images/${prefix}-caffeine.png`} alt={copy.gallery.captions[1]} loading="lazy" />
+          <figcaption>{copy.gallery.captions[1]}</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src={`${base}images/${prefix}-sleep.png`} alt={copy.gallery.captions[2]} loading="lazy" />
+          <figcaption>{copy.gallery.captions[2]}</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src={`${base}images/${prefix}-night.png`} alt={copy.gallery.captions[3]} loading="lazy" />
+          <figcaption>{copy.gallery.captions[3]}</figcaption>
+        </figure>
+      </div>
+
+      <footer class="site-footer">
+        <span>{copy.footer.tagline}</span>
+        <div>
+          <a href="https://github.com/Aaaaash/Noontide" target="_blank" rel="noreferrer">{copy.footer.github}</a>
+          <a href="https://github.com/Aaaaash/Noontide/blob/main/docs/PRODUCT_AND_TECH_SPEC.md" target="_blank" rel="noreferrer">{copy.footer.spec}</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script define:vars={{ copy }}>
+  // Sticky nav transition
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Shared Physiological Math (exact JS mirror of NoontideCore Swift engines)
+  function batemanSingle(doseMg, deltaHours, halfLife) {
+    if (doseMg <= 0 || deltaHours <= 0) return 0;
+    const ke = Math.log(2) / Math.max(1, halfLife);
+    const ka = 3.8;
+    const tPeak = Math.log(ka / ke) / (ka - ke);
+    const peakFactor = (ka / (ka - ke)) * (Math.exp(-ke * tPeak) - Math.exp(-ka * tPeak));
+    const raw = (ka / (ka - ke)) * (Math.exp(-ke * deltaHours) - Math.exp(-ka * deltaHours));
+    return Math.max(0, doseMg * (raw / Math.max(0.001, peakFactor)));
+  }
+
+  function totalCaffAt(hour, entries, halfLife) {
+    return entries.reduce((sum, e) => {
+      const dt = hour - (e.hour + e.minute / 60);
+      return dt > 0 ? sum + batemanSingle(e.mg, dt, halfLife) : sum;
+    }, 0);
+  }
+
+  function borbelyEnergy(hour, wakeHour, debtHours) {
+    const tau = Math.max(-3, Math.min(22, hour - wakeHour));
+    const debtNorm = Math.min(1, Math.max(0, debtHours / 8));
+    const s0 = 0.08 + 0.22 * debtNorm;
+    const awakeRamp = 1 / (1 + Math.exp(-tau * 1.4));
+    const s = s0 + (1 - s0) * (1 - Math.exp(-Math.max(0, tau + 0.5) / 18.5)) * awakeRamp;
+    const primary = 0.30 * Math.sin((2 * Math.PI * (tau - 0.6)) / 24);
+    const dip = -0.11 * Math.exp(-Math.pow((tau - 7.8) / 2.1, 2));
+    const lift = 0.09 * Math.exp(-Math.pow((tau - 11.4) / 2.3, 2));
+    const pre = -0.18 * (1 - awakeRamp);
+    const mela = -0.22 / (1 + Math.exp(-(tau - 15.8) * 0.72));
+    const c = 0.58 + primary + dip + lift + pre + mela;
+    const raw = c - 0.38 * s + 0.24 - 0.10 * debtNorm;
+    return Math.min(0.95, Math.max(0.11, 0.52 + 0.41 * Math.tanh((raw - 0.52) / 0.44)));
+  }
+
+  function fmtHour(h) {
+    const wrapped = ((h % 24) + 24) % 24;
+    const hh = Math.floor(wrapped);
+    const mm = Math.round((wrapped - hh) * 60) % 60;
+    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  }
+
+  function fmtDur(hours) {
+    const mins = Math.max(0, Math.round(hours * 60));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h === 0) return `${m}m`;
+    if (m === 0) return `${h}h`;
+    return `${h}h ${m}m`;
+  }
+
+  // 1. HERO SCRUBBABLE 24H CIRCADIAN TIDE
+  const heroDefaultEntries = [
+    { mg: 75, hour: 8, minute: 15 },
+    { mg: 95, hour: 13, minute: 20 }
+  ];
+  let heroScrubHour = 10.58;
+
+  function renderHero() {
+    const ptsE = [];
+    const ptsC = [];
+    for (let i = 0; i <= 120; i++) {
+      const h = 6 + (20 * i) / 120;
+      const x = (i / 120) * 1000;
+      const e = borbelyEnergy(h, 6.75, 1.25);
+      const yE = 24 + 132 * (1 - (e - 0.1) / 0.86);
+      const mg = totalCaffAt(h, heroDefaultEntries, 5.4);
+      const yC = 24 + 132 * (1 - Math.min(1, mg / 170));
+      ptsE.push([x, yE]);
+      ptsC.push([x, yC]);
+    }
+    const dE = ptsE.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const dC = ptsC.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    document.getElementById('hero-energy-path')?.setAttribute('d', dE);
+    document.getElementById('hero-veil-path')?.setAttribute('d', `${dE} L1000,175 L0,175 Z`);
+    document.getElementById('hero-caff-path')?.setAttribute('d', dC);
+
+    const frac = Math.min(1, Math.max(0, (heroScrubHour - 6) / 20));
+    const ax = frac * 1000;
+    const eNow = borbelyEnergy(heroScrubHour, 6.75, 1.25);
+    const ay = 24 + 132 * (1 - (eNow - 0.1) / 0.86);
+    const cNow = totalCaffAt(heroScrubHour, heroDefaultEntries, 5.4);
+
+    const node = document.getElementById('hero-node');
+    const vline = document.getElementById('hero-v-line');
+    node?.setAttribute('cx', ax.toFixed(1));
+    node?.setAttribute('cy', ay.toFixed(1));
+    vline?.setAttribute('x1', ax.toFixed(1));
+    vline?.setAttribute('x2', ax.toFixed(1));
+    vline?.setAttribute('y1', (ay + 6).toFixed(1));
+    vline?.setAttribute('y2', '175');
+
+    let phaseName = copy.hero.phases.morningPeak;
+    if (heroScrubHour < 8.5) phaseName = copy.hero.phases.rise;
+    else if (heroScrubHour < 13.5) phaseName = copy.hero.phases.morningPeak;
+    else if (heroScrubHour < 16.0) phaseName = copy.hero.phases.dip;
+    else if (heroScrubHour < 19.5) phaseName = copy.hero.phases.eveningPeak;
+    else if (heroScrubHour < 22.0) phaseName = copy.hero.phases.windDown;
+    else phaseName = copy.hero.phases.melatonin;
+
+    const pLbl = document.getElementById('hero-phase-label');
+    const eVal = document.getElementById('hero-energy-val');
+    const cVal = document.getElementById('hero-caff-val');
+    if (pLbl) pLbl.textContent = `${phaseName} · ${fmtHour(heroScrubHour)}`;
+    if (eVal) eVal.textContent = `${Math.round(eNow * 100)}%`;
+    if (cVal) cVal.textContent = `${Math.round(cNow)} mg`;
+  }
+
+  const scrubArea = document.getElementById('hero-scrub-area');
+  let draggingHero = false;
+  function updateHeroFromClientX(clientX) {
+    if (!scrubArea) return;
+    const r = scrubArea.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)));
+    heroScrubHour = 6 + frac * 20;
+    renderHero();
+  }
+  scrubArea?.addEventListener('pointerdown', (e) => { draggingHero = true; updateHeroFromClientX(e.clientX); });
+  window.addEventListener('pointermove', (e) => { if (draggingHero) updateHeroFromClientX(e.clientX); });
+  window.addEventListener('pointerup', () => { draggingHero = false; });
+  renderHero();
+
+  // 2. INTERACTIVE CAFFEINE HALF-LIFE LAB
+  let caffEntries = copy.caffeine.defaultLog.map((d) => ({ ...d }));
+  let halfLife = 5.4;
+  let bedtimeHour = 23.0;
+  const thresholdMg = 50;
+
+  function renderCaffeineLab() {
+    const startH = 8;
+    const endH = 26;
+    const samples = [];
+    let maxMg = 160;
+    for (let i = 0; i <= 108; i++) {
+      const h = startH + ((endH - startH) * i) / 108;
+      const mg = totalCaffAt(h, caffEntries, halfLife);
+      if (mg * 1.18 > maxMg) maxMg = mg * 1.18;
+      samples.push({ h, mg });
+    }
+
+    const xFor = (h) => ((h - startH) / (endH - startH)) * 640;
+    const yFor = (mg) => 24 + 186 * (1 - Math.min(1, mg / maxMg));
+
+    const d = samples.map((s, i) => `${i === 0 ? 'M' : 'L'}${xFor(s.h).toFixed(1)},${yFor(s.mg).toFixed(1)}`).join(' ');
+    document.getElementById('caff-curve-path')?.setAttribute('d', d);
+
+    const ty = yFor(thresholdMg);
+    const tLine = document.getElementById('caff-thresh-line');
+    const tLbl = document.getElementById('caff-thresh-label');
+    tLine?.setAttribute('y1', ty.toFixed(1));
+    tLine?.setAttribute('y2', ty.toFixed(1));
+    tLbl?.setAttribute('x', '636');
+    tLbl?.setAttribute('y', (ty - 8).toFixed(1));
+
+    // Find final clearance time after latest cup peak
+    const latestPeak = caffEntries.reduce((mx, e) => Math.max(mx, e.hour + e.minute / 60 + 0.75), startH);
+    let clearH = null;
+    for (let h = latestPeak; h <= endH; h += 1 / 12) {
+      if (totalCaffAt(h, caffEntries, halfLife) <= thresholdMg) {
+        clearH = h;
+        break;
+      }
+    }
+
+    const cDot = document.getElementById('caff-clear-dot');
+    const cLbl = document.getElementById('caff-clear-label');
+    if (clearH !== null && totalCaffAt(latestPeak, caffEntries, halfLife) > thresholdMg) {
+      const cx = xFor(clearH);
+      cDot?.setAttribute('cx', cx.toFixed(1));
+      cDot?.setAttribute('cy', ty.toFixed(1));
+      cDot?.setAttribute('opacity', '1');
+      cLbl?.setAttribute('x', Math.min(590, Math.max(10, cx - 18)).toFixed(1));
+      cLbl?.setAttribute('y', (ty - 12).toFixed(1));
+      if (cLbl) cLbl.textContent = fmtHour(clearH);
+    } else {
+      cDot?.setAttribute('opacity', '0');
+      if (cLbl) cLbl.textContent = '';
+    }
+
+    const evalHour = caffEntries.length ? Math.max(14.5, latestPeak) : 14.5;
+    const activeVal = totalCaffAt(evalHour, caffEntries, halfLife);
+    const bedMg = totalCaffAt(bedtimeHour, caffEntries, halfLife);
+    const isSafe = bedMg <= thresholdMg;
+
+    const actLblEl = document.getElementById('caff-active-label');
+    const actEl = document.getElementById('caff-active-num');
+    const dotEl = document.getElementById('caff-status-dot');
+    const verEl = document.getElementById('caff-verdict-text');
+    if (actLblEl) {
+      actLblEl.textContent = copy.lang === 'zh-Hans'
+        ? `${fmtHour(evalHour)} 体内剩余`
+        : `Active at ${fmtHour(evalHour)}`;
+    }
+    if (actEl) actEl.textContent = `${Math.round(activeVal)} mg`;
+    if (dotEl) dotEl.style.background = isSafe ? 'var(--safe-dot)' : 'var(--warn-dot)';
+    if (verEl) {
+      const status = isSafe ? copy.caffeine.safe : copy.caffeine.over;
+      verEl.textContent = copy.lang === 'zh-Hans'
+        ? `${fmtHour(bedtimeHour)} ${copy.caffeine.bedtimeAt} ${Math.round(bedMg)} mg · ${status}`
+        : `${Math.round(bedMg)} mg ${copy.caffeine.bedtimeAt} ${fmtHour(bedtimeHour)} · ${status}`;
+    }
+
+    // Drive WebGL oil canvas warmth live!
+    const oil = document.getElementById('caff-oil');
+    if (oil && (oil).__updateOilUniforms) {
+      (oil).__updateOilUniforms({ caff: Math.min(1, bedMg / 90) });
+    }
+
+    // Render ledger
+    const ledger = document.getElementById('caff-ledger');
+    if (ledger) {
+      ledger.innerHTML = caffEntries
+        .sort((a, b) => (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute))
+        .map((e, i) => `
+          <div class="ledger-row">
+            <span><span class="ledger-time">${fmtHour(e.hour + e.minute / 60)}</span>${e.label}</span>
+            <span>${e.mg} mg <button class="ledger-remove" data-remove-idx="${i}" aria-label="Remove">×</button></span>
+          </div>
+        `).join('');
+      ledger.querySelectorAll('[data-remove-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-idx'));
+          caffEntries.splice(idx, 1);
+          renderCaffeineLab();
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('[data-add-drink]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rawLabel = btn.getAttribute('data-add-drink') || 'Coffee';
+      const label = rawLabel.replace(/^\+\s*/, '').replace(/\s*\(.*\)$/, '');
+      const mg = Number(btn.getAttribute('data-add-mg') || '75');
+      const nextHour = caffEntries.length === 0 ? 9 : Math.min(19, Math.max(...caffEntries.map((e) => e.hour)) + 2);
+      caffEntries.push({ label, mg, hour: nextHour, minute: 30 });
+      renderCaffeineLab();
+    });
+  });
+
+  document.getElementById('caff-reset-btn')?.addEventListener('click', () => {
+    caffEntries = copy.caffeine.defaultLog.map((d) => ({ ...d }));
+    renderCaffeineLab();
+  });
+
+  document.getElementById('caff-hl-slider')?.addEventListener('input', (e) => {
+    halfLife = parseFloat(e.target.value);
+    const out = document.getElementById('caff-hl-readout');
+    if (out) out.textContent = `${halfLife.toFixed(1)}h`;
+    renderCaffeineLab();
+  });
+
+  document.getElementById('caff-bed-slider')?.addEventListener('input', (e) => {
+    bedtimeHour = parseFloat(e.target.value);
+    const out = document.getElementById('caff-bed-readout');
+    if (out) out.textContent = fmtHour(bedtimeHour);
+    renderCaffeineLab();
+  });
+
+  renderCaffeineLab();
+
+  // 3. INTERACTIVE 14-DAY SLEEP DEBT CHALK LAB
+  const weekSleep = [7.4, 7.8, 8.1, 7.2, 6.8, 7.5, 6.9];
+  let sleepNeed = 7.833;
+
+  function renderSleepLab() {
+    const needPct = Math.min(95, (sleepNeed / 10) * 100);
+    const needLine = document.getElementById('sleep-need-line');
+    const needTag = document.getElementById('sleep-need-tag');
+    if (needLine) needLine.style.bottom = `${28 + (needPct / 100) * 178}px`;
+    if (needTag) needTag.textContent = fmtDur(sleepNeed);
+
+    let debt = 0;
+    for (let i = 0; i < 7; i++) {
+      const daysAgo = 6 - i;
+      const w = Math.pow(0.85, daysAgo);
+      const delta = sleepNeed - weekSleep[i];
+      debt += delta >= 0 ? w * delta : w * delta * 0.75;
+
+      const bar = document.querySelector(`[data-day-bar="${i}"]`);
+      const lbl = document.querySelector(`[data-day-hrs="${i}"]`);
+      if (bar) bar.style.height = `${Math.max(12, (weekSleep[i] / 10) * 100)}%`;
+      if (lbl) lbl.textContent = `${weekSleep[i].toFixed(1)}h`;
+    }
+    debt = Math.max(0, Math.min(12, debt));
+
+    const earlyMins = debt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((debt * 60 * 0.45) / 5) * 5));
+    const melaStart = 6.75 + 15.5 - (earlyMins / 60) * 0.6;
+    const melaEnd = melaStart + 0.75;
+    const peak = Math.round(borbelyEnergy(10.5, 6.75, debt) * 100);
+
+    const dEl = document.getElementById('sleep-debt-val');
+    const mEl = document.getElementById('sleep-melatonin-val');
+    const tEl = document.getElementById('sleep-recovery-tip');
+    const pEl = document.getElementById('sleep-peak-val');
+    if (dEl) dEl.textContent = fmtDur(debt);
+    if (mEl) mEl.textContent = `${fmtHour(melaStart)} — ${fmtHour(melaEnd)}`;
+    if (tEl) tEl.textContent = earlyMins > 0 ? copy.sleep.recoveryEarly.replace('{m}', String(earlyMins)) : copy.sleep.recoveryRested;
+    if (pEl) pEl.textContent = `${peak}%`;
+
+    const sOil = document.getElementById('sleep-oil');
+    if (sOil && (sOil).__updateOilUniforms) {
+      (sOil).__updateOilUniforms({ debt: Math.min(1, debt / 5) });
+    }
+  }
+
+  document.querySelectorAll('[data-day-index]').forEach((col) => {
+    const idx = Number(col.getAttribute('data-day-index'));
+    let active = false;
+    const updateFromY = (clientY) => {
+      const r = col.getBoundingClientRect();
+      const frac = 1 - Math.min(1, Math.max(0, (clientY - r.top) / Math.max(1, r.height)));
+      weekSleep[idx] = Math.round((3.5 + frac * 6.5) * 4) / 4;
+      renderSleepLab();
+    };
+    col.addEventListener('pointerdown', (e) => { active = true; updateFromY(e.clientY); });
+    window.addEventListener('pointermove', (e) => { if (active) updateFromY(e.clientY); });
+    window.addEventListener('pointerup', () => { active = false; });
+  });
+
+  document.getElementById('sleep-need-slider')?.addEventListener('input', (e) => {
+    sleepNeed = parseFloat(e.target.value);
+    const out = document.getElementById('sleep-need-readout');
+    if (out) out.textContent = fmtDur(sleepNeed);
+    renderSleepLab();
+  });
+  renderSleepLab();
+
+  // 4. LIVING 3-VARIABLE OIL CANVAS PLAYGROUND
+  const pgTime = document.getElementById('pg-time-slider');
+  const pgCaff = document.getElementById('pg-caff-slider');
+  const pgDebt = document.getElementById('pg-debt-slider');
+
+  function updatePlayground() {
+    const h = parseFloat(pgTime?.value || '10.5');
+    const c = parseFloat(pgCaff?.value || '115');
+    const d = parseFloat(pgDebt?.value || '1.25');
+    const night = h >= 20 ? Math.min(1, (h - 19.5) / 1.5) : 0;
+
+    const canvas = document.getElementById('playground-oil');
+    if (canvas && (canvas).__updateOilUniforms) {
+      (canvas).__updateOilUniforms({
+        caff: Math.min(1, c / 190),
+        debt: Math.min(1, d / 5),
+        night
+      });
+    }
+
+    const topBar = document.getElementById('pg-top-bar');
+    if (topBar) topBar.style.color = night > 0.45 ? 'var(--ink-ivory)' : 'var(--ink-dark)';
+
+    const ePct = Math.round(borbelyEnergy(h, 6.75, d) * 100);
+    const tv = document.getElementById('pg-time-val');
+    const cv = document.getElementById('pg-caff-val');
+    const dv = document.getElementById('pg-debt-val');
+    const tb = document.getElementById('pg-time-badge');
+    const bn = document.getElementById('pg-big-num');
+    const mt = document.getElementById('pg-meta');
+
+    if (tv) tv.textContent = fmtHour(h);
+    if (cv) cv.textContent = `${Math.round(c)} mg`;
+    if (dv) dv.textContent = fmtDur(d);
+    if (tb) tb.textContent = fmtHour(h);
+    if (bn) bn.textContent = night > 0.5 ? fmtHour(h) : `${ePct}%`;
+    if (mt) mt.textContent = `${fmtDur(d)} · ${Math.round(c)} mg`;
+  }
+
+  [pgTime, pgCaff, pgDebt].forEach((el) => el?.addEventListener('input', updatePlayground));
+  setTimeout(updatePlayground, 150);
+</script>
