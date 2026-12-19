@@ -173,33 +173,33 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     science: {
       eyebrow: '03 · SCIENCE',
-      title: 'Four models, grounded in published research.',
+      title: 'Computational models.',
       models: [
         {
           id: 'two-process',
-          name: 'Two-Process Rhythm',
-          caption: 'Wakefulness builds sleep pressure; your circadian clock follows a 7-day baseline.',
+          name: 'Two-Process Model of Sleep Regulation',
+          caption: 'Homeostatic sleep pressure (Process S) rises during wakefulness and interacts with the circadian oscillator (Process C).',
           citation: 'Borbély · Hum. Neurobiol. 1982',
           url: 'https://pubmed.ncbi.nlm.nih.gov/7185792/'
         },
         {
           id: 'bateman',
-          name: 'Bateman Caffeine Curve',
-          caption: 'Peaks ~40 minutes after intake and clears at your personal half-life.',
+          name: 'One-Compartment Caffeine Pharmacokinetics',
+          caption: 'Models oral absorption and first-order elimination via the Bateman equation to estimate pre-sleep residual load.',
           citation: 'Drake et al. · JCSM 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/'
         },
         {
           id: 'sleep-debt',
-          name: '14-Day Sleep Debt',
-          caption: 'Recent nights carry more weight—one catch-up night cannot clear two weeks.',
+          name: 'Cumulative Sleep Debt Decay',
+          caption: 'Chronic sleep restriction accumulates dose-dependent neurobehavioral deficits, tracked via 14-day exponential decay.',
           citation: 'Van Dongen et al. · Sleep 2003',
           url: 'https://pubmed.ncbi.nlm.nih.gov/12683469/'
         },
         {
           id: 'baseline',
-          name: '28-Day Personal Baseline',
-          caption: 'Benchmarked against your own 28-day history to spot off days even after 8 hours.',
+          name: 'Individualized Physiological Baseline',
+          caption: 'Tracks deviations in log-transformed HRV (ln HRV) and nocturnal biometrics against a 28-day rolling personal baseline.',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -292,7 +292,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     sleep: {
       eyebrow: '02 · 14 天睡眠债',
-      title: '昨晚少睡的一小时，决定今天几点犯困。',
+      title: '睡眠债决定白天的波峰与低谷。',
       debtLabel: '当前睡眠债',
       needLabel: '每晚睡眠目标',
       melatoninLabel: '今晚最佳入睡窗',
@@ -305,33 +305,33 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     science: {
       eyebrow: '03 · 原理',
-      title: '四项模型，均有论文依据。',
+      title: '计算模型',
       models: [
         {
           id: 'two-process',
-          name: '双过程昼夜节律',
-          caption: '清醒时长累积疲劳，昼夜节律沿近 7 日作息推移。',
+          name: '双过程睡眠调节模型',
+          caption: '睡眠稳态过程（Process S）随清醒时长单调累积，并与昼夜节律过程（Process C）叠加决定日间警觉度。',
           citation: 'Borbély · Hum. Neurobiol. 1982',
           url: 'https://pubmed.ncbi.nlm.nih.gov/7185792/'
         },
         {
           id: 'bateman',
-          name: '咖啡因吸收与半衰期',
-          caption: '饮用后约 40 分钟达峰，按个人半衰期推算睡前残留。',
+          name: '咖啡因一室口服药代动力学',
+          caption: '以 Bateman 方程刻画口服吸收与一级指数消除，评估睡前残留浓度对睡眠潜伏期与深睡的干扰。',
           citation: 'Drake et al. · JCSM 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/24235903/'
         },
         {
           id: 'sleep-debt',
-          name: '14 天睡眠债',
-          caption: '近期缺觉权重更高，单次补觉无法抵消长期累积。',
+          name: '累积性睡眠债衰减模型',
+          caption: '慢性部分睡眠剥夺呈剂量依赖性累积认知损伤，以 14 日指数衰减递推估算当前净缺口。',
           citation: 'Van Dongen et al. · Sleep 2003',
           url: 'https://pubmed.ncbi.nlm.nih.gov/12683469/'
         },
         {
           id: 'baseline',
-          name: '28 天个人基线',
-          caption: '以个人近 28 天数据为参照，睡眠充足时仍能察觉状态偏低。',
+          name: '个体化生理基线偏移',
+          caption: '基于 28 日自然对数心率变异性（ln HRV）及夜间生理指标的稳健中位数基线，识别自主神经恢复偏移。',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
