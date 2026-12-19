@@ -321,41 +321,90 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     </div>
   </section>
 
-  <!-- BAND 5: SCIENCE & PHYSIOLOGICAL MODELS (Peer-Reviewed Foundations & Graceful Degradation) -->
+  <!-- BAND 5: SCIENCE (Minimal Etched Diagrams + Direct PubMed Citations) -->
   <section class="science-band" id="science">
     <div class="container">
-      <div class="science-head">
-        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
-        <h2 class="section-title">{copy.science.title}</h2>
-        <p class="science-sub">{copy.science.subhead}</p>
-      </div>
+      <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
+      <h2 class="section-title" style="margin-bottom: 44px;">{copy.science.title}</h2>
 
       <div class="models-grid">
         {copy.science.models.map((m) => (
           <article class="model-item">
-            <div class="model-meta">
-              <span class="model-index tabular">{m.index}</span>
-              <span class="model-citation">{m.citation}</span>
+            <div class="model-diagram" aria-hidden="true">
+              {m.id === 'two-process' && (
+                <svg viewBox="0 0 280 86" fill="none">
+                  <line x1="0" y1="76" x2="280" y2="76" stroke="rgba(28,34,42,0.14)" stroke-width="1" />
+                  <path d="M8 70 Q95 36 272 18" stroke="#be6b3e" stroke-width="1.35" stroke-dasharray="3.5 3.5" />
+                  <path d="M8 62 C52 14, 102 18, 138 42 C172 60, 206 24, 236 44 C252 56, 262 68, 272 72" stroke="#16273b" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="80" cy="24" r="3" fill="#16273b" />
+                  <circle cx="152" cy="48" r="3" fill="#be6b3e" />
+                  <text x="272" y="13" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="#be6b3e">S</text>
+                  <text x="80" y="15" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="#16273b">C</text>
+                </svg>
+              )}
+              {m.id === 'bateman' && (
+                <svg viewBox="0 0 280 86" fill="none">
+                  <line x1="0" y1="54" x2="280" y2="54" stroke="rgba(28,34,42,0.22)" stroke-width="1" stroke-dasharray="3 3" />
+                  <path d="M12 76 C22 36, 36 14, 52 16 C94 22, 166 48, 270 68" stroke="#be6b3e" stroke-width="1.55" stroke-linecap="round" />
+                  <circle cx="48" cy="16" r="3" fill="#be6b3e" />
+                  <circle cx="192" cy="54" r="3.2" fill="#eee6d8" stroke="#16273b" stroke-width="1.5" />
+                  <text x="48" y="9" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="#be6b3e">~40m</text>
+                  <text x="274" y="49" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="#4c5560">50 mg</text>
+                </svg>
+              )}
+              {m.id === 'sleep-debt' && (
+                <svg viewBox="0 0 280 86" fill="none">
+                  <line x1="0" y1="76" x2="280" y2="76" stroke="rgba(28,34,42,0.14)" stroke-width="1" />
+                  {[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map((i) => {
+                    const weight = Math.pow(0.85, 13 - i);
+                    const h = Math.round(12 + weight * 54);
+                    const x = 14 + i * 19;
+                    return (
+                      <line
+                        x1={x}
+                        y1={76}
+                        x2={x}
+                        y2={76 - h}
+                        stroke={i >= 11 ? '#be6b3e' : '#16273b'}
+                        stroke-opacity={0.22 + weight * 0.78}
+                        stroke-width="4"
+                        stroke-linecap="round"
+                      />
+                    );
+                  })}
+                  <text x="14" y="13" font-size="9.5" font-family="ui-monospace, monospace" fill="#4c5560">-14d</text>
+                  <text x="266" y="13" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="#be6b3e">0.85ᵈ</text>
+                </svg>
+              )}
+              {m.id === 'baseline' && (
+                <svg viewBox="0 0 280 86" fill="none">
+                  <rect x="8" y="24" width="264" height="28" rx="4" fill="rgba(22,39,59,0.08)" />
+                  <line x1="8" y1="38" x2="272" y2="38" stroke="rgba(22,39,59,0.38)" stroke-width="1" stroke-dasharray="3 3" />
+                  <path d="M12 40 L48 34 L86 42 L124 35 L162 41 L200 36 L236 44 L264 68" stroke="#16273b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="264" cy="68" r="3.8" fill="#be6b3e" />
+                  <text x="12" y="18" font-size="9.5" font-family="ui-monospace, monospace" fill="#4c5560">Med ± MAD (28d)</text>
+                  <text x="264" y="81" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="#be6b3e">−2σ</text>
+                </svg>
+              )}
             </div>
+
             <h3 class="model-name">{m.name}</h3>
-            <div class="model-formula tabular">{m.formula}</div>
-            <p class="model-body">{m.body}</p>
+            <p class="model-caption">{m.caption}</p>
+            <a class="model-link" href={m.url} target="_blank" rel="noopener noreferrer">
+              <span>{m.citation}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </article>
         ))}
       </div>
 
-      <div class="degradation-block">
-        <div class="degradation-label">{copy.science.degradationTitle}</div>
-        <div class="degradation-grid">
-          {copy.science.tiers.map((tier) => (
-            <div class="tier-cell">
-              <div class="tier-device">{tier.device}</div>
-              <div class="tier-signals">{tier.signals}</div>
-              <p class="tier-note">{tier.note}</p>
-            </div>
-          ))}
-        </div>
-        <p class="science-disclaimer">{copy.science.disclaimer}</p>
+      <div class="degradation-grid">
+        {copy.science.tiers.map((tier) => (
+          <div class="tier-cell">
+            <div class="tier-device">{tier.device}</div>
+            <div class="tier-signals">{tier.signals}</div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
