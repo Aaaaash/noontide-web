@@ -199,7 +199,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         {
           id: 'baseline',
           name: 'Individualized Physiological Baseline',
-          caption: 'Tracks deviations in log-transformed HRV (ln HRV) and nocturnal biometrics against a 28-day rolling personal baseline.',
+          caption: 'Builds a 28-day Median/MAD personal baseline directly from existing Apple Health history (ln HRV, resting HR, respiratory rate) and renormalizes gracefully by device.',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -331,7 +331,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         {
           id: 'baseline',
           name: '个体生理基线',
-          caption: '以过去 28 天的对数转换心率变异性（ln HRV）及夜间生理指标的中位数为基线，计算当日偏差。',
+          caption: '直接回溯 Apple 健康既有近 28 天历史构建中位数基线（ln HRV、静息心率、呼吸频率），按设备可用信号自动重归一化。',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }

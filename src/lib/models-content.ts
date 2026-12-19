@@ -168,7 +168,7 @@ export const modelsCopyByLocale: Record<Locale, ModelsPageCopy> = {
     twoProcess: {
       num: '01',
       title: 'Two-Process Model of Sleep Regulation',
-      summary: 'Daily alertness is modeled as the interaction between homeostatic sleep pressure (Process S), which rises monotonically during wakefulness, and an endogenous circadian oscillator (Process C) with multi-day phase inertia. Caffeine masking and daytime nap recovery are layered transparently without erasing underlying sleep debt.',
+      summary: 'Daily alertness is modeled as the interaction between homeostatic sleep pressure (Process S), which rises monotonically during wakefulness, and an endogenous circadian oscillator (Process C) with multi-day phase inertia. Unlike a monotonically draining battery meter, alertness rises after morning sleep inertia clears, dips mid-afternoon, and holds a brief evening wake-maintenance lift—while sleep debt and physiological recovery set the day’s ceiling and drain slope. Caffeine masking and daytime nap recovery are layered transparently without erasing underlying sleep debt.',
       controls: {
         debtLabel: 'Rolling sleep debt',
         shiftLabel: 'Early wake shift vs 7-day habit',
@@ -428,7 +428,7 @@ export const modelsCopyByLocale: Record<Locale, ModelsPageCopy> = {
         { signal: 'Sleeping Wrist Temp', weight: '0.25*', minSd: '0.30 °C', direction: 'Negative-only (> +0.25 °C)', devices: 'Apple Watch S8+ / Ultra' },
         { signal: '14-Day Active Energy', weight: 'Drain', minSd: '1.15× ratio', direction: 'Higher = faster drain', devices: 'Apple Watch, Garmin, iPhone' }
       ],
-      degradationNote: 'Graceful degradation: when a device does not sync HRV to Apple Health (such as Garmin), remaining signals automatically renormalize to 100% weight. With zero wearable metrics, the modifier stays strictly 0.0.',
+      degradationNote: 'Day-one baseline & graceful degradation: upon Apple Health authorization, Noontide immediately reads up to 29 days of existing historical samples already stored on your iPhone (activating once ≥ 3 days exist—no 28-day cold start). When a device does not sync HRV to Apple Health (such as Garmin), remaining signals (resting HR, respiratory rate, active energy) automatically renormalize to 100% weight. With zero wearable metrics, the modifier stays strictly 0.0.',
       refs: [
         {
           authors: 'Plews, D. J., Laursen, P. B., Stanley, J., Kilding, A. E., & Buchheit, M.',
@@ -492,7 +492,7 @@ export const modelsCopyByLocale: Record<Locale, ModelsPageCopy> = {
     twoProcess: {
       num: '01',
       title: '双过程睡眠调节模型',
-      summary: '日间警觉度由两个独立过程叠加决定：随清醒时长单调上升的睡眠稳态压力（Process S），以及带有多日作息惯性的内源性昼夜节律振荡器（Process C）。咖啡因的腺苷受体遮蔽效应与午睡恢复被单独叠加，不会虚假抹平底层睡眠债。',
+      summary: '日间警觉度由两个独立过程叠加决定：随清醒时长单调上升的睡眠稳态压力（Process S），以及带有多日作息惯性的内源性昼夜节律振荡器（Process C）。不同于从起床单调递减的电量条，警觉度会在清晨睡眠惯性消退后逐步爬升、午后回落并在傍晚短暂托起；睡眠债与生理恢复度则共同决定当天的整体水位上限与后半天衰减斜率。咖啡因的腺苷受体遮蔽效应与午睡恢复被单独叠加，不会虚假抹平底层睡眠债。',
       controls: {
         debtLabel: '当前滚动睡眠债',
         shiftLabel: '今日较近 7 日习惯早起偏移',
@@ -752,7 +752,7 @@ export const modelsCopyByLocale: Record<Locale, ModelsPageCopy> = {
         { signal: '睡眠手腕温度', weight: '0.25*', minSd: '0.30 °C', direction: '仅负向（> +0.25 °C）', devices: 'Apple Watch S8+ / Ultra' },
         { signal: '近 14 日活动消耗', weight: '消耗项', minSd: '1.15× 均值', direction: '越高下行越快', devices: 'Apple Watch、佳明、iPhone' }
       ],
-      degradationNote: '优雅降级机制：对于不向 Apple 健康同步 HRV 的设备（如佳明），系统会自动基于静息心率、呼吸频率与活动消耗重归一化权重；若无任何穿戴设备，生理修正项保持严格为 0.0，平滑回退至双过程与睡眠债基础模型。',
+      degradationNote: '免冷启动与优雅降级：授权 Apple 健康后，昼汐会一次性回溯读取本机已存储的近 29 天历史原始样本（满足 ≥ 3 天即刻生效，无需等待 28 天重新积累）。对于不向 Apple 健康同步 HRV 的设备（如佳明），系统会自动基于静息心率、呼吸频率与活动消耗重归一化权重；若无任何穿戴设备，生理修正项保持严格为 0.0，平滑回退至双过程与睡眠债基础模型。',
       refs: [
         {
           authors: 'Plews, D. J., Laursen, P. B., Stanley, J., Kilding, A. E., & Buchheit, M.',
