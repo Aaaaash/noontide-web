@@ -19,6 +19,7 @@ export interface SiteCopy {
     subhead: string;
     primaryCta: string;
     secondaryCta: string;
+    testFlightCta: string;
     scrubHint: string;
     phases: {
       rise: string;
@@ -114,9 +115,10 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: 'iOS · APPLE HEALTH',
       headlineLine1: 'See your energy tide.',
       headlineLine2: 'Sleep clear tonight.',
-      subhead: '14-day sleep debt, 24h circadian rhythm, live caffeine half-life, and adaptive biometric recovery.',
+      subhead: '14-day sleep debt, 24h circadian rhythm, and live caffeine half-life. Works with Apple Watch, Garmin, Oura, or iPhone alone.',
       primaryCta: 'Try Live',
       secondaryCta: 'iOS Preview',
+      testFlightCta: 'Join TestFlight',
       scrubHint: 'Drag curve to inspect any hour',
       phases: {
         rise: 'Morning Rise',
@@ -197,7 +199,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         {
           id: 'baseline',
           name: '28-Day Robust Baseline',
-          caption: 'ln(HRV), RHR & respiration catch illness even after 8h sleep.',
+          caption: 'ln(HRV), RHR & respiration catch hidden strain even after 8h sleep.',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -245,9 +247,10 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: 'iOS · APPLE 健康',
       headlineLine1: '看清全天精力，',
       headlineLine2: '睡好每一晚。',
-      subhead: '14 天睡眠债、24 小时昼夜节律、真实咖啡因半衰期与自适应生理恢复模型。',
+      subhead: '14 天睡眠债、24 小时昼夜节律与真实咖啡因半衰期。支持 Apple Watch、佳明、Oura，无手表也可使用。',
       primaryCta: '在线试算',
       secondaryCta: 'iOS 预览',
+      testFlightCta: '申请 TestFlight 内测',
       scrubHint: '左右拖动曲线查看任意时刻',
       phases: {
         rise: '刚清醒',
@@ -328,7 +331,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         {
           id: 'baseline',
           name: '28 天个人生理基线',
-          caption: '对比个人中位数基线，睡满 8h 也能识别生病与高负荷。',
+          caption: '对比个人中位数基线，睡满 8h 也能识别隐性疲劳与恢复承压。',
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
@@ -336,7 +339,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     pricing: {
       eyebrow: '04 · 隐私与定价',
-      title: '零账号，只有同类 1/3 价格。',
+      title: '零账号，透明定价。',
       privacyItems: [
         { title: '无账号。', body: '打开即用。' },
         { title: '无云端。', body: '健康数据仅留本机。' },
@@ -344,7 +347,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ],
       annualTitle: '按年订阅',
       annualPrice: '¥88 / 年',
-      annualNote: '含 7 天免费试用',
+      annualNote: '含 7 天免费试用 · 不到海外同类（¥480+/年）的 1/3',
       lifetimeTitle: '终身买断',
       lifetimePrice: '¥198',
       lifetimeNote: '一次付费，永久使用'
