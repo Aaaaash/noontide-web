@@ -104,12 +104,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <LivingOilCanvas id="caff-oil" mode={1} caffeine={0.58} debt={0.2} />
 
     <div class="container">
-      <div class="section-head-clean">
+      <div class="section-head-clean" data-reveal>
         <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.caffeine.eyebrow}</p>
         <h2 class="section-title">{copy.caffeine.title}</h2>
       </div>
 
-      <div class="lab-stage">
+      <div class="lab-stage" data-reveal data-reveal-delay="1">
         <div>
           <div class="lab-readout-row">
             <div>
@@ -189,12 +189,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <LivingOilCanvas id="sleep-oil" mode={2} caffeine={0.2} debt={0.32} />
 
     <div class="container">
-      <div class="section-head-clean">
+      <div class="section-head-clean" data-reveal>
         <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.sleep.eyebrow}</p>
         <h2 class="section-title" style="color: var(--ink-dark);">{copy.sleep.title}</h2>
       </div>
 
-      <div class="sleep-stage">
+      <div class="sleep-stage" data-reveal data-reveal-delay="1">
         <div class="chalk-chart-wrap">
           <div class="chalk-bars" id="chalk-bars">
             <div class="need-dashed-line" id="sleep-need-line">
@@ -248,10 +248,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   <!-- BAND 4: SCIENCE (Minimal Etched Diagrams + Direct PubMed Citations) -->
   <section class="science-band" id="science">
     <div class="container">
-      <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
-      <h2 class="section-title" style="margin-bottom: 44px;">{copy.science.title}</h2>
+      <div data-reveal>
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
+        <h2 class="section-title" style="margin-bottom: 44px;">{copy.science.title}</h2>
+      </div>
 
-      <div class="models-grid">
+      <div class="models-grid" data-reveal data-reveal-delay="1">
         {copy.science.models.map((m) => (
           <article class="model-item">
             <div class="model-diagram" aria-hidden="true">
@@ -327,10 +329,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   <!-- BAND 6: PRIVACY & FAIR PRICING -->
   <section class="pricing-band" id="pricing">
     <div class="container">
-      <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.pricing.eyebrow}</p>
-      <h2 class="section-title" style="margin-bottom: 40px;">{copy.pricing.title}</h2>
+      <div data-reveal>
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.pricing.eyebrow}</p>
+        <h2 class="section-title" style="margin-bottom: 40px;">{copy.pricing.title}</h2>
+      </div>
 
-      <div class="privacy-grid">
+      <div class="privacy-grid" data-reveal data-reveal-delay="1">
         {copy.pricing.privacyItems.map((item) => (
           <div class="privacy-item">
             <h3>{item.title}</h3>
@@ -362,10 +366,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   <!-- BAND 6: QUIET BOTTOM APP GALLERY -->
   <section class="gallery-band" id="gallery">
     <div class="container">
-      <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.gallery.eyebrow}</p>
-      <h2 class="section-title" style="color: var(--ink-ivory);">{copy.gallery.title}</h2>
+      <div data-reveal>
+        <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.gallery.eyebrow}</p>
+        <h2 class="section-title" style="color: var(--ink-ivory);">{copy.gallery.title}</h2>
+      </div>
 
-      <div class="gallery-strip">
+      <div class="gallery-strip" data-reveal data-reveal-delay="1">
         <figure class="gallery-card">
           <img src={`${base}images/${prefix}-today.png`} alt={copy.gallery.captions[0]} loading="lazy" />
           <figcaption>{copy.gallery.captions[0]}</figcaption>
@@ -939,4 +945,20 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     try { return Number(localStorage.getItem('noontide.palette') || '0'); } catch { return 0; }
   })();
   setTimeout(() => applyPalette(savedPal, true), 60);
+
+  // 5. SUBTLE GALLERY SCROLL REVEAL
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => revObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
 </script>
