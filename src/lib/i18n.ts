@@ -6,8 +6,7 @@ export interface SiteCopy {
   description: string;
   nav: {
     brand: string;
-    caffeineLab: string;
-    sleepLab: string;
+    rhythm: string;
     science: string;
     pricing: string;
     langSwitch: string;
@@ -105,8 +104,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     description: 'Sleep debt, 24-hour circadian energy, and real-time caffeine half-life for iOS.',
     nav: {
       brand: 'NOONTIDE',
-      caffeineLab: 'Caffeine',
-      sleepLab: 'Sleep',
+      rhythm: 'Rhythm',
       science: 'Science',
       pricing: 'Pricing',
       langSwitch: '简体中文'
@@ -237,8 +235,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     description: '14 天睡眠债、24 小时精力曲线与实时咖啡因半衰期。',
     nav: {
       brand: 'NOONTIDE',
-      caffeineLab: '咖啡因',
-      sleepLab: '睡眠债',
+      rhythm: '节律',
       science: '原理',
       pricing: '定价',
       langSwitch: 'English'
