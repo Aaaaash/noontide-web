@@ -1,9 +1,9 @@
-const R=`
+const F=`
     attribute vec2 a_pos;
     void main() {
       gl_Position = vec4(a_pos, 0.0, 1.0);
     }
-  `,F=`
+  `,E=`
     precision highp float;
     uniform vec2 u_res;
     uniform float u_time;
@@ -111,36 +111,24 @@ const R=`
           rgb = mix(rgb, nightRgb, clamp(u_nightBlend, 0.0, 1.0));
         }
       } else if (m == 1) {
-        // Caffeine Lab: Seamless dry-brush dissolve from Hero's botBlue -> Bone upper -> Burnt Sienna/Indigo -> botBlue
-        vec3 bone = topLight * 1.008;
+        // Caffeine Lab: Continuous deep Prussian canvas seamlessly extending from Hero's botBlue
+        // with a warm horizontal burnt-sienna-to-indigo painterly glow through the center.
         float caff = clamp(u_caff, 0.0, 1.0);
-        float splitX = 0.14 + caff * 0.66;
-        float hSplit = scumble(splitX, uv.x, 0.22, brush * 0.22);
-        vec3 sienna = mix(midWarm, midDeep, clamp(0.42 + fine * 0.65, 0.0, 1.0));
-        vec3 indigo = mix(botMid, botBlue, clamp(0.35 + fine * 0.45, 0.0, 1.0));
-        vec3 band = mix(sienna, indigo, hSplit);
-        vec3 base = mix(botBlue * 1.04, botBlue * 0.88, smoothstep(0.72, 1.0, uv.y));
-        rgb = mix(bone, band, scumble(0.32, uv.y, 0.075, brush * 0.08));
-        rgb = mix(rgb, base, scumble(0.80, uv.y, 0.11, brush * 0.10));
-        // Top painterly wet-edge dissolve from previous section's Prussian blue
-        float topSeam = scumble(0.065, uv.y, 0.062, brush * 0.055);
-        rgb = mix(botBlue, rgb, topSeam);
+        float splitX = 0.16 + caff * 0.62;
+        float hSplit = scumble(splitX, uv.x, 0.28, brush * 0.22);
+        vec3 sienna = mix(midWarm * 0.92, midDeep * 0.85, clamp(0.45 + fine * 0.6, 0.0, 1.0));
+        vec3 indigo = mix(botMid * 0.92, botBlue, clamp(0.4 + fine * 0.45, 0.0, 1.0));
+        vec3 centerGlow = mix(sienna, indigo, hSplit);
+        float verticalEnvelope = smoothstep(0.06, 0.36, uv.y + brush * 0.07) * (1.0 - smoothstep(0.68, 0.96, uv.y + brush * 0.07));
+        rgb = mix(botBlue, centerGlow, verticalEnvelope * (0.48 + caff * 0.36));
       } else if (m == 2) {
-        // Sleep Debt: Seamless dissolve from Caffeine's botBlue -> Cool mist -> Slate -> Deep base -> Dissolve into Science parchment
-        vec3 mist = vec3(0.925, 0.922, 0.902) * w.x + vec3(0.925, 0.930, 0.912) * w.y + vec3(0.922, 0.908, 0.902) * w.z;
-        vec3 peri = vec3(0.365, 0.470, 0.580) * w.x + vec3(0.320, 0.465, 0.460) * w.y + vec3(0.340, 0.355, 0.485) * w.z;
-        vec3 deep = botBlue * 0.92;
-        float dl = clamp(u_debt, 0.0, 1.0) * 0.16;
-        vec3 midT = mix(peri * 1.08, peri * 0.78, clamp(0.45 + dl * 1.4 + fine * 0.65, 0.0, 1.0));
-        rgb = mix(mist, midT, scumble(0.32 - dl * 0.30, uv.y, 0.08, brush * 0.09));
-        rgb = mix(rgb, deep, scumble(0.72 - dl * 0.90, uv.y, 0.12, brush * 0.10));
-        // Top wet-edge dissolve from Caffeine's Prussian base
-        float topSeam = scumble(0.065, uv.y, 0.062, brush * 0.055);
-        rgb = mix(botBlue * 0.88, rgb, topSeam);
-        // Bottom wet-edge dissolve into Science band's archival parchment (#eee6d8)
-        vec3 parchmentTarget = vec3(0.933, 0.902, 0.847);
-        float botSeam = scumble(0.935, uv.y, 0.062, brush * 0.055);
-        rgb = mix(rgb, parchmentTarget, botSeam);
+        // Sleep Debt: Continuous deep Prussian canvas seamlessly extending from Caffeine's botBlue
+        // with a calm atmospheric slate-blue Rothko field in the middle.
+        vec3 peri = vec3(0.280, 0.385, 0.495) * w.x + vec3(0.240, 0.375, 0.375) * w.y + vec3(0.265, 0.285, 0.405) * w.z;
+        float dl = clamp(u_debt, 0.0, 1.0) * 0.12;
+        vec3 midT = mix(peri * 1.05, botMid, clamp(0.42 + dl + fine * 0.55, 0.0, 1.0));
+        float verticalEnvelope = smoothstep(0.06, 0.36, uv.y + brush * 0.08) * (1.0 - smoothstep(0.68, 0.96, uv.y + brush * 0.08));
+        rgb = mix(botBlue, midT, verticalEnvelope * 0.82);
       } else {
         // Rothko Chapel Nocturne
         vec3 obs = vec3(0.047, 0.063, 0.090) * w.x + vec3(0.048, 0.072, 0.075) * w.y + vec3(0.056, 0.048, 0.078) * w.z;
@@ -156,4 +144,4 @@ const R=`
       rgb = clamp(rgb + tex * linenMult, 0.0, 1.0);
       gl_FragColor = vec4(rgb, 1.0);
     }
-  `;function L(i){const e=i.getContext("webgl",{alpha:!1,antialias:!1,preserveDrawingBuffer:!0});if(!e)return;function m(o,n){const r=e.createShader(o);return e.shaderSource(r,n),e.compileShader(r),r}const c=e.createProgram();e.attachShader(c,m(e.VERTEX_SHADER,R)),e.attachShader(c,m(e.FRAGMENT_SHADER,F)),e.linkProgram(c),e.useProgram(c);const g=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,g),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),e.STATIC_DRAW);const d=e.getAttribLocation(c,"a_pos");e.enableVertexAttribArray(d),e.vertexAttribPointer(d,2,e.FLOAT,!1,0,0);const w=e.getUniformLocation(c,"u_res"),x=e.getUniformLocation(c,"u_time"),_=e.getUniformLocation(c,"u_mode"),y=e.getUniformLocation(c,"u_caff"),B=e.getUniformLocation(c,"u_debt"),S=e.getUniformLocation(c,"u_nightBlend"),A=e.getUniformLocation(c,"u_palW"),p={mode:parseFloat(i.dataset.mode||"0"),caff:parseFloat(i.dataset.caffeine||"0.55"),debt:parseFloat(i.dataset.debt||"0.25"),night:parseFloat(i.dataset.night||"0"),w0:1,w1:0,w2:0},t={...p},a={...p},M=()=>{const o=Math.min(window.devicePixelRatio||1,1.5),n=i.getBoundingClientRect(),r=Math.max(2,Math.floor(n.width*o)),v=Math.max(2,Math.floor(n.height*o));(i.width!==r||i.height!==v)&&(i.width=r,i.height=v),e.viewport(0,0,r,v)},b=o=>{M(),e.useProgram(c),e.uniform2f(w,i.width,i.height),e.uniform1f(x,o*.001),e.uniform1f(_,t.mode),e.uniform1f(y,t.caff),e.uniform1f(B,t.debt),e.uniform1f(S,t.night),e.uniform3f(A,t.w0,t.w1,t.w2),e.drawArrays(e.TRIANGLE_STRIP,0,4)};let l=0,f=performance.now(),u=!0;const s=o=>{const n=Math.min(.05,Math.max(.001,(o-f)*.001));f=o;const r=1-Math.exp(-n*5.2);t.caff+=(a.caff-t.caff)*r,t.debt+=(a.debt-t.debt)*r,t.night+=(a.night-t.night)*r,t.w0+=(a.w0-t.w0)*r,t.w1+=(a.w1-t.w1)*r,t.w2+=(a.w2-t.w2)*r,t.mode=a.mode,b(o),u?l=requestAnimationFrame(s):l=0};i.__updateOilUniforms=o=>{Object.assign(a,o),l||(f=performance.now(),l=requestAnimationFrame(s))},i.__setPalette=(o,n=!1)=>{a.w0=o===0?1:0,a.w1=o===1?1:0,a.w2=o===2?1:0,n?(t.w0=a.w0,t.w1=a.w1,t.w2=a.w2,b(performance.now())):l||(f=performance.now(),l=requestAnimationFrame(s))},new IntersectionObserver(o=>{u=o[0].isIntersecting,u&&!l?(f=performance.now(),l=requestAnimationFrame(s)):!u&&l&&(cancelAnimationFrame(l),l=0)}).observe(i),b(0)}const h=Array.from(document.querySelectorAll("canvas[data-oil-canvas]"));h.forEach(L);window.__setNoontidePalette=(i,e=!1)=>{h.forEach(m=>m.__setPalette?.(i,e))};
+  `;function L(i){const e=i.getContext("webgl",{alpha:!1,antialias:!1,preserveDrawingBuffer:!0});if(!e)return;function u(o,l){const r=e.createShader(o);return e.shaderSource(r,l),e.compileShader(r),r}const n=e.createProgram();e.attachShader(n,u(e.VERTEX_SHADER,F)),e.attachShader(n,u(e.FRAGMENT_SHADER,E)),e.linkProgram(n),e.useProgram(n);const g=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,g),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),e.STATIC_DRAW);const h=e.getAttribLocation(n,"a_pos");e.enableVertexAttribArray(h),e.vertexAttribPointer(h,2,e.FLOAT,!1,0,0);const w=e.getUniformLocation(n,"u_res"),x=e.getUniformLocation(n,"u_time"),_=e.getUniformLocation(n,"u_mode"),y=e.getUniformLocation(n,"u_caff"),B=e.getUniformLocation(n,"u_debt"),A=e.getUniformLocation(n,"u_nightBlend"),M=e.getUniformLocation(n,"u_palW"),p={mode:parseFloat(i.dataset.mode||"0"),caff:parseFloat(i.dataset.caffeine||"0.55"),debt:parseFloat(i.dataset.debt||"0.25"),night:parseFloat(i.dataset.night||"0"),w0:1,w1:0,w2:0},t={...p},a={...p},R=()=>{const o=Math.min(window.devicePixelRatio||1,1.5),l=i.getBoundingClientRect(),r=Math.max(2,Math.floor(l.width*o)),b=Math.max(2,Math.floor(l.height*o));(i.width!==r||i.height!==b)&&(i.width=r,i.height=b),e.viewport(0,0,r,b)},v=o=>{R(),e.useProgram(n),e.uniform2f(w,i.width,i.height),e.uniform1f(x,o*.001),e.uniform1f(_,t.mode),e.uniform1f(y,t.caff),e.uniform1f(B,t.debt),e.uniform1f(A,t.night),e.uniform3f(M,t.w0,t.w1,t.w2),e.drawArrays(e.TRIANGLE_STRIP,0,4)};let f=0,c=performance.now(),m=!0;const s=o=>{const l=Math.min(.05,Math.max(.001,(o-c)*.001));c=o;const r=1-Math.exp(-l*5.2);t.caff+=(a.caff-t.caff)*r,t.debt+=(a.debt-t.debt)*r,t.night+=(a.night-t.night)*r,t.w0+=(a.w0-t.w0)*r,t.w1+=(a.w1-t.w1)*r,t.w2+=(a.w2-t.w2)*r,t.mode=a.mode,v(o),m?f=requestAnimationFrame(s):f=0};i.__updateOilUniforms=o=>{Object.assign(a,o),f||(c=performance.now(),f=requestAnimationFrame(s))},i.__setPalette=(o,l=!1)=>{a.w0=o===0?1:0,a.w1=o===1?1:0,a.w2=o===2?1:0,l?(t.w0=a.w0,t.w1=a.w1,t.w2=a.w2,v(performance.now())):f||(c=performance.now(),f=requestAnimationFrame(s))},new IntersectionObserver(o=>{m=o[0].isIntersecting,m&&!f?(c=performance.now(),f=requestAnimationFrame(s)):!m&&f&&(cancelAnimationFrame(f),f=0)}).observe(i),v(0)}const d=Array.from(document.querySelectorAll("canvas[data-oil-canvas]"));d.forEach(L);window.__setNoontidePalette=(i,e=!1)=>{d.forEach(u=>u.__setPalette?.(i,e))};
