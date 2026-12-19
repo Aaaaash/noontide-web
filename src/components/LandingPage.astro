@@ -24,13 +24,12 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     <nav class="nav-links">
       <a href="#caffeine-lab">{copy.nav.caffeineLab}</a>
       <a href="#sleep-lab">{copy.nav.sleepLab}</a>
-      <a href="#living-canvas">{copy.nav.canvas}</a>
       <a href="#science">{copy.nav.science}</a>
       <a href="#pricing">{copy.nav.pricing}</a>
       <div class="palette-dots" role="group" aria-label="Color Palette">
-        <button type="button" class="pal-dot active" data-palette="0" title={copy.pigment.palettes[0]} aria-label={copy.pigment.palettes[0]}></button>
-        <button type="button" class="pal-dot" data-palette="1" title={copy.pigment.palettes[1]} aria-label={copy.pigment.palettes[1]}></button>
-        <button type="button" class="pal-dot" data-palette="2" title={copy.pigment.palettes[2]} aria-label={copy.pigment.palettes[2]}></button>
+        <button type="button" class="pal-dot active" data-palette="0" title={copy.palettes[0]} aria-label={copy.palettes[0]}></button>
+        <button type="button" class="pal-dot" data-palette="1" title={copy.palettes[1]} aria-label={copy.palettes[1]}></button>
+        <button type="button" class="pal-dot" data-palette="2" title={copy.palettes[2]} aria-label={copy.palettes[2]}></button>
       </div>
       <a class="nav-lang" href={langHref}>{copy.nav.langSwitch}</a>
     </nav>
@@ -247,81 +246,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     </div>
   </section>
 
-  <!-- BAND 4: LIVING 3-VARIABLE OIL CANVAS PLAYGROUND (Rothko Chapel Nocturne) -->
-  <section class="band pigment-band" id="living-canvas">
-    <LivingOilCanvas id="chapel-oil" mode={3} caffeine={0.35} debt={0.3} />
-
-    <div class="container">
-      <div class="section-head-clean">
-        <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.pigment.eyebrow}</p>
-        <h2 class="section-title" style="color: var(--ink-ivory);">{copy.pigment.title}</h2>
-      </div>
-
-      <div class="pigment-grid">
-        <div class="pigment-preview-frame">
-          <canvas
-            id="playground-oil"
-            class="pigment-preview-canvas"
-            data-oil-canvas
-            data-mode="0"
-            data-caffeine="0.58"
-            data-debt="0.25"
-            data-night="0"
-          ></canvas>
-          <div class="pigment-overlay-readout tabular" id="playground-overlay">
-            <div id="pg-top-bar" style="display:flex; justify-content:space-between; font-size:12px; letter-spacing:0.14em; font-weight:600; color: var(--ink-dark);">
-              <span>NOONTIDE</span>
-              <span id="pg-time-badge">10:35</span>
-            </div>
-            <div id="pg-bottom-readout" style="color: var(--ink-ivory);">
-              <div id="pg-big-num" style="font-size:52px; font-weight:300; line-height:1;">81%</div>
-              <div id="pg-meta" style="font-size:13px; margin-top:8px; opacity:0.82;">1h 15m · 115 mg</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pigment-controls">
-          <div class="palette-pill-row">
-            {copy.pigment.palettes.map((name, idx) => (
-              <button type="button" class={`pal-pill${idx === 0 ? ' active' : ''}`} data-palette={idx}>
-                <span class={`pal-swatch pal-swatch-${idx}`}></span>
-                <span>{name}</span>
-              </button>
-            ))}
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row tabular">
-              <span>{copy.pigment.timeLabel}</span>
-              <strong id="pg-time-val">10:30</strong>
-            </div>
-            <input class="hairline-range" id="pg-time-slider" type="range" min="6" max="23.5" step="0.5" value="10.5" />
-            <div class="slider-hint">{copy.pigment.timeHint}</div>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row tabular">
-              <span>{copy.pigment.caffeineLabel}</span>
-              <strong id="pg-caff-val">115 mg</strong>
-            </div>
-            <input class="hairline-range" id="pg-caff-slider" type="range" min="0" max="220" step="5" value="115" />
-            <div class="slider-hint">{copy.pigment.caffeineHint}</div>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row tabular">
-              <span>{copy.pigment.debtLabel}</span>
-              <strong id="pg-debt-val">1h 15m</strong>
-            </div>
-            <input class="hairline-range" id="pg-debt-slider" type="range" min="0" max="5" step="0.25" value="1.25" />
-            <div class="slider-hint">{copy.pigment.debtHint}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 5: SCIENCE (Minimal Etched Diagrams + Direct PubMed Citations) -->
+  <!-- BAND 4: SCIENCE (Minimal Etched Diagrams + Direct PubMed Citations) -->
   <section class="science-band" id="science">
     <div class="container">
       <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
@@ -920,17 +845,16 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
     let debt = 0;
     for (let i = 0; i < 7; i++) {
-      const daysAgo = 6 - i;
-      const w = Math.pow(0.85, daysAgo);
+      debt *= 0.85;
       const delta = sleepNeed - weekSleep[i];
-      debt += delta >= 0 ? w * delta : w * delta * 0.75;
+      debt += delta >= 0 ? delta : delta * 0.75;
+      debt = Math.max(0, Math.min(12, debt));
 
       const bar = document.querySelector(`[data-day-bar="${i}"]`);
       const lbl = document.querySelector(`[data-day-hrs="${i}"]`);
       if (bar) bar.style.height = `${Math.max(12, (weekSleep[i] / 10) * 100)}%`;
       if (lbl) lbl.textContent = `${weekSleep[i].toFixed(1)}h`;
     }
-    debt = Math.max(0, Math.min(12, debt));
 
     const earlyMins = debt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((debt * 60 * 0.45) / 5) * 5));
     const melaStart = 6.75 + 15.5 - (earlyMins / 60) * 0.6;
@@ -984,54 +908,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   });
   renderSleepLab();
 
-  // 4. LIVING 3-VARIABLE OIL CANVAS PLAYGROUND
-  const pgTime = document.getElementById('pg-time-slider');
-  const pgCaff = document.getElementById('pg-caff-slider');
-  const pgDebt = document.getElementById('pg-debt-slider');
-
-  function updatePlayground() {
-    const h = parseFloat(pgTime?.value || '10.5');
-    const c = parseFloat(pgCaff?.value || '115');
-    const d = parseFloat(pgDebt?.value || '1.25');
-    const night = h >= 20 ? Math.min(1, (h - 19.5) / 1.5) : 0;
-
-    const canvas = document.getElementById('playground-oil');
-    if (canvas && (canvas).__updateOilUniforms) {
-      (canvas).__updateOilUniforms({
-        caff: Math.min(1, c / 190),
-        debt: Math.min(1, d / 5),
-        night
-      });
-    }
-
-    const topBar = document.getElementById('pg-top-bar');
-    if (topBar) topBar.style.color = night > 0.45 ? 'var(--ink-ivory)' : 'var(--ink-dark)';
-
-    const ePct = Math.round(borbelyEnergy(h, 6.75, d) * 100);
-    const tv = document.getElementById('pg-time-val');
-    const cv = document.getElementById('pg-caff-val');
-    const dv = document.getElementById('pg-debt-val');
-    const tb = document.getElementById('pg-time-badge');
-    const bn = document.getElementById('pg-big-num');
-    const mt = document.getElementById('pg-meta');
-
-    if (tv) tv.textContent = fmtHour(h);
-    if (cv) cv.textContent = `${Math.round(c)} mg`;
-    if (dv) dv.textContent = fmtDur(d);
-    if (tb) tb.textContent = fmtHour(h);
-    if (bn) bn.textContent = night > 0.5 ? fmtHour(h) : `${ePct}%`;
-    if (mt) mt.textContent = `${fmtDur(d)} · ${Math.round(c)} mg`;
-  }
-
-  [pgTime, pgCaff, pgDebt].forEach((el) => el?.addEventListener('input', updatePlayground));
-  if (pgTime) {
-    const dNow = new Date();
-    const snapped = Math.min(23.5, Math.max(6.0, Math.round((dNow.getHours() + dNow.getMinutes() / 60) * 2) / 2));
-    pgTime.value = String(snapped);
-  }
-  setTimeout(updatePlayground, 150);
-
-  // 5. GLOBAL MUSEUM PALETTE SWITCHER (Venetian / Monet Celadon / Rothko Burgundy)
+  // 4. GLOBAL MUSEUM PALETTE SWITCHER (Venetian / Monet Celadon / Rothko Burgundy)
   const paletteAccents = [
     { deep: '#16273b', warm: '#be6b3e' },
     { deep: '#1d3438', warm: '#ad825a' },

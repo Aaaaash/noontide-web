@@ -740,53 +740,6 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   margin-top: 2px;
 }
 
-/* Living Pigment Playground (Dark Rothko Chapel Band) */
-.pigment-band {
-  color: var(--ink-ivory);
-}
-
-.pigment-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 56px;
-  align-items: center;
-}
-
-.pigment-preview-frame {
-  position: relative;
-  height: 440px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(242, 239, 231, 0.18);
-}
-
-.pigment-preview-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.pigment-overlay-readout {
-  position: absolute;
-  inset: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.pigment-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.slider-hint {
-  margin-top: 8px;
-  font-size: 12.5px;
-  color: rgba(242, 239, 231, 0.5);
-}
-
 /* Science Band (Minimal Etched Diagrams + PubMed Citations) */
 .science-band {
   background: var(--parchment);
@@ -1000,7 +953,6 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
   }
   .lab-stage,
   .sleep-stage,
-  .pigment-grid,
   .models-grid,
   .privacy-grid,
   .plans-grid {

@@ -8,11 +8,11 @@ export interface SiteCopy {
     brand: string;
     caffeineLab: string;
     sleepLab: string;
-    canvas: string;
     science: string;
     pricing: string;
     langSwitch: string;
   };
+  palettes: [string, string, string];
   hero: {
     eyebrow: string;
     headlineLine1: string;
@@ -64,17 +64,6 @@ export interface SiteCopy {
     peakEnergyLabel: string;
     dipWindowLabel: string;
   };
-  pigment: {
-    eyebrow: string;
-    title: string;
-    palettes: [string, string, string];
-    timeLabel: string;
-    timeHint: string;
-    caffeineLabel: string;
-    caffeineHint: string;
-    debtLabel: string;
-    debtHint: string;
-  };
   science: {
     eyebrow: string;
     title: string;
@@ -117,12 +106,12 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     nav: {
       brand: 'NOONTIDE',
       caffeineLab: 'Caffeine',
-      sleepLab: 'Sleep Debt',
-      canvas: 'Canvas',
+      sleepLab: 'Sleep',
       science: 'Science',
       pricing: 'Pricing',
       langSwitch: '简体中文'
     },
+    palettes: ['Venetian', 'Celadon', 'Burgundy'],
     hero: {
       eyebrow: 'iOS · APPLE HEALTH',
       headlineLine1: 'See your energy tide.',
@@ -182,19 +171,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       peakEnergyLabel: 'Morning Peak',
       dipWindowLabel: 'Afternoon Dip'
     },
-    pigment: {
-      eyebrow: '03 · LIVING CANVAS',
-      title: 'A canvas that reacts to your body.',
-      palettes: ['Venetian', 'Celadon', 'Burgundy'],
-      timeLabel: 'Time of day',
-      timeHint: 'Warm daylight to dark nocturne after dusk',
-      caffeineLabel: 'Caffeine',
-      caffeineHint: 'Terracotta warmth fades as caffeine clears',
-      debtLabel: 'Sleep debt',
-      debtHint: 'Deep Prussian horizon rises with sleep debt'
-    },
     science: {
-      eyebrow: '04 · SCIENCE',
+      eyebrow: '03 · SCIENCE',
       title: 'Built on published physiology.',
       models: [
         {
@@ -228,7 +206,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ]
     },
     pricing: {
-      eyebrow: '05 · PRIVACY & PRICING',
+      eyebrow: '04 · PRIVACY & PRICING',
       title: 'No accounts. Fair pricing.',
       privacyItems: [
         { title: 'No account.', body: 'Open and go.' },
@@ -261,11 +239,11 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       brand: 'NOONTIDE',
       caffeineLab: '咖啡因',
       sleepLab: '睡眠债',
-      canvas: '动态画布',
-      science: '科学模型',
+      science: '原理',
       pricing: '定价',
       langSwitch: 'English'
     },
+    palettes: ['威尼斯赭', '莫奈灰青', '罗斯科酒红'],
     hero: {
       eyebrow: 'iOS · APPLE 健康',
       headlineLine1: '看清全天精力，',
@@ -325,19 +303,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       peakEnergyLabel: '上午高峰',
       dipWindowLabel: '午后低谷'
     },
-    pigment: {
-      eyebrow: '03 · 动态画布',
-      title: '不用看数字，一眼看懂状态。',
-      palettes: ['威尼斯赭', '莫奈灰青', '罗斯科酒红'],
-      timeLabel: '时间',
-      timeHint: '白天暖油画，入夜切暗夜',
-      caffeineLabel: '咖啡因',
-      caffeineHint: '中段赭红随浓度舒展或退散',
-      debtLabel: '睡眠债',
-      debtHint: '欠债越高，底部深蓝越高'
-    },
     science: {
-      eyebrow: '04 · 科学依据',
+      eyebrow: '03 · 科学依据',
       title: '有据可查的生理模型。',
       models: [
         {
@@ -371,7 +338,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ]
     },
     pricing: {
-      eyebrow: '05 · 隐私与定价',
+      eyebrow: '04 · 隐私与定价',
       title: '零账号，只有同类 1/3 价格。',
       privacyItems: [
         { title: '无账号。', body: '打开即用。' },
