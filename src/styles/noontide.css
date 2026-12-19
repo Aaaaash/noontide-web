@@ -269,16 +269,17 @@ body {
 .band {
   position: relative;
   overflow: hidden;
-  padding: 136px 0 124px;
+  padding: 120px 0;
 }
 
 .caffeine-band {
-  color: var(--ink-dark);
-  padding: 152px 0 124px;
+  color: var(--ink-ivory);
+  padding: 128px 0 116px;
 }
 
 .sleep-band {
-  padding: 152px 0 164px;
+  color: var(--ink-ivory);
+  padding: 116px 0 132px;
 }
 
 /* Subtle Gallery Scroll Reveal */
@@ -771,9 +772,9 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
 
 /* Science Band (Minimal Etched Diagrams + PubMed Citations) */
 .science-band {
-  background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment) 78%, var(--archival) 100%);
+  background: var(--parchment);
   color: var(--ink-dark);
-  padding: 72px 0 104px;
+  padding: 104px 0 96px;
 }
 
 .models-grid {
@@ -851,9 +852,9 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
 
 /* Privacy & Pricing Band */
 .pricing-band {
-  background: var(--archival);
+  background: var(--parchment);
   color: var(--ink-dark);
-  padding: 88px 0 124px;
+  padding: 24px 0 112px;
 }
 
 .privacy-grid {
@@ -926,22 +927,9 @@ input[type="range"].hairline-range::-webkit-slider-thumb {
 
 /* Quiet Bottom App Gallery (as requested: minimal screenshots only at very bottom) */
 .gallery-band {
-  position: relative;
   background: var(--obsidian);
   color: var(--ink-ivory);
-  padding: 148px 0 72px;
-}
-
-.gallery-band::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 112px;
-  background: linear-gradient(180deg, var(--archival) 0%, rgba(22, 39, 59, 0.42) 48%, var(--obsidian) 100%);
-  pointer-events: none;
-  z-index: 1;
+  padding: 96px 0 72px;
 }
 
 .gallery-strip {

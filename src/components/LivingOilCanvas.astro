@@ -134,36 +134,24 @@ const { id, mode, caffeine = 0.55, debt = 0.25, className = 'band-canvas' } = As
           rgb = mix(rgb, nightRgb, clamp(u_nightBlend, 0.0, 1.0));
         }
       } else if (m == 1) {
-        // Caffeine Lab: Seamless dry-brush dissolve from Hero's botBlue -> Bone upper -> Burnt Sienna/Indigo -> botBlue
-        vec3 bone = topLight * 1.008;
+        // Caffeine Lab: Continuous deep Prussian canvas seamlessly extending from Hero's botBlue
+        // with a warm horizontal burnt-sienna-to-indigo painterly glow through the center.
         float caff = clamp(u_caff, 0.0, 1.0);
-        float splitX = 0.14 + caff * 0.66;
-        float hSplit = scumble(splitX, uv.x, 0.22, brush * 0.22);
-        vec3 sienna = mix(midWarm, midDeep, clamp(0.42 + fine * 0.65, 0.0, 1.0));
-        vec3 indigo = mix(botMid, botBlue, clamp(0.35 + fine * 0.45, 0.0, 1.0));
-        vec3 band = mix(sienna, indigo, hSplit);
-        vec3 base = mix(botBlue * 1.04, botBlue * 0.88, smoothstep(0.72, 1.0, uv.y));
-        rgb = mix(bone, band, scumble(0.32, uv.y, 0.075, brush * 0.08));
-        rgb = mix(rgb, base, scumble(0.80, uv.y, 0.11, brush * 0.10));
-        // Top painterly wet-edge dissolve from previous section's Prussian blue
-        float topSeam = scumble(0.065, uv.y, 0.062, brush * 0.055);
-        rgb = mix(botBlue, rgb, topSeam);
+        float splitX = 0.16 + caff * 0.62;
+        float hSplit = scumble(splitX, uv.x, 0.28, brush * 0.22);
+        vec3 sienna = mix(midWarm * 0.92, midDeep * 0.85, clamp(0.45 + fine * 0.6, 0.0, 1.0));
+        vec3 indigo = mix(botMid * 0.92, botBlue, clamp(0.4 + fine * 0.45, 0.0, 1.0));
+        vec3 centerGlow = mix(sienna, indigo, hSplit);
+        float verticalEnvelope = smoothstep(0.06, 0.36, uv.y + brush * 0.07) * (1.0 - smoothstep(0.68, 0.96, uv.y + brush * 0.07));
+        rgb = mix(botBlue, centerGlow, verticalEnvelope * (0.48 + caff * 0.36));
       } else if (m == 2) {
-        // Sleep Debt: Seamless dissolve from Caffeine's botBlue -> Cool mist -> Slate -> Deep base -> Dissolve into Science parchment
-        vec3 mist = vec3(0.925, 0.922, 0.902) * w.x + vec3(0.925, 0.930, 0.912) * w.y + vec3(0.922, 0.908, 0.902) * w.z;
-        vec3 peri = vec3(0.365, 0.470, 0.580) * w.x + vec3(0.320, 0.465, 0.460) * w.y + vec3(0.340, 0.355, 0.485) * w.z;
-        vec3 deep = botBlue * 0.92;
-        float dl = clamp(u_debt, 0.0, 1.0) * 0.16;
-        vec3 midT = mix(peri * 1.08, peri * 0.78, clamp(0.45 + dl * 1.4 + fine * 0.65, 0.0, 1.0));
-        rgb = mix(mist, midT, scumble(0.32 - dl * 0.30, uv.y, 0.08, brush * 0.09));
-        rgb = mix(rgb, deep, scumble(0.72 - dl * 0.90, uv.y, 0.12, brush * 0.10));
-        // Top wet-edge dissolve from Caffeine's Prussian base
-        float topSeam = scumble(0.065, uv.y, 0.062, brush * 0.055);
-        rgb = mix(botBlue * 0.88, rgb, topSeam);
-        // Bottom wet-edge dissolve into Science band's archival parchment (#eee6d8)
-        vec3 parchmentTarget = vec3(0.933, 0.902, 0.847);
-        float botSeam = scumble(0.935, uv.y, 0.062, brush * 0.055);
-        rgb = mix(rgb, parchmentTarget, botSeam);
+        // Sleep Debt: Continuous deep Prussian canvas seamlessly extending from Caffeine's botBlue
+        // with a calm atmospheric slate-blue Rothko field in the middle.
+        vec3 peri = vec3(0.280, 0.385, 0.495) * w.x + vec3(0.240, 0.375, 0.375) * w.y + vec3(0.265, 0.285, 0.405) * w.z;
+        float dl = clamp(u_debt, 0.0, 1.0) * 0.12;
+        vec3 midT = mix(peri * 1.05, botMid, clamp(0.42 + dl + fine * 0.55, 0.0, 1.0));
+        float verticalEnvelope = smoothstep(0.06, 0.36, uv.y + brush * 0.08) * (1.0 - smoothstep(0.68, 0.96, uv.y + brush * 0.08));
+        rgb = mix(botBlue, midT, verticalEnvelope * 0.82);
       } else {
         // Rothko Chapel Nocturne
         vec3 obs = vec3(0.047, 0.063, 0.090) * w.x + vec3(0.048, 0.072, 0.075) * w.y + vec3(0.056, 0.048, 0.078) * w.z;
