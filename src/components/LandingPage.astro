@@ -248,9 +248,18 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
   <!-- BAND 4: SCIENCE (Minimal Etched Diagrams + Direct PubMed Citations) -->
   <section class="science-band" id="science">
     <div class="container">
-      <div data-reveal>
-        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
-        <h2 class="section-title" style="margin-bottom: 44px;">{copy.science.title}</h2>
+      <div class="science-head-row" data-reveal>
+        <div>
+          <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
+          <h2 class="section-title">{copy.science.title}</h2>
+        </div>
+        <a
+          class="science-more-link"
+          href={copy.lang === 'zh-Hans' ? `${base}zh/models/` : `${base}models/`}
+        >
+          <span>{copy.lang === 'zh-Hans' ? '查看完整模型与交互图表' : 'Full equations & interactive charts'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="models-grid" data-reveal data-reveal-delay="1">
@@ -397,6 +406,9 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       <footer class="site-footer">
         <span>{copy.footer.left}</span>
         <div class="footer-links">
+          <a href={copy.lang === 'zh-Hans' ? `${base}zh/models/` : `${base}models/`}>
+            {copy.lang === 'zh-Hans' ? '计算模型' : 'Models'}
+          </a>
           <a href={copy.lang === 'zh-Hans' ? `${base}zh/privacy/` : `${base}privacy/`}>
             {copy.lang === 'zh-Hans' ? '隐私政策' : 'Privacy'}
           </a>

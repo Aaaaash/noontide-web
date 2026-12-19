@@ -1,0 +1,907 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { modelsCopyByLocale } from '../lib/models-content';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = modelsCopyByLocale[locale];
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const homeHref = locale === 'zh' ? `${base}zh/` : base;
+const switchHref = locale === 'zh' ? `${base}models/` : `${base}zh/models/`;
+const privacyHref = locale === 'zh' ? `${base}zh/privacy/` : `${base}privacy/`;
+const termsHref = locale === 'zh' ? `${base}zh/terms/` : `${base}terms/`;
+const supportHref = locale === 'zh' ? `${base}zh/support/` : `${base}support/`;
+---
+
+<BaseLayout title={copy.pageTitle} description={copy.pageDescription} lang={copy.lang}>
+  <header class="legal-nav models-nav">
+    <div class="container legal-nav-inner">
+      <a class="brand-link" href={homeHref}>
+        <img class="brand-icon" src={`${base}images/app-icon.png`} alt="Noontide" />
+        <span class="brand-name">{copy.brand}</span>
+      </a>
+
+      <nav class="models-toc-nav" aria-label="Models navigation">
+        {copy.toc.map((item) => (
+          <a href={`#${item.id}`}>
+            <span class="toc-num tabular">{item.num}</span>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="legal-nav-right">
+        <a class="legal-back" href={homeHref}>{copy.backHome}</a>
+        <a class="nav-lang" href={switchHref}>{copy.langSwitch}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="models-main">
+    <!-- HEADER -->
+    <section class="models-hero">
+      <div class="container models-container">
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.hero.eyebrow}</p>
+        <h1 class="models-title">{copy.hero.title}</h1>
+        <p class="models-intro">{copy.hero.intro}</p>
+        <div class="models-meta-row">
+          {copy.hero.meta.map((m) => (
+            <span class="models-meta-pill">{m}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · TWO-PROCESS MODEL -->
+    <section class="model-chapter" id="two-process">
+      <div class="container models-container">
+        <div class="chapter-head">
+          <span class="chapter-num tabular">{copy.twoProcess.num}</span>
+          <div>
+            <h2>{copy.twoProcess.title}</h2>
+            <p class="chapter-summary">{copy.twoProcess.summary}</p>
+          </div>
+        </div>
+
+        <div class="lab-figure">
+          <div class="lab-chart-box">
+            <svg id="m-two-process-svg" viewBox="0 0 760 280" role="img" aria-label={copy.twoProcess.title}></svg>
+            <div class="lab-legend">
+              <span><i class="leg-line" style="background: var(--prussian);"></i>{copy.twoProcess.legend.baseline}</span>
+              <span><i class="leg-line" style="background: var(--venetian);"></i>{copy.twoProcess.legend.energy}</span>
+              <span><i class="leg-line dashed" style="border-color: var(--venetian);"></i>{copy.twoProcess.legend.processS}</span>
+              <span><i class="leg-line dotted" style="border-color: var(--slate);"></i>{copy.twoProcess.legend.processC}</span>
+            </div>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="lab-readouts tabular">
+              <div><span>{copy.twoProcess.readouts.morningPeak}</span><strong id="tp-peak">84%</strong></div>
+              <div><span>{copy.twoProcess.readouts.afternoonDip}</span><strong id="tp-dip">57%</strong></div>
+              <div><span>{copy.twoProcess.readouts.bedtimeWindow}</span><strong id="tp-bed">21:55 – 22:40</strong></div>
+              <div><span>{copy.twoProcess.readouts.phaseAnchor}</span><strong id="tp-anchor">06:45</strong></div>
+            </div>
+
+            <div class="lab-slider-row">
+              <div class="lab-slider-head tabular">
+                <span>{copy.twoProcess.controls.debtLabel}</span>
+                <strong id="tp-debt-val">1.5 h</strong>
+              </div>
+              <input class="dark-range" id="tp-debt-slider" type="range" min="0" max="5" step="0.25" value="1.5" />
+            </div>
+
+            <div class="lab-slider-row">
+              <div class="lab-slider-head tabular">
+                <span>{copy.twoProcess.controls.shiftLabel}</span>
+                <strong id="tp-shift-val">0.0 h</strong>
+              </div>
+              <input class="dark-range" id="tp-shift-slider" type="range" min="-2" max="1.5" step="0.25" value="0" />
+            </div>
+
+            <div class="lab-toggles">
+              <label class="lab-check">
+                <input id="tp-caff-toggle" type="checkbox" checked />
+                <span>{copy.twoProcess.controls.caffeineToggle}</span>
+              </label>
+              <label class="lab-check">
+                <input id="tp-nap-toggle" type="checkbox" />
+                <span>{copy.twoProcess.controls.napToggle}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-columns">
+          <div>
+            <h3 class="spec-subheading">{copy.twoProcess.equationsTitle}</h3>
+            <div class="eq-list">
+              {copy.twoProcess.equations.map((eq) => (
+                <div class="eq-item">
+                  <div class="eq-label">{eq.label}</div>
+                  <code class="eq-expr">{eq.expr}</code>
+                  <p class="eq-note">{eq.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="spec-subheading">{copy.paramsHeading}</h3>
+            <table class="spec-table">
+              <tbody>
+                {copy.twoProcess.params.map((p) => (
+                  <tr>
+                    <td class="mono-col">{p.symbol}</td>
+                    <td class="val-col tabular">{p.value}</td>
+                    <td>{p.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <h3 class="spec-subheading" style="margin-top: 28px;">{copy.refsHeading}</h3>
+            <ul class="ref-list">
+              {copy.twoProcess.refs.map((r) => (
+                <li>
+                  <span class="ref-text">
+                    {r.authors} ({r.year}). <em>{r.title}.</em> {r.journal}.
+                  </span>
+                  <a class="model-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                    <span>{r.idLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · BATEMAN CAFFEINE PK -->
+    <section class="model-chapter" id="caffeine-pk">
+      <div class="container models-container">
+        <div class="chapter-head">
+          <span class="chapter-num tabular">{copy.bateman.num}</span>
+          <div>
+            <h2>{copy.bateman.title}</h2>
+            <p class="chapter-summary">{copy.bateman.summary}</p>
+          </div>
+        </div>
+
+        <div class="lab-figure">
+          <div class="lab-chart-box">
+            <svg id="m-bateman-svg" viewBox="0 0 760 280" role="img" aria-label={copy.bateman.title}></svg>
+            <div class="lab-legend">
+              <span><i class="leg-line" style="background: var(--venetian);"></i>{copy.bateman.legend.personal}</span>
+              <span><i class="leg-line dotted" style="border-color: var(--slate);"></i>{copy.bateman.legend.fast}</span>
+              <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>{copy.bateman.legend.slow}</span>
+              <span><i class="leg-line dashed" style="border-color: rgba(28,34,42,0.35);"></i>{copy.bateman.legend.reference}</span>
+            </div>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="lab-readouts tabular">
+              <div><span>{copy.bateman.readouts.peakTime}</span><strong id="bm-tpeak">55 min</strong></div>
+              <div><span>{copy.bateman.readouts.peakMg}</span><strong id="bm-peakmg">88 mg</strong></div>
+              <div><span>{copy.bateman.readouts.atSixHours}</span><strong id="bm-6h">48 mg</strong></div>
+              <div><span>{copy.bateman.readouts.atTenHours}</span><strong id="bm-10h">29 mg</strong></div>
+            </div>
+
+            <div class="lab-slider-row">
+              <div class="lab-slider-head tabular">
+                <span>{copy.bateman.controls.halfLifeLabel}</span>
+                <strong id="bm-hl-val">5.4 h</strong>
+              </div>
+              <input class="dark-range" id="bm-hl-slider" type="range" min="3.5" max="8.0" step="0.1" value="5.4" />
+            </div>
+
+            <div class="lab-slider-row">
+              <div class="lab-slider-head tabular">
+                <span>{copy.bateman.controls.doseLabel}</span>
+                <strong id="bm-dose-val">100 mg</strong>
+              </div>
+              <input class="dark-range" id="bm-dose-slider" type="range" min="40" max="200" step="5" value="100" />
+            </div>
+
+            <div class="lab-toggles">
+              <label class="lab-check">
+                <input id="bm-compare-toggle" type="checkbox" checked />
+                <span>{copy.bateman.controls.compareLabel}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-columns">
+          <div>
+            <h3 class="spec-subheading">{copy.bateman.equationsTitle}</h3>
+            <div class="eq-list">
+              {copy.bateman.equations.map((eq) => (
+                <div class="eq-item">
+                  <div class="eq-label">{eq.label}</div>
+                  <code class="eq-expr">{eq.expr}</code>
+                  <p class="eq-note">{eq.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="spec-subheading">{copy.paramsHeading}</h3>
+            <table class="spec-table">
+              <tbody>
+                {copy.bateman.params.map((p) => (
+                  <tr>
+                    <td class="mono-col">{p.symbol}</td>
+                    <td class="val-col tabular">{p.value}</td>
+                    <td>{p.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <h3 class="spec-subheading" style="margin-top: 28px;">{copy.refsHeading}</h3>
+            <ul class="ref-list">
+              {copy.bateman.refs.map((r) => (
+                <li>
+                  <span class="ref-text">
+                    {r.authors} ({r.year}). <em>{r.title}.</em> {r.journal}.
+                  </span>
+                  <a class="model-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                    <span>{r.idLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 14-DAY SLEEP DEBT -->
+    <section class="model-chapter" id="sleep-debt">
+      <div class="container models-container">
+        <div class="chapter-head">
+          <span class="chapter-num tabular">{copy.sleepDebt.num}</span>
+          <div>
+            <h2>{copy.sleepDebt.title}</h2>
+            <p class="chapter-summary">{copy.sleepDebt.summary}</p>
+          </div>
+        </div>
+
+        <div class="lab-figure">
+          <div class="lab-chart-box">
+            <svg id="m-debt-svg" viewBox="0 0 760 280" role="img" aria-label={copy.sleepDebt.title}></svg>
+            <div class="lab-legend">
+              <span><i class="leg-swatch" style="background: rgba(22,39,59,0.22);"></i>{copy.sleepDebt.legend.sleep}</span>
+              <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>{copy.sleepDebt.legend.goal}</span>
+              <span><i class="leg-line" style="background: var(--venetian);"></i>{copy.sleepDebt.legend.debt}</span>
+            </div>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="lab-readouts tabular">
+              <div><span>{copy.sleepDebt.readouts.debtLabel}</span><strong id="sd-debt-val">3h 28m</strong></div>
+              <div><span>{copy.sleepDebt.readouts.earlyLabel}</span><strong id="sd-early-val">60 min</strong></div>
+              <div><span>{copy.sleepDebt.readouts.weightToday}</span><strong>100%</strong></div>
+              <div><span>{copy.sleepDebt.readouts.weightDay14}</span><strong>12.1%</strong></div>
+            </div>
+
+            <div class="scenario-pills" id="sd-scenarios">
+              {copy.sleepDebt.scenarios.map((s, idx) => (
+                <button
+                  type="button"
+                  class={`scenario-pill${idx === 0 ? ' active' : ''}`}
+                  data-sd-scenario={s.id}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <p class="scenario-desc" id="sd-scenario-desc">{copy.sleepDebt.scenarios[0].desc}</p>
+          </div>
+        </div>
+
+        <div class="spec-columns">
+          <div>
+            <h3 class="spec-subheading">{copy.sleepDebt.equationsTitle}</h3>
+            <div class="eq-list">
+              {copy.sleepDebt.equations.map((eq) => (
+                <div class="eq-item">
+                  <div class="eq-label">{eq.label}</div>
+                  <code class="eq-expr">{eq.expr}</code>
+                  <p class="eq-note">{eq.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="spec-subheading">{copy.paramsHeading}</h3>
+            <table class="spec-table">
+              <tbody>
+                {copy.sleepDebt.params.map((p) => (
+                  <tr>
+                    <td class="mono-col">{p.symbol}</td>
+                    <td class="val-col tabular">{p.value}</td>
+                    <td>{p.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <h3 class="spec-subheading" style="margin-top: 28px;">{copy.refsHeading}</h3>
+            <ul class="ref-list">
+              {copy.sleepDebt.refs.map((r) => (
+                <li>
+                  <span class="ref-text">
+                    {r.authors} ({r.year}). <em>{r.title}.</em> {r.journal}.
+                  </span>
+                  <a class="model-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                    <span>{r.idLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 28-DAY PHYSIOLOGICAL BASELINE -->
+    <section class="model-chapter" id="physiological-baseline">
+      <div class="container models-container">
+        <div class="chapter-head">
+          <span class="chapter-num tabular">{copy.baseline.num}</span>
+          <div>
+            <h2>{copy.baseline.title}</h2>
+            <p class="chapter-summary">{copy.baseline.summary}</p>
+          </div>
+        </div>
+
+        <div class="lab-figure">
+          <div class="lab-chart-box">
+            <svg id="m-baseline-svg" viewBox="0 0 760 280" role="img" aria-label={copy.baseline.title}></svg>
+            <div class="lab-legend">
+              <span><i class="leg-line" style="background: var(--prussian);"></i>{copy.baseline.legend.history}</span>
+              <span><i class="leg-line dashed" style="border-color: var(--prussian);"></i>{copy.baseline.legend.median}</span>
+              <span><i class="leg-swatch" style="background: rgba(22,39,59,0.10);"></i>{copy.baseline.legend.band}</span>
+              <span><i class="leg-dot" style="background: var(--venetian);"></i>{copy.baseline.legend.today}</span>
+            </div>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="lab-readouts tabular">
+              <div><span>{copy.baseline.readouts.zScore}</span><strong id="bl-z-val">+0.12 σ</strong></div>
+              <div><span>{copy.baseline.readouts.modifier}</span><strong id="bl-mod-val">0.0%</strong></div>
+              <div><span>{copy.baseline.readouts.exertion}</span><strong id="bl-drain-val">0.0%</strong></div>
+              <div><span>{copy.baseline.readouts.activeCount}</span><strong id="bl-count-val">5 / 5</strong></div>
+            </div>
+
+            <div class="scenario-pills" id="bl-scenarios">
+              {copy.baseline.scenarios.map((s, idx) => (
+                <button
+                  type="button"
+                  class={`scenario-pill${idx === 0 ? ' active' : ''}`}
+                  data-bl-scenario={s.id}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <p class="scenario-desc" id="bl-scenario-desc">{copy.baseline.scenarios[0].desc}</p>
+          </div>
+        </div>
+
+        <div class="spec-columns">
+          <div>
+            <h3 class="spec-subheading">{copy.baseline.equationsTitle}</h3>
+            <div class="eq-list">
+              {copy.baseline.equations.map((eq) => (
+                <div class="eq-item">
+                  <div class="eq-label">{eq.label}</div>
+                  <code class="eq-expr">{eq.expr}</code>
+                  <p class="eq-note">{eq.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="spec-subheading">{copy.refsHeading}</h3>
+            <ul class="ref-list">
+              {copy.baseline.refs.map((r) => (
+                <li>
+                  <span class="ref-text">
+                    {r.authors} ({r.year}). <em>{r.title}.</em> {r.journal}.
+                  </span>
+                  <a class="model-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                    <span>{r.idLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="signal-table-wrap">
+          <table class="signal-table">
+            <thead>
+              <tr>
+                {copy.baseline.signalTableHeaders.map((h) => (
+                  <th>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {copy.baseline.signals.map((row) => (
+                <tr>
+                  <td><strong>{row.signal}</strong></td>
+                  <td class="tabular">{row.weight}</td>
+                  <td class="tabular">{row.minSd}</td>
+                  <td>{row.direction}</td>
+                  <td>{row.devices}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="degradation-note">{copy.baseline.degradationNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · MODEL BOUNDARIES -->
+    <section class="model-chapter model-scope">
+      <div class="container models-container">
+        <div class="chapter-head">
+          <span class="chapter-num tabular">{copy.scope.num}</span>
+          <div>
+            <h2>{copy.scope.title}</h2>
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          {copy.scope.items.map((item) => (
+            <div class="scope-item">
+              <h3>{item.heading}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <footer class="legal-footer">
+          <span>{copy.footerLeft}</span>
+          <div class="footer-links">
+            <a href={privacyHref}>{locale === 'zh' ? '隐私政策' : 'Privacy'}</a>
+            <span>·</span>
+            <a href={termsHref}>{locale === 'zh' ? '使用条款' : 'Terms'}</a>
+            <span>·</span>
+            <a href={supportHref}>{locale === 'zh' ? '技术支持' : 'Support'}</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script define:vars={{ copy, locale }}>
+  const isZh = locale === 'zh';
+
+  function fmtHour(h) {
+    const norm = ((h % 24) + 24) % 24;
+    const hh = Math.floor(norm);
+    const mm = Math.round((norm - hh) * 60);
+    const carry = mm === 60 ? 1 : 0;
+    return `${String((hh + carry) % 24).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
+  }
+
+  function fmtDur(hours) {
+    const mins = Math.max(0, Math.round(hours * 60));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h === 0) return `${m}m`;
+    if (m === 0) return `${h}h`;
+    return `${h}h ${m}m`;
+  }
+
+  function batemanSingle(doseMg, deltaHours, halfLife) {
+    if (doseMg <= 0 || deltaHours <= 0) return 0;
+    const ka = 3.8;
+    const ke = Math.LN2 / Math.max(1.0, halfLife);
+    if (Math.abs(ka - ke) < 1e-4) {
+      return Math.max(0, doseMg * ke * deltaHours * Math.exp(-ke * deltaHours));
+    }
+    return Math.max(0, doseMg * (ka / (ka - ke)) * (Math.exp(-ke * deltaHours) - Math.exp(-ka * deltaHours)));
+  }
+
+  function peakTimeHours(halfLife) {
+    const ka = 3.8;
+    const ke = Math.LN2 / Math.max(1.0, halfLife);
+    if (Math.abs(ka - ke) < 1e-4) return 1.0 / ke;
+    return Math.log(ka / ke) / (ka - ke);
+  }
+
+  // =========================================================================
+  // 01 · TWO-PROCESS MODEL INTERACTIVE SVG
+  // =========================================================================
+  function evalTwoProcess(hour, wakeActual, wakeHabit, debtHours, withCaff, withNap) {
+    const anchorC = 0.75 * wakeHabit + 0.25 * wakeActual;
+    const tauS = Math.max(-3, Math.min(22, hour - wakeActual));
+    const tauC = Math.max(-3, Math.min(22, hour - anchorC));
+    const debtNorm = Math.min(1, Math.max(0, debtHours / 8));
+
+    const s0 = Math.min(0.55, 0.08 + 0.22 * debtNorm);
+    const awakeRamp = 1 / (1 + Math.exp(-tauS * 1.4));
+    const processS = s0 + (1 - s0) * (1 - Math.exp(-Math.max(0, tauS + 0.5) / 18.5)) * awakeRamp;
+
+    const primary = 0.30 * Math.sin((2 * Math.PI * (tauC - 0.6)) / 24);
+    const dip = -0.11 * Math.exp(-Math.pow((tauC - 7.8) / 2.1, 2));
+    const eve = 0.09 * Math.exp(-Math.pow((tauC - 11.4) / 2.3, 2));
+    const preWake = -0.18 * (1 - awakeRamp);
+    const mela = -0.22 / (1 + Math.exp(-(tauC - 15.8) * 0.72));
+    const processC = 0.58 + primary + dip + eve + preWake + mela;
+
+    const raw = processC - 0.38 * processS + 0.24 - 0.10 * debtNorm;
+    let baseE = Math.min(0.95, Math.max(0.11, 0.52 + 0.41 * Math.tanh((raw - 0.52) / 0.44)));
+
+    if (withNap) {
+      const hSinceWake = hour - (13.5 + 20 / 60);
+      if (hSinceWake > 0 && hSinceWake < 4.5) {
+        const ramp = Math.min(1, hSinceWake / 0.25);
+        const decay = Math.exp(-hSinceWake / 2.6);
+        baseE = Math.min(0.95, baseE + 0.085 * (20 / 25) * ramp * decay);
+      }
+    }
+
+    let caffLift = 0;
+    if (withCaff) {
+      const cMg = batemanSingle(95, hour - 9.0, 5.4);
+      if (cMg > 4) {
+        const pressure = 0.35 + 0.45 * (1 - Math.exp(-Math.max(0, tauS) / 16)) + 0.20 * debtNorm;
+        const sat = cMg / (cMg + 85);
+        caffLift = Math.min(0.15, Math.max(0, 0.16 * sat * pressure));
+      }
+    }
+
+    const totalE = Math.min(0.96, baseE + caffLift);
+    return { processS, processC: Math.min(1, Math.max(0, processC)), baseE, totalE, anchorC };
+  }
+
+  function renderTwoProcess() {
+    const svg = document.getElementById('m-two-process-svg');
+    if (!svg) return;
+    const debt = parseFloat(document.getElementById('tp-debt-slider').value);
+    const shift = parseFloat(document.getElementById('tp-shift-slider').value);
+    const withCaff = document.getElementById('tp-caff-toggle').checked;
+    const withNap = document.getElementById('tp-nap-toggle').checked;
+
+    const habitWake = 6.75;
+    const actualWake = habitWake + shift;
+    const anchorC = 0.75 * habitWake + 0.25 * actualWake;
+
+    document.getElementById('tp-debt-val').textContent = `${debt.toFixed(2).replace(/\.00$/, '.0')} h`;
+    document.getElementById('tp-shift-val').textContent = `${shift >= 0 ? '+' : ''}${shift.toFixed(2).replace(/\.00$/, '.0')} h`;
+
+    const W = 760, H = 280, padL = 44, padR = 20, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xOf = (h) => padL + ((h - 6) / 20) * plotW;
+    const yOf = (v) => padT + (1 - Math.min(1, Math.max(0, v))) * plotH;
+
+    const ptsBase = [], ptsTotal = [], ptsS = [], ptsC = [];
+    for (let i = 0; i <= 120; i++) {
+      const h = 6 + (20 * i) / 120;
+      const r = evalTwoProcess(h, actualWake, habitWake, debt, withCaff, withNap);
+      ptsBase.push(`${xOf(h).toFixed(1)},${yOf(r.baseE).toFixed(1)}`);
+      ptsTotal.push(`${xOf(h).toFixed(1)},${yOf(r.totalE).toFixed(1)}`);
+      ptsS.push(`${xOf(h).toFixed(1)},${yOf(r.processS).toFixed(1)}`);
+      ptsC.push(`${xOf(h).toFixed(1)},${yOf(r.processC).toFixed(1)}`);
+    }
+
+    const peakSample = evalTwoProcess(anchorC + 3.6, actualWake, habitWake, debt, withCaff, withNap);
+    const dipSample = evalTwoProcess(anchorC + 7.9, actualWake, habitWake, debt, withCaff, withNap);
+    const earlyMins = debt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((debt * 60 * 0.45) / 5) * 5));
+    const bedStart = anchorC + 15.5 - (earlyMins / 60) * 0.6;
+
+    document.getElementById('tp-peak').textContent = `${Math.round(peakSample.totalE * 100)}%`;
+    document.getElementById('tp-dip').textContent = `${Math.round(dipSample.totalE * 100)}%`;
+    document.getElementById('tp-bed').textContent = `${fmtHour(bedStart)} – ${fmtHour(bedStart + 0.75)}`;
+    document.getElementById('tp-anchor').textContent = fmtHour(anchorC);
+
+    const gridHours = [6, 10, 14, 18, 22, 26];
+    let grid = '';
+    [0.25, 0.5, 0.75].forEach((v) => {
+      const y = yOf(v);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(28,34,42,0.08)" stroke-width="1"/>`;
+      grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">${Math.round(v * 100)}%</text>`;
+    });
+    gridHours.forEach((h) => {
+      const x = xOf(h);
+      grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(28,34,42,0.06)" stroke-width="1"/>`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">${String(h % 24).padStart(2, '0')}:00</text>`;
+    });
+
+    const bedX1 = xOf(Math.min(26, Math.max(6, bedStart)));
+    const bedX2 = xOf(Math.min(26, Math.max(6, bedStart + 0.75)));
+    const bedBand = `<rect x="${bedX1}" y="${padT}" width="${Math.max(4, bedX2 - bedX1)}" height="${plotH}" fill="rgba(22,39,59,0.08)"/>`;
+
+    svg.innerHTML = `
+      ${grid}
+      ${bedBand}
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      <polyline points="${ptsC.join(' ')}" fill="none" stroke="#4c6478" stroke-width="1.25" stroke-dasharray="2.5 3.5" opacity="0.65"/>
+      <polyline points="${ptsS.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="1.35" stroke-dasharray="5 4" opacity="0.72"/>
+      ${withCaff ? `<polyline points="${ptsTotal.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="2" stroke-linecap="round"/>` : ''}
+      <polyline points="${ptsBase.join(' ')}" fill="none" stroke="#16273b" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${xOf(anchorC + 3.6)}" cy="${yOf(peakSample.totalE)}" r="3.6" fill="#16273b"/>
+      <circle cx="${xOf(anchorC + 7.9)}" cy="${yOf(dipSample.totalE)}" r="3.6" fill="#be6b3e"/>
+    `;
+  }
+
+  // =========================================================================
+  // 02 · BATEMAN CAFFEINE PK INTERACTIVE SVG
+  // =========================================================================
+  function renderBateman() {
+    const svg = document.getElementById('m-bateman-svg');
+    if (!svg) return;
+    const hl = parseFloat(document.getElementById('bm-hl-slider').value);
+    const dose = parseFloat(document.getElementById('bm-dose-slider').value);
+    const showCompare = document.getElementById('bm-compare-toggle').checked;
+
+    document.getElementById('bm-hl-val').textContent = `${hl.toFixed(1)} h`;
+    document.getElementById('bm-dose-val').textContent = `${Math.round(dose)} mg`;
+
+    const tPeak = peakTimeHours(hl);
+    const peakMg = batemanSingle(dose, tPeak, hl);
+    const mg6 = batemanSingle(dose, 6, hl);
+    const mg10 = batemanSingle(dose, 10, hl);
+
+    document.getElementById('bm-tpeak').textContent = `${Math.round(tPeak * 60)} ${isZh ? '分钟' : 'min'}`;
+    document.getElementById('bm-peakmg').textContent = `${Math.round(peakMg)} mg`;
+    document.getElementById('bm-6h').textContent = `${Math.round(mg6)} mg`;
+    document.getElementById('bm-10h').textContent = `${Math.round(mg10)} mg`;
+
+    const W = 760, H = 280, padL = 48, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxY = Math.max(120, dose * 1.05);
+    const xOf = (h) => padL + (h / 16) * plotW;
+    const yOf = (mg) => padT + (1 - Math.min(1, Math.max(0, mg / maxY))) * plotH;
+
+    const buildPts = (halfLife) => {
+      const arr = [];
+      for (let i = 0; i <= 128; i++) {
+        const h = (16 * i) / 128;
+        arr.push(`${xOf(h).toFixed(1)},${yOf(batemanSingle(dose, h, halfLife)).toFixed(1)}`);
+      }
+      return arr.join(' ');
+    };
+
+    let grid = '';
+    [0, 50, 100, 150, 200].filter((v) => v <= maxY).forEach((v) => {
+      const y = yOf(v);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 50 ? 'rgba(28,34,42,0.34)' : 'rgba(28,34,42,0.08)'}" stroke-width="1" ${v === 50 ? 'stroke-dasharray="4 4"' : ''}/>`;
+      grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="${v === 50 ? '#16273b' : '#5c6670'}">${v}</text>`;
+    });
+    [0, 2, 4, 6, 8, 10, 12, 14, 16].forEach((h) => {
+      const x = xOf(h);
+      grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(28,34,42,0.06)" stroke-width="1"/>`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">+${h}h</text>`;
+    });
+
+    // Crossing of 50 mg after peak
+    let crossDot = '';
+    if (peakMg > 50) {
+      let lo = tPeak, hi = 16;
+      if (batemanSingle(dose, hi, hl) <= 50) {
+        for (let k = 0; k < 16; k++) {
+          const mid = 0.5 * (lo + hi);
+          if (batemanSingle(dose, mid, hl) > 50) lo = mid; else hi = mid;
+        }
+        const cx = xOf(hi), cy = yOf(50);
+        crossDot = `<circle cx="${cx}" cy="${cy}" r="3.8" fill="#eee6d8" stroke="#16273b" stroke-width="1.6"/>
+          <text x="${Math.min(W - 44, cx + 6)}" y="${cy - 8}" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">+${hi.toFixed(1)}h</text>`;
+      }
+    }
+
+    const px = xOf(tPeak), py = yOf(peakMg);
+    svg.innerHTML = `
+      ${grid}
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      ${showCompare ? `<polyline points="${buildPts(4.0)}" fill="none" stroke="#4c6478" stroke-width="1.25" stroke-dasharray="2.5 3.5" opacity="0.72"/>` : ''}
+      ${showCompare ? `<polyline points="${buildPts(7.0)}" fill="none" stroke="#16273b" stroke-width="1.25" stroke-dasharray="5 4" opacity="0.58"/>` : ''}
+      <polyline points="${buildPts(hl)}" fill="none" stroke="#be6b3e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${px}" cy="${py}" r="4" fill="#be6b3e"/>
+      <text x="${px + 8}" y="${Math.max(16, py - 4)}" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${Math.round(tPeak * 60)}m · ${Math.round(peakMg)} mg</text>
+      ${crossDot}
+    `;
+  }
+
+  // =========================================================================
+  // 03 · 14-DAY SLEEP DEBT FORWARD RECURSION SVG
+  // =========================================================================
+  const debtScenarios = {
+    weekday: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8],
+      naps:   [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0]
+    },
+    catchup: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 9.8],
+      naps:   [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0]
+    },
+    nap: {
+      nights: [6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8, 6.8, 6.8, 6.8, 6.8, 6.8, 7.8, 7.8],
+      naps:   [25,  0,   25,  0,   25,  0,   0,   25,  0,   25,  0,   25,  0,   0]
+    }
+  };
+  let activeDebtScenario = 'weekday';
+
+  function renderSleepDebtChart() {
+    const svg = document.getElementById('m-debt-svg');
+    if (!svg) return;
+    const sc = debtScenarios[activeDebtScenario];
+    const goal = 7.8;
+
+    let running = 0;
+    const debtSeries = [];
+    for (let i = 0; i < 14; i++) {
+      running *= 0.85;
+      const delta = goal - sc.nights[i];
+      running += delta >= 0 ? delta : delta * 0.75;
+      if (sc.naps[i] > 0) {
+        running -= Math.min(0.75, (sc.naps[i] / 60) * 0.65);
+      }
+      running = Math.min(12, Math.max(0, running));
+      debtSeries.push(running);
+    }
+
+    const finalDebt = debtSeries[13];
+    const earlyMins = finalDebt < 0.5 ? 0 : Math.min(60, Math.max(15, Math.round((finalDebt * 60 * 0.45) / 5) * 5));
+    document.getElementById('sd-debt-val').textContent = fmtDur(finalDebt);
+    document.getElementById('sd-early-val').textContent = earlyMins > 0 ? `${earlyMins} ${isZh ? '分钟' : 'min'}` : '0';
+
+    const W = 760, H = 280, padL = 44, padR = 44, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const stepX = plotW / 14;
+    const ySleep = (h) => padT + (1 - Math.min(1, h / 11)) * plotH;
+    const yDebt = (d) => padT + (1 - Math.min(1, d / 6)) * plotH;
+
+    let bars = '';
+    const debtPts = [];
+    for (let i = 0; i < 14; i++) {
+      const cx = padL + (i + 0.5) * stepX;
+      const barW = stepX * 0.48;
+      const top = ySleep(sc.nights[i]);
+      const base = H - padB;
+      const isShort = sc.nights[i] < goal;
+      bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${barW.toFixed(1)}" height="${(base - top).toFixed(1)}" rx="3" fill="${isShort ? 'rgba(22,39,59,0.22)' : 'rgba(22,39,59,0.36)'}"/>`;
+      if (sc.naps[i] > 0) {
+        bars += `<circle cx="${cx.toFixed(1)}" cy="${(top - 7).toFixed(1)}" r="2.8" fill="#be6b3e"/>`;
+      }
+      const dayLabel = i === 13 ? (isZh ? '今' : '0') : `-${13 - i}`;
+      bars += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" font-family="ui-monospace,monospace" fill="#5c6670">${dayLabel}</text>`;
+      debtPts.push(`${cx.toFixed(1)},${yDebt(debtSeries[i]).toFixed(1)}`);
+    }
+
+    const goalY = ySleep(goal);
+    svg.innerHTML = `
+      <line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#16273b" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${goalY + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">7.8h</text>
+      <text x="${W - padR + 8}" y="${yDebt(finalDebt) + 3}" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${fmtDur(finalDebt)}</text>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      ${bars}
+      <polyline points="${debtPts.join(' ')}" fill="none" stroke="#be6b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${(padL + 13.5 * stepX).toFixed(1)}" cy="${yDebt(finalDebt).toFixed(1)}" r="4.2" fill="#be6b3e"/>
+    `;
+  }
+
+  // =========================================================================
+  // 04 · 28-DAY ROBUST BASELINE SVG
+  // =========================================================================
+  const baselineHistory = [
+    4.02, 4.08, 3.96, 4.11, 4.04, 3.58, 3.62,
+    4.00, 4.07, 4.12, 3.99, 4.05, 4.09, 3.97,
+    4.03, 4.10, 4.01, 3.95, 4.06, 4.11, 4.02,
+    3.98, 4.08, 4.04, 4.00, 4.07, 4.05
+  ]; // 27 prior days (includes 2 outlier low days around day 6-7 showing MAD resistance)
+
+  const baselineScenarios = {
+    normal:    { todayVal: 4.06, z: '+0.12 σ', mod: '0.0%',   drain: '0.0%',   count: '5 / 5', alert: false },
+    deviation: { todayVal: 3.64, z: '−2.18 σ', mod: '−23.3%', drain: '0.0%',   count: '5 / 5', alert: true },
+    exertion:  { todayVal: 4.01, z: '−0.20 σ', mod: '0.0%',   drain: '−6.1%',  count: '5 / 5', alert: false }
+  };
+  let activeBaselineScenario = 'normal';
+
+  function renderBaselineChart() {
+    const svg = document.getElementById('m-baseline-svg');
+    if (!svg) return;
+    const sc = baselineScenarios[activeBaselineScenario];
+    document.getElementById('bl-z-val').textContent = sc.z;
+    document.getElementById('bl-mod-val').textContent = sc.mod;
+    document.getElementById('bl-drain-val').textContent = sc.drain;
+    document.getElementById('bl-count-val').textContent = sc.count;
+
+    const sorted = [...baselineHistory].sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    const absDevs = sorted.map((v) => Math.abs(v - med)).sort((a, b) => a - b);
+    const mad = absDevs[Math.floor(absDevs.length / 2)];
+    const rsd = Math.max(0.12, 1.4826 * mad);
+
+    const W = 760, H = 280, padL = 48, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = 3.45, maxY = 4.30;
+    const xOf = (i) => padL + (i / 27) * plotW;
+    const yOf = (v) => padT + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+    const bandTop = yOf(med + rsd);
+    const bandBot = yOf(med - rsd);
+    const medY = yOf(med);
+
+    const series = [...baselineHistory, sc.todayVal];
+    const polyPts = series.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+
+    let dots = '';
+    series.forEach((v, i) => {
+      const isToday = i === 27;
+      dots += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${isToday ? 5 : 2.3}" fill="${isToday ? '#be6b3e' : '#16273b'}" opacity="${isToday ? 1 : 0.72}"/>`;
+    });
+
+    svg.innerHTML = `
+      <rect x="${padL}" y="${bandTop}" width="${plotW}" height="${bandBot - bandTop}" fill="rgba(22,39,59,0.09)" rx="3"/>
+      <line x1="${padL}" y1="${medY}" x2="${W - padR}" y2="${medY}" stroke="#16273b" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${padL - 8}" y="${medY + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#16273b">${med.toFixed(2)}</text>
+      <text x="${padL - 8}" y="${yOf(3.60) + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">3.60</text>
+      <text x="${padL - 8}" y="${yOf(4.20) + 3}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">4.20</text>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(28,34,42,0.22)" stroke-width="1"/>
+      <text x="${xOf(0)}" y="${H - 12}" text-anchor="start" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">-28d</text>
+      <text x="${xOf(13)}" y="${H - 12}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#5c6670">-14d</text>
+      <text x="${xOf(27)}" y="${H - 12}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#be6b3e">${isZh ? '今日' : 'Today'}</text>
+      <polyline points="${polyPts}" fill="none" stroke="#16273b" stroke-width="1.5" stroke-linejoin="round"/>
+      ${dots}
+    `;
+  }
+
+  // Bind controls
+  ['tp-debt-slider', 'tp-shift-slider', 'tp-caff-toggle', 'tp-nap-toggle'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', renderTwoProcess);
+    document.getElementById(id)?.addEventListener('change', renderTwoProcess);
+  });
+
+  ['bm-hl-slider', 'bm-dose-slider', 'bm-compare-toggle'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', renderBateman);
+    document.getElementById(id)?.addEventListener('change', renderBateman);
+  });
+
+  document.querySelectorAll('[data-sd-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDebtScenario = btn.getAttribute('data-sd-scenario');
+      document.querySelectorAll('[data-sd-scenario]').forEach((b) => b.classList.toggle('active', b === btn));
+      const found = copy.sleepDebt.scenarios.find((s) => s.id === activeDebtScenario);
+      if (found) document.getElementById('sd-scenario-desc').textContent = found.desc;
+      renderSleepDebtChart();
+    });
+  });
+
+  document.querySelectorAll('[data-bl-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBaselineScenario = btn.getAttribute('data-bl-scenario');
+      document.querySelectorAll('[data-bl-scenario]').forEach((b) => b.classList.toggle('active', b === btn));
+      const found = copy.baseline.scenarios.find((s) => s.id === activeBaselineScenario);
+      if (found) document.getElementById('bl-scenario-desc').textContent = found.desc;
+      renderBaselineChart();
+    });
+  });
+
+  renderTwoProcess();
+  renderBateman();
+  renderSleepDebtChart();
+  renderBaselineChart();
+</script>
