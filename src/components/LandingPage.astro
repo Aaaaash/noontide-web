@@ -25,6 +25,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
       <a href="#caffeine-lab">{copy.nav.caffeineLab}</a>
       <a href="#sleep-lab">{copy.nav.sleepLab}</a>
       <a href="#living-canvas">{copy.nav.canvas}</a>
+      <a href="#science">{copy.nav.science}</a>
       <a href="#pricing">{copy.nav.pricing}</a>
       <div class="palette-dots" role="group" aria-label="Color Palette">
         <button type="button" class="pal-dot active" data-palette="0" title={copy.pigment.palettes[0]} aria-label={copy.pigment.palettes[0]}></button>
@@ -320,7 +321,46 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     </div>
   </section>
 
-  <!-- BAND 5: PRIVACY & FAIR PRICING -->
+  <!-- BAND 5: SCIENCE & PHYSIOLOGICAL MODELS (Peer-Reviewed Foundations & Graceful Degradation) -->
+  <section class="science-band" id="science">
+    <div class="container">
+      <div class="science-head">
+        <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.science.eyebrow}</p>
+        <h2 class="section-title">{copy.science.title}</h2>
+        <p class="science-sub">{copy.science.subhead}</p>
+      </div>
+
+      <div class="models-grid">
+        {copy.science.models.map((m) => (
+          <article class="model-item">
+            <div class="model-meta">
+              <span class="model-index tabular">{m.index}</span>
+              <span class="model-citation">{m.citation}</span>
+            </div>
+            <h3 class="model-name">{m.name}</h3>
+            <div class="model-formula tabular">{m.formula}</div>
+            <p class="model-body">{m.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="degradation-block">
+        <div class="degradation-label">{copy.science.degradationTitle}</div>
+        <div class="degradation-grid">
+          {copy.science.tiers.map((tier) => (
+            <div class="tier-cell">
+              <div class="tier-device">{tier.device}</div>
+              <div class="tier-signals">{tier.signals}</div>
+              <p class="tier-note">{tier.note}</p>
+            </div>
+          ))}
+        </div>
+        <p class="science-disclaimer">{copy.science.disclaimer}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 6: PRIVACY & FAIR PRICING -->
   <section class="pricing-band" id="pricing">
     <div class="container">
       <p class="eyebrow" style="color: var(--ink-dark-muted);">{copy.pricing.eyebrow}</p>
@@ -400,10 +440,10 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
     if (doseMg <= 0 || deltaHours <= 0) return 0;
     const ke = Math.log(2) / Math.max(1, halfLife);
     const ka = 3.8;
-    const tPeak = Math.log(ka / ke) / (ka - ke);
-    const peakFactor = (ka / (ka - ke)) * (Math.exp(-ke * tPeak) - Math.exp(-ka * tPeak));
-    const raw = (ka / (ka - ke)) * (Math.exp(-ke * deltaHours) - Math.exp(-ka * deltaHours));
-    return Math.max(0, doseMg * (raw / Math.max(0.001, peakFactor)));
+    if (Math.abs(ka - ke) < 1e-4) {
+      return Math.max(0, doseMg * ke * deltaHours * Math.exp(-ke * deltaHours));
+    }
+    return Math.max(0, doseMg * (ka / (ka - ke)) * (Math.exp(-ke * deltaHours) - Math.exp(-ka * deltaHours)));
   }
 
   function totalCaffAt(hour, entries, halfLife) {
