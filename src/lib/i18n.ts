@@ -85,10 +85,6 @@ export interface SiteCopy {
       citation: string;
       url: string;
     }[];
-    tiers: {
-      device: string;
-      signals: string;
-    }[];
   };
   pricing: {
     eyebrow: string;
@@ -229,11 +225,6 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
-      ],
-      tiers: [
-        { device: 'Apple Watch', signals: 'Sleep · ln(HRV) · RHR · Resp · Temp · Active kcal' },
-        { device: 'Garmin / Oura (via Health)', signals: 'Sleep · RHR · Resp · Active kcal' },
-        { device: 'iPhone Only', signals: 'Sleep Schedule / 2s Log · Rhythm · Caffeine' }
       ]
     },
     pricing: {
@@ -377,11 +368,6 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
           citation: 'Plews et al. · Sports Med. 2013',
           url: 'https://pubmed.ncbi.nlm.nih.gov/23852425/'
         }
-      ],
-      tiers: [
-        { device: 'Apple Watch', signals: '睡眠 · ln(HRV) · 静息心率 · 呼吸频率 · 体温 · 活动消耗' },
-        { device: '佳明 / Oura（经 Apple 健康）', signals: '睡眠 · 静息心率 · 呼吸频率 · 活动消耗' },
-        { device: '仅 iPhone', signals: '睡眠定时 / 2 秒确认 · 昼夜节律 · 咖啡因' }
       ]
     },
     pricing: {
