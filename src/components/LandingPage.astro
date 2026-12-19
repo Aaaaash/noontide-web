@@ -349,7 +349,7 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
             <span class="plan-name">{copy.pricing.annualTitle}</span>
             <span class="plan-price tabular">{copy.pricing.annualPrice}</span>
           </div>
-          <p class="plan-note">{copy.pricing.annualNote}</p>
+          {copy.pricing.annualNote && <p class="plan-note">{copy.pricing.annualNote}</p>}
         </div>
 
         <div class="plan-box">

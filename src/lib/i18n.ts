@@ -137,7 +137,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · CAFFEINE HALF-LIFE',
-      title: 'Know tonight’s residual before you drink.',
+      title: 'Estimate residual caffeine at bedtime.',
       activeNow: 'Active at 14:30',
       bedtimeAt: 'at',
       safe: 'Sleep safe',
@@ -215,7 +215,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ],
       annualTitle: 'Annual',
       annualPrice: '$24.99 / yr',
-      annualNote: '7-day free trial · vs $69/yr for similar apps',
+      annualNote: '',
       lifetimeTitle: 'Lifetime',
       lifetimePrice: '$59.99',
       lifetimeNote: 'Pay once, own forever'
@@ -269,7 +269,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · 咖啡因半衰期',
-      title: '喝之前，看清睡前剩多少。',
+      title: '实时推算睡前体内残留。',
       activeNow: '14:30 体内剩余',
       bedtimeAt: '预计剩',
       safe: '安全入睡',
@@ -347,7 +347,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       ],
       annualTitle: '按年订阅',
       annualPrice: '¥88 / 年',
-      annualNote: '7 天免费试用 · 海外同类应用约 ¥480/年',
+      annualNote: '',
       lifetimeTitle: '终身买断',
       lifetimePrice: '¥198',
       lifetimeNote: '一次付费，永久使用'
