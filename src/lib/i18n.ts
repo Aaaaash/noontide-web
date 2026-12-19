@@ -126,13 +126,13 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
         dip: 'Afternoon Dip',
         eveningPeak: 'Evening Peak',
         windDown: 'Wind-Down',
-        melatonin: 'Melatonin Window'
+        melatonin: 'Suggested Bedtime'
       },
       metrics: {
         energy: 'Energy',
         caffeine: 'Active Caffeine',
         sleepDebt: '14-Day Debt',
-        melatonin: 'Melatonin Window'
+        melatonin: 'Suggested Bedtime'
       }
     },
     caffeine: {
@@ -162,8 +162,8 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       eyebrow: '02 · 14-DAY SLEEP DEBT',
       title: 'How sleep debt builds, night by night.',
       debtLabel: '7-Day Rolling Debt',
-      needLabel: 'Sleep Need',
-      melatoninLabel: 'Melatonin Window',
+      needLabel: 'Sleep Goal',
+      melatoninLabel: 'Suggested Bedtime Window',
       recoveryEarly: 'Aim to sleep {m}m earlier tonight.',
       recoveryRested: 'Current sleep debt is under 30 minutes.',
       dragHint: 'Drag bars to adjust the past 7 nights · 14 days in iOS',
@@ -253,18 +253,18 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       testFlightCta: '加入 TestFlight',
       scrubHint: '拖动查看各时刻的精力',
       phases: {
-        rise: '刚清醒',
+        rise: '清晨回升',
         morningPeak: '上午高峰',
         dip: '午后低谷',
         eveningPeak: '傍晚回升',
         windDown: '睡前放松',
-        melatonin: '褪黑素窗口'
+        melatonin: '建议就寝时段'
       },
       metrics: {
         energy: '当前精力',
-        caffeine: '体内咖啡因',
+        caffeine: '当前估算量',
         sleepDebt: '14 天睡眠债',
-        melatonin: '最佳入睡窗'
+        melatonin: '建议就寝时段'
       }
     },
     caffeine: {
@@ -295,7 +295,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       title: '睡眠债是怎样一晚晚累积的',
       debtLabel: '近 7 日累积睡眠债',
       needLabel: '每晚睡眠目标',
-      melatoninLabel: '今晚最佳入睡窗',
+      melatoninLabel: '今晚建议就寝时段',
       recoveryEarly: '今晚建议提前 {m} 分钟入睡。',
       recoveryRested: '当前睡眠债不足 30 分钟。',
       dragHint: '上下拖动调整近 7 日睡眠（App 内追踪完整 14 天）',
