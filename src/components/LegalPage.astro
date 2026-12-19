@@ -45,7 +45,7 @@ const backLabel = lang === 'zh-Hans' ? '← 返回首页' : '← Back';
     <div class="container legal-nav-inner">
       <a class="brand-link" href={homeHref}>
         <img class="brand-icon" src={`${base}images/app-icon.png`} alt="Noontide" />
-        <span class="brand-name">NOONTIDE</span>
+        <span class="brand-name">{lang === 'zh-Hans' ? '昼汐' : 'NOONTIDE'}</span>
       </a>
       <div class="legal-nav-right">
         <a class="legal-back" href={homeHref}>{backLabel}</a>

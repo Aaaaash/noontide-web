@@ -236,7 +236,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     title: 'Noontide 昼汐 — 精力节律、睡眠债与咖啡因半衰期',
     description: '14 天睡眠债、24 小时精力曲线与实时咖啡因半衰期。',
     nav: {
-      brand: 'NOONTIDE',
+      brand: '昼汐',
       rhythm: '节律',
       science: '原理',
       pricing: '定价',

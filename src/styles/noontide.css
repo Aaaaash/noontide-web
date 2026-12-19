@@ -137,6 +137,11 @@ body {
   letter-spacing: 0.16em;
 }
 
+html[lang="zh-Hans"] .brand-name {
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
