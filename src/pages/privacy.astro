@@ -1,0 +1,36 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<LegalPage
+  lang="en"
+  title="Privacy Policy — Noontide"
+  description="Noontide privacy policy: 100% on-device computation, zero accounts, zero tracking."
+  eyebrow="PRIVACY POLICY"
+  headline="Your body’s data never leaves your iPhone."
+  updated="Effective December 2026"
+  switchHref={`${base}zh/privacy/`}
+  switchLabel="简体中文"
+  sections={[
+    {
+      heading: '1. On-Device Only',
+      body: 'Noontide operates entirely on your device. We do not operate user accounts, cloud servers, analytics SDKs, or advertising trackers. Your sleep records, caffeine entries, naps, and calibration settings are stored solely in local storage on your iPhone (and your local App Group container so your Home and Lock Screen widgets can display your rhythm).'
+    },
+    {
+      heading: '2. Apple Health (HealthKit)',
+      body: 'With your explicit permission, Noontide reads sleep analysis and optional recovery biometrics (HRV, resting heart rate, respiratory rate, sleeping wrist temperature, and active energy) from Apple Health solely to compute your sleep debt and 24-hour energy curve on-device. If enabled by you, Noontide can also write your logged dietary caffeine entries back to Apple Health. HealthKit data is never transmitted off your device, never sold, and never used for advertising or marketing.'
+    },
+    {
+      heading: '3. Apple Calendar (EventKit)',
+      body: 'If you optionally enable calendar markers in Settings, Noontide requests read-only access to today’s timed calendar events to mark potential Afternoon Dip collisions on your 24-hour curve. Event titles and times are read transiently on-device and are never uploaded or persisted externally.'
+    },
+    {
+      heading: '4. Purchases & Subscriptions',
+      body: 'All subscriptions and lifetime purchases are processed directly by Apple via StoreKit 2. Noontide does not collect or store your payment information or Apple ID.'
+    },
+    {
+      heading: '5. Contact',
+      body: 'If you have any privacy questions, please reach out via the Noontide Support page.'
+    }
+  ]}
+/>

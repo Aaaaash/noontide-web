@@ -392,7 +392,17 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 
       <footer class="site-footer">
         <span>{copy.footer.left}</span>
-        <span>{copy.footer.right}</span>
+        <div class="footer-links">
+          <a href={copy.lang === 'zh-Hans' ? `${base}zh/privacy/` : `${base}privacy/`}>
+            {copy.lang === 'zh-Hans' ? '隐私政策' : 'Privacy'}
+          </a>
+          <a href={copy.lang === 'zh-Hans' ? `${base}zh/terms/` : `${base}terms/`}>
+            {copy.lang === 'zh-Hans' ? '使用条款' : 'Terms'}
+          </a>
+          <a href={copy.lang === 'zh-Hans' ? `${base}zh/support/` : `${base}support/`}>
+            {copy.lang === 'zh-Hans' ? '支持' : 'Support'}
+          </a>
+        </div>
       </footer>
     </div>
   </section>

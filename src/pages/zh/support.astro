@@ -1,0 +1,28 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<LegalPage
+  lang="zh-Hans"
+  title="支持与帮助 — Noontide 昼汐"
+  description="Noontide 昼汐常见问题、Apple 健康同步说明与订阅管理帮助。"
+  eyebrow="支持与帮助"
+  headline="常见问题"
+  updated="Noontide · 适用于 iOS 17+"
+  switchHref={`${base}support/`}
+  switchLabel="English"
+  sections={[
+    {
+      heading: 'Apple 健康同步（Apple Watch / 佳明 / Oura）',
+      body: '请前往 iPhone「设置 → 健康 → 数据访问与设备 → Noontide」确认已开启睡眠与可选生理指标（HRV、静息心率、呼吸频率、活动消耗）读取权限。若使用佳明手表，请在 Garmin Connect 的「设置 → 已连接的应用 → Apple 健康」中开启同步。'
+    },
+    {
+      heading: '恢复购买与管理订阅',
+      body: '更换设备后，在昼汐「设置 → NOONTIDE PRO」中点击「恢复购买」即可恢复权益。如需取消或更改订阅方案，请前往 iPhone「设置 → Apple 账户 → 订阅」。'
+    },
+    {
+      heading: '问题反馈与联系',
+      body: '如需反馈建议或报告问题，欢迎访问 github.com/Aaaaash/Noontide 提交反馈。'
+    }
+  ]}
+/>

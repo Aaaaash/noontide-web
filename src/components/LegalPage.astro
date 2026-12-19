@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Section {
+  heading: string;
+  body: string;
+}
+
+interface Props {
+  lang: 'en' | 'zh-Hans';
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  updated: string;
+  sections: Section[];
+  switchHref: string;
+  switchLabel: string;
+}
+
+const { lang, title, description, eyebrow, headline, updated, sections, switchHref, switchLabel } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const homeHref = lang === 'zh-Hans' ? `${base}zh/` : base;
+const backLabel = lang === 'zh-Hans' ? '← 返回首页' : '← Back';
+---
+
+<BaseLayout title={title} description={description} lang={lang}>
+  <header class="legal-nav">
+    <div class="container legal-nav-inner">
+      <a class="brand-link" href={homeHref}>
+        <img class="brand-icon" src={`${base}images/app-icon.png`} alt="Noontide" />
+        <span class="brand-name">NOONTIDE</span>
+      </a>
+      <div class="legal-nav-right">
+        <a class="legal-back" href={homeHref}>{backLabel}</a>
+        <a class="nav-lang" href={switchHref}>{switchLabel}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-container">
+      <p class="eyebrow" style="color: var(--ink-dark-muted);">{eyebrow}</p>
+      <h1 class="legal-title">{headline}</h1>
+      <p class="legal-updated">{updated}</p>
+
+      <div class="legal-sections">
+        {sections.map((s) => (
+          <section class="legal-section">
+            <h2>{s.heading}</h2>
+            <p>{s.body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

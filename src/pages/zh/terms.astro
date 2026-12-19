@@ -1,0 +1,28 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<LegalPage
+  lang="zh-Hans"
+  title="使用条款 — Noontide 昼汐"
+  description="Noontide 昼汐使用条款、自动续费订阅说明与非医疗免责声明。"
+  eyebrow="使用条款"
+  headline="条款透明，随时可取消。"
+  updated="生效日期：2026 年 12 月"
+  switchHref={`${base}terms/`}
+  switchLabel="English"
+  sections={[
+    {
+      heading: '1. 非医疗用途声明',
+      body: 'Noontide（昼汐）提供的 24 小时精力节律预测、睡眠债估算、咖啡因半衰期曲线与生理恢复趋势，仅用于个人日常作息参考与健康管理。本应用并非医疗器械，不用于诊断、治疗、缓解或预防任何疾病。如有身体不适或睡眠障碍，请咨询专业医生。'
+    },
+    {
+      heading: '2. 自动续费订阅与终身买断',
+      body: 'Noontide Pro 提供自动续费订阅（按年订阅含符合资格新用户的 7 天免费试用，或按月订阅）以及一次性终身买断。确认购买后费用将从你的 Apple ID 账户扣除。除非在当前订阅周期结束前至少 24 小时取消，否则订阅将自动续费。你可以随时在 iPhone「设置 → Apple 账户 → 订阅」中管理或取消订阅。'
+    },
+    {
+      heading: '3. Apple 标准最终用户许可协议',
+      body: '在 iOS 上下载和使用本应用同时适用 Apple 标准许可应用程序最终用户许可协议（Standard EULA）。'
+    }
+  ]}
+/>
