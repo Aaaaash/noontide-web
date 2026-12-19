@@ -137,7 +137,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · CAFFEINE HALF-LIFE',
-      title: 'Estimate residual caffeine at bedtime.',
+      title: 'Calculate bedtime residual from your full-day caffeine intake.',
       activeNow: 'Active at 14:30',
       bedtimeAt: 'at',
       safe: 'Sleep safe',
@@ -269,7 +269,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     caffeine: {
       eyebrow: '01 · 咖啡因半衰期',
-      title: '实时推算睡前体内残留。',
+      title: '根据全天累计咖啡因，计算睡前余量。',
       activeNow: '14:30 体内剩余',
       bedtimeAt: '预计剩',
       safe: '安全入睡',
