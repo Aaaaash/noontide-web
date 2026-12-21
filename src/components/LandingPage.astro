@@ -64,21 +64,6 @@ const qrImgSrc = `${base}images/app-store-qr.png`;
             </span>
           </a>
 
-          <div class="qr-popover-wrap">
-            <button type="button" class="qr-trigger" title={isZh ? '扫码下载' : 'Scan QR to download'} aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
-              <svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
-              </svg>
-            </button>
-            <div class="qr-popover" role="tooltip">
-              <img src={qrImgSrc} alt={isZh ? 'Noontide App Store 二维码' : 'Noontide App Store QR Code'} width="144" height="144" />
-              <span>{isZh ? 'iPhone 扫码直达 App Store' : 'Scan with iPhone camera'}</span>
-            </div>
-          </div>
-
           <a class="btn-hairline" href="#caffeine-lab">{copy.hero.primaryCta}</a>
         </div>
       </div>
@@ -407,20 +392,6 @@ const qrImgSrc = `${base}images/app-store-qr.png`;
             <span class="appstore-badge-main">{isZh ? '下载' : 'App Store'}</span>
           </span>
         </a>
-        <div class="qr-popover-wrap">
-          <button type="button" class="qr-trigger qr-trigger-light" title={isZh ? '扫码下载' : 'Scan QR to download'} aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
-            <svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1"/>
-              <rect x="14" y="3" width="7" height="7" rx="1"/>
-              <rect x="3" y="14" width="7" height="7" rx="1"/>
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
-            </svg>
-          </button>
-          <div class="qr-popover" role="tooltip">
-            <img src={qrImgSrc} alt={isZh ? 'Noontide App Store 二维码' : 'Noontide App Store QR Code'} width="144" height="144" />
-            <span>{isZh ? 'iPhone 扫码直达 App Store' : 'Scan with iPhone camera'}</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -450,6 +421,33 @@ const qrImgSrc = `${base}images/app-store-qr.png`;
           <img src={`${base}images/${prefix}-night.png`} alt={copy.gallery.captions[3]} loading="lazy" />
           <figcaption>{copy.gallery.captions[3]}</figcaption>
         </figure>
+      </div>
+
+      <div class="gallery-download-bar" data-reveal>
+        <div class="gallery-download-brand">
+          <img class="gallery-app-icon" src={`${base}images/app-icon.png`} alt="Noontide" width="52" height="52" />
+          <div>
+            <div class="gallery-download-title">{copy.nav.brand}</div>
+            <div class="gallery-download-sub">
+              {isZh ? '适用于 iOS 17+ · Apple 健康 · 纯本地隐私' : 'For iOS 17+ · Apple Health · 100% On-Device'}
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-download-actions">
+          <a class="appstore-badge" href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label={copy.hero.testFlightCta}>
+            <svg class="apple-glyph" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.93-9.21-10.72-19.9-14.38-32.09-3.66-12.19-5.49-23.86-5.49-35.02 0-13.09 3.27-23.97 9.81-32.63 6.54-8.66 14.87-13.11 25-13.35 4.92 0 10.67 1.52 17.27 4.55 6.59 3.04 10.84 4.58 12.74 4.62 1.45 0 6.13-1.8 14.04-5.4 7.91-3.6 14.59-5.1 20.03-4.51 14.77 1.19 25.88 7.01 33.32 17.46-13.21 8.01-19.71 19.22-19.51 33.63.2 11.23 4.24 20.57 12.13 28.01 5.47 5.2 11.88 8.37 19.22 9.52-1.54 4.61-3.19 9.01-4.96 13.2zM119.22 31.01c0 8.85-3.23 17.11-9.68 24.78-7.79 9.1-17.22 14.35-27.47 13.52-.13-1.05-.21-2.16-.21-3.33 0-8.5 3.69-17.59 11.08-25.95 3.53-4.05 8.02-7.42 13.47-10.1 5.45-2.68 10.6-4.16 15.46-4.44.23 1.88.35 3.72.35 5.52z"/></svg>
+            <span class="appstore-badge-copy">
+              <span class="appstore-badge-sub">{isZh ? 'App Store' : 'Download on the'}</span>
+              <span class="appstore-badge-main">{isZh ? '下载' : 'App Store'}</span>
+            </span>
+          </a>
+
+          <div class="gallery-qr-box">
+            <img src={qrImgSrc} alt={isZh ? 'Noontide App Store 二维码' : 'Noontide App Store QR Code'} width="68" height="68" loading="lazy" />
+            <span>{isZh ? 'iPhone 扫码下载' : 'Scan on iPhone'}</span>
+          </div>
+        </div>
       </div>
 
       <footer class="site-footer">

@@ -1734,114 +1734,82 @@ input[type="range"].dark-range::-webkit-slider-thumb {
   gap: 12px;
 }
 
-.qr-popover-wrap {
-  position: relative;
-  display: inline-flex;
+.gallery-download-bar {
+  margin-top: 56px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: rgba(242, 239, 231, 0.04);
+  border: 1px solid rgba(242, 239, 231, 0.12);
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
-.qr-trigger {
-  display: inline-flex;
+.gallery-download-brand {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(28, 34, 42, 0.16);
-  background: transparent;
-  color: var(--ink-dark-muted);
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.25s ease;
+  gap: 16px;
 }
 
-.qr-trigger:hover {
-  background: rgba(28, 34, 42, 0.06);
-  border-color: rgba(28, 34, 42, 0.3);
-  color: var(--ink-dark);
-  transform: translateY(-1px);
+.gallery-app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  border: 1px solid rgba(242, 239, 231, 0.16);
+  display: block;
 }
 
-.hero-band.hero-night .qr-trigger {
-  background: transparent;
-  border-color: rgba(242, 239, 231, 0.2);
+.gallery-download-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-ivory);
+  letter-spacing: 0.04em;
+}
+
+.gallery-download-sub {
+  margin-top: 3px;
+  font-size: 13px;
   color: var(--ink-ivory-muted);
 }
 
-.hero-band.hero-night .qr-trigger:hover {
-  background: rgba(242, 239, 231, 0.1);
-  border-color: rgba(242, 239, 231, 0.36);
-  color: var(--ink-ivory);
-}
-
-.qr-trigger-light {
-  background: transparent;
-  border-color: rgba(28, 34, 42, 0.16);
-  color: var(--ink-dark-muted);
-}
-
-.qr-trigger-light:hover {
-  background: rgba(28, 34, 42, 0.06);
-  color: var(--ink-dark);
-}
-
-.qr-icon {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.qr-popover {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  transform: translateX(-50%) translateY(6px);
-  opacity: 0;
-  pointer-events: none;
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(20, 22, 27, 0.96);
-  border: 1px solid rgba(242, 239, 231, 0.18);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+.gallery-download-actions {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 176px;
-  z-index: 40;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  gap: 20px;
 }
 
-.qr-popover img {
+.gallery-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(242, 239, 231, 0.12);
+}
+
+.gallery-qr-box img {
+  width: 68px;
+  height: 68px;
   display: block;
-  width: 144px;
-  height: 144px;
   border-radius: 8px;
   background: #ffffff;
-  padding: 6px;
+  padding: 4px;
 }
 
-.qr-popover span {
-  font-size: 11.5px;
-  color: rgba(242, 239, 231, 0.82);
-  text-align: center;
-  line-height: 1.3;
-}
-
-.qr-popover-wrap:hover .qr-popover,
-.qr-popover-wrap:focus-within .qr-popover {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
+.gallery-qr-box span {
+  font-size: 12px;
+  color: var(--ink-ivory-muted);
+  max-width: 72px;
+  line-height: 1.4;
 }
 
 @media (max-width: 768px) {
-  .qr-popover-wrap {
+  .gallery-qr-box {
     display: none;
+  }
+  .gallery-download-bar {
+    padding: 20px;
   }
   .nav-appstore-cta {
     padding: 5px 11px;
