@@ -1727,13 +1727,6 @@ input[type="range"].dark-range::-webkit-slider-thumb {
   margin-top: 1px;
 }
 
-.pricing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
 .gallery-download-bar {
   margin-top: 56px;
   padding: 24px 28px;
