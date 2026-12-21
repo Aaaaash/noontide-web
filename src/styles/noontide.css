@@ -1640,3 +1640,236 @@ input[type="range"].dark-range::-webkit-slider-thumb {
     gap: 16px;
   }
 }
+
+/* --- iOS App Store Badge, Nav CTA, QR Popover & Ecosystem Strip --- */
+.nav-appstore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--prussian);
+  color: var(--ink-ivory) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s ease, opacity 0.18s ease, background 0.25s ease;
+  white-space: nowrap;
+}
+
+.nav-appstore-cta .apple-glyph {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  transform: translateY(-1px);
+}
+
+.nav-appstore-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.site-nav.nav-on-dark:not(.scrolled) .nav-appstore-cta {
+  background: var(--ink-ivory);
+  color: var(--prussian) !important;
+}
+
+.appstore-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px 0 15px;
+  border-radius: 11px;
+  background: #0d0e11;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.appstore-badge:hover {
+  background: #17191f;
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.appstore-badge .apple-glyph {
+  width: 21px;
+  height: 21px;
+  fill: #ffffff;
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+
+.appstore-badge-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  text-align: left;
+}
+
+.appstore-badge-sub {
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.appstore-badge-main {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin-top: 1px;
+}
+
+.pricing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.qr-popover-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.qr-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 48px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(28, 34, 42, 0.22);
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.3s ease;
+}
+
+.qr-trigger:hover {
+  background: rgba(255, 255, 255, 0.56);
+  transform: translateY(-1px);
+}
+
+.hero-band.hero-night .qr-trigger {
+  background: rgba(242, 239, 231, 0.1);
+  border-color: rgba(242, 239, 231, 0.28);
+  color: var(--ink-ivory);
+}
+
+.hero-band.hero-night .qr-trigger:hover {
+  background: rgba(242, 239, 231, 0.18);
+}
+
+.qr-trigger-light {
+  background: transparent;
+  border-color: rgba(28, 34, 42, 0.22);
+  color: var(--ink-dark);
+}
+
+.qr-trigger-light:hover {
+  background: rgba(28, 34, 42, 0.06);
+}
+
+.qr-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qr-popover {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(20, 22, 27, 0.96);
+  border: 1px solid rgba(242, 239, 231, 0.18);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 176px;
+  z-index: 40;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.qr-popover img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 6px;
+}
+
+.qr-popover span {
+  font-size: 11.5px;
+  color: rgba(242, 239, 231, 0.82);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.qr-popover-wrap:hover .qr-popover,
+.qr-popover-wrap:focus-within .qr-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ios-eco-strip {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ios-eco-strip li {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(28, 34, 42, 0.08);
+  border: 1px solid rgba(28, 34, 42, 0.14);
+  color: var(--ink-dark-muted);
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.hero-band.hero-night .ios-eco-strip li {
+  background: rgba(242, 239, 231, 0.1);
+  border-color: rgba(242, 239, 231, 0.2);
+  color: var(--ink-ivory-muted);
+}
+
+@media (max-width: 768px) {
+  .qr-popover-wrap {
+    display: none;
+  }
+  .nav-appstore-cta {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+}
