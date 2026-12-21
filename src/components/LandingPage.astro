@@ -15,9 +15,6 @@ const langHref = copy.lang === 'zh-Hans' ? base : `${base}zh/`;
 const isZh = copy.lang === 'zh-Hans';
 const appStoreUrl = 'https://apps.apple.com/app/id6850021029';
 const qrImgSrc = `${base}images/app-store-qr.png`;
-const ecoItems = isZh
-  ? ['iPhone · iOS 17+', 'Apple 健康', '桌面小组件', '100% 本地隐私']
-  : ['iPhone · iOS 17+', 'Apple Health', 'Widgets', '100% On-Device'];
 ---
 
 <header class="site-nav" id="site-nav">
@@ -68,14 +65,13 @@ const ecoItems = isZh
           </a>
 
           <div class="qr-popover-wrap">
-            <button type="button" class="qr-trigger" aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
+            <button type="button" class="qr-trigger" title={isZh ? '扫码下载' : 'Scan QR to download'} aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
               <svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1"/>
                 <rect x="14" y="3" width="7" height="7" rx="1"/>
                 <rect x="3" y="14" width="7" height="7" rx="1"/>
                 <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
               </svg>
-              <span>{isZh ? '扫码下载' : 'Scan QR'}</span>
             </button>
             <div class="qr-popover" role="tooltip">
               <img src={qrImgSrc} alt={isZh ? 'Noontide App Store 二维码' : 'Noontide App Store QR Code'} width="144" height="144" />
@@ -85,10 +81,6 @@ const ecoItems = isZh
 
           <a class="btn-hairline" href="#caffeine-lab">{copy.hero.primaryCta}</a>
         </div>
-
-        <ul class="ios-eco-strip" aria-label="iOS Platform Highlights">
-          {ecoItems.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
 
       <!-- Live Interactive 24h Circadian Horizon Instrument -->
@@ -416,14 +408,13 @@ const ecoItems = isZh
           </span>
         </a>
         <div class="qr-popover-wrap">
-          <button type="button" class="qr-trigger qr-trigger-light" aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
+          <button type="button" class="qr-trigger qr-trigger-light" title={isZh ? '扫码下载' : 'Scan QR to download'} aria-label={isZh ? '扫码下载' : 'Scan QR to download'}>
             <svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1"/>
               <rect x="14" y="3" width="7" height="7" rx="1"/>
               <rect x="3" y="14" width="7" height="7" rx="1"/>
               <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
             </svg>
-            <span>{isZh ? '扫码下载' : 'Scan QR'}</span>
           </button>
           <div class="qr-popover" role="tooltip">
             <img src={qrImgSrc} alt={isZh ? 'Noontide App Store 二维码' : 'Noontide App Store QR Code'} width="144" height="144" />
