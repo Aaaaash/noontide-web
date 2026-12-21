@@ -118,7 +118,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       subhead: '24-hour energy curve, 14-day sleep debt, and caffeine pharmacokinetics. Works with Apple Watch, Garmin, or iPhone alone.',
       primaryCta: 'Try the Demo',
       secondaryCta: 'iOS Preview',
-      testFlightCta: 'Join TestFlight',
+      testFlightCta: 'Download on the App Store',
       scrubHint: 'Drag curve to inspect each hour',
       phases: {
         rise: 'Morning Rise',
@@ -228,7 +228,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     footer: {
       left: '© 2026 Noontide',
-      right: 'iOS 17+ · Coming Soon'
+      right: 'iOS 17+ · Available on the App Store'
     }
   },
   zh: {
@@ -250,7 +250,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       subhead: '24 小时精力曲线、14 天睡眠债与咖啡因代谢。支持 Apple Watch 和佳明，也可单独使用 iPhone。',
       primaryCta: '在线试算',
       secondaryCta: 'iOS 预览',
-      testFlightCta: '加入 TestFlight',
+      testFlightCta: '前往 App Store 下载',
       scrubHint: '拖动查看各时刻的精力',
       phases: {
         rise: '清晨回升',
@@ -360,7 +360,7 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
     },
     footer: {
       left: '© 2026 Noontide 昼汐',
-      right: 'iOS 17+ · 即将上架'
+      right: 'iOS 17+ · App Store 现已上架'
     }
   }
 };
