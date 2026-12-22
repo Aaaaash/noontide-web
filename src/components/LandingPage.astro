@@ -440,6 +440,48 @@ const qrImgSrc = `${base}images/app-store-qr.png`;
         </div>
       </div>
 
+      <div class="editions-block" id="editions" data-reveal>
+        <div class="editions-head">
+          <div>
+            <p class="eyebrow" style="color: var(--ink-ivory-muted);">{copy.editions.eyebrow}</p>
+            <h2 class="section-title editions-title">{copy.editions.title}</h2>
+          </div>
+          <div class="editions-palette-pill">
+            <span class="editions-swatches" aria-hidden="true">
+              <span class="editions-swatch editions-swatch-0"></span>
+              <span class="editions-swatch editions-swatch-1"></span>
+              <span class="editions-swatch editions-swatch-2"></span>
+            </span>
+            <span>{copy.editions.paletteNote}</span>
+          </div>
+        </div>
+
+        <div class="editions-grid">
+          {copy.editions.items.map((item) => (
+            <a class="edition-card" href={item.url} target="_blank" rel="noopener noreferrer">
+              <div class="edition-plinth">
+                <img src={`${base}images/${item.image}`} alt={item.imageAlt} loading="lazy" />
+              </div>
+              <div class="edition-body">
+                <div class="edition-meta-top">
+                  <span class="edition-platform">{item.platform}</span>
+                  <span class="edition-free-badge">{copy.editions.freeBadge}</span>
+                </div>
+                <h3 class="edition-name">{item.title}</h3>
+                <p class="edition-desc">{item.description}</p>
+                <div class="edition-foot">
+                  <span class="edition-specs tabular">{item.meta}</span>
+                  <span class="edition-cta">
+                    <span>{item.cta}</span>
+                    <span class="edition-arrow" aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
       <footer class="site-footer">
         <span>{copy.footer.left}</span>
         <div class="footer-links">

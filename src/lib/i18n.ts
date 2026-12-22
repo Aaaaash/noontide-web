@@ -92,6 +92,23 @@ export interface SiteCopy {
     captions: [string, string, string, string];
     imgPrefix: 'en' | 'zh';
   };
+  editions: {
+    eyebrow: string;
+    title: string;
+    paletteNote: string;
+    freeBadge: string;
+    items: {
+      id: 'wallpapers' | 'garmin';
+      platform: string;
+      title: string;
+      description: string;
+      meta: string;
+      cta: string;
+      url: string;
+      image: string;
+      imageAlt: string;
+    }[];
+  };
   footer: {
     left: string;
     right: string;
@@ -226,6 +243,36 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       captions: ['Today', 'Caffeine', 'Sleep Debt', 'Nocturne'],
       imgPrefix: 'en'
     },
+    editions: {
+      eyebrow: 'BEYOND iOS · OPEN-SOURCE EDITIONS',
+      title: 'On your desktop and wrist',
+      paletteNote: 'Shared 3 Oil Palettes · Free & Open Source',
+      freeBadge: 'Free · Open Source',
+      items: [
+        {
+          id: 'wallpapers',
+          platform: 'macOS · 5K .heic',
+          title: 'macOS 5K Dynamic Wallpapers',
+          description: 'Rendered on Metal from Noontide’s Rothko × Turner oil shader. 12 time-indexed frames per .heic file shifting across 24 hours with zero CPU usage.',
+          meta: '5120 × 2880 · 3 Palettes · MIT',
+          cta: 'Get on GitHub',
+          url: 'https://github.com/Aaaaash/NoontideWallpapers',
+          image: 'editions-wallpapers.jpg',
+          imageAlt: 'Noontide 5K macOS Dynamic Wallpapers across Dawn, Noon, Dusk, and Night in 3 palettes'
+        },
+        {
+          id: 'garmin',
+          platform: 'Garmin · Connect IQ',
+          title: 'Garmin AMOLED Watch Face',
+          description: 'Fuses Noontide’s 24h Borbély circadian curve with live Garmin Body Battery, heart rate, and weather across 33 round AMOLED models with burn-in safe AOD.',
+          meta: '33 Models · 3 Palettes · Sideload',
+          cta: 'View on GitHub',
+          url: 'https://github.com/Aaaaash/noontide-garmin',
+          image: 'editions-garmin.jpg',
+          imageAlt: 'Noontide Garmin AMOLED Watch Face palettes, Nocturne, and AOD preview'
+        }
+      ]
+    },
     footer: {
       left: '© 2026 Noontide',
       right: 'iOS 17+ · Available on the App Store'
@@ -357,6 +404,36 @@ export const copyByLocale: Record<Locale, SiteCopy> = {
       title: '日间与夜间',
       captions: ['白天精力', '咖啡因半衰期', '14 天睡眠债', '暗夜模式'],
       imgPrefix: 'zh'
+    },
+    editions: {
+      eyebrow: 'BEYOND iOS · 开源衍生',
+      title: '从手机延展到桌面与腕表',
+      paletteNote: '同源三色油画 · 免费开源',
+      freeBadge: '开源免费',
+      items: [
+        {
+          id: 'wallpapers',
+          platform: 'macOS · 5K .heic',
+          title: 'macOS 5K 动态壁纸',
+          description: '由 Noontide 同款 Metal 油画着色器渲染，内置 12 帧昼夜时刻与明暗锚点，随 24 小时自然流转，零后台 CPU 占用。',
+          meta: '5120 × 2880 · 3 色盘 · MIT',
+          cta: 'GitHub 下载',
+          url: 'https://github.com/Aaaaash/NoontideWallpapers',
+          image: 'editions-wallpapers.jpg',
+          imageAlt: 'Noontide 5K macOS 动态壁纸三色昼夜预览'
+        },
+        {
+          id: 'garmin',
+          platform: 'Garmin · Connect IQ',
+          title: '佳明 AMOLED 昼夜表盘',
+          description: '将 24 小时 Borbély 精力曲线与实时身体电量、心率、天气蚀刻于油画表盘，支持 33 款佳明圆屏机型与防烧屏 AOD。',
+          meta: '33 款圆屏 · 3 色盘 · 侧载',
+          cta: 'GitHub 获取',
+          url: 'https://github.com/Aaaaash/noontide-garmin',
+          image: 'editions-garmin.jpg',
+          imageAlt: 'Noontide 佳明 AMOLED 表盘三色与息屏常亮预览'
+        }
+      ]
     },
     footer: {
       left: '© 2026 Noontide 昼汐',
